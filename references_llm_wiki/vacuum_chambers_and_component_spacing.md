@@ -1,7 +1,7 @@
 ---
 topic: vacuum_chambers_and_component_spacing
 scope: Longitudinal space between components and what fills it (spacing rules, coil end overhang, flanges, bellows, BPMs, valves, pumps, correctors, collimators, kickers) and vacuum chamber options for rapid-cycling magnets with their eddy-current and impedance consequences.
-sources: [protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, nagaitsev_lebdev_rcs, padidar_lattice_optimization, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, booster_1973/02_p054-097, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, tang_ring_design, eldred_valishev_rcs, chou_rcs, teng_transition_design, gupta_transition_design]
+sources: [protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, nagaitsev_lebdev_rcs, padidar_lattice_optimization, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, booster_1973/02_p054-097, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, tang_ring_design, eldred_valishev_rcs, chou_rcs, teng_transition_design, gupta_transition_design, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/06_ch3.1c_magnets, main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/09_ch3.6_instrumentation, main_injector_1994/10_ch3.9_utilities_abort, main_injector_1994/12_appendix_lattice_files]
 updated: 2026-12-08
 ---
 
@@ -23,7 +23,9 @@ between ring elements and what must fit in it:
   magnet in vacuum, thin metal chamber, ceramic chamber with RF shield) with
   the eddy-current, heating, mechanical and impedance consequences, and the
   aperture stack-up;
-- pumping, pressure and vacuum sectors.
+- pumping, pressure and vacuum sectors;
+- a worked example of a complete quadrupole slot (Fermilab Main Injector,
+  section 3.3), with drawing and lattice positions.
 
 It serves requirement 4 of `master_prompt.txt` ("reasonable minimum spacing
 between components, to allow for flanges etc.").
@@ -87,6 +89,8 @@ Neighbouring pages (material there is only summarized here):
 | J-PARC RCS | 0.4 to 3 GeV | 348.333 m | 25 Hz | 3 superperiods | [jparc_tdr/12_ch10a_parameter_list p. 738] |
 | J-PARC MR | 3 to 50 GeV | 1567.5 m | 0.3 Hz | imaginary $\gamma_t$ | [jparc_tdr/13_ch10b_parameter_list p. 766] |
 | SNS accumulator ring | 1 GeV (fixed field) | 248 m | not ramped | 4 superperiods | [wei_ring_design/01_p001-028 p. 5, 6] |
+| Fermilab Main Injector (MI, 1994 design handbook) | 8.9 GeV/c injection (about 8 GeV kinetic) to 120 or 150 GeV/c | 3319.39 m | cycle 1.4667 to 4.0 s (not an RCS); dipole ramp about 4.5 T/s | 90° FODO, two dipoles per 17.2886 m half cell, $\gamma_t$ = 21.6 to 21.8 | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14; main_injector_1994/12_appendix_lattice_files p. 529; main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 282; main_injector_1994/04_ch3.1a_magnets p. 159] |
+| Booster-to-MI 8 GeV transfer line (MI project) | 8 GeV | 756.33 m line | follows Booster | permanent-magnet FODO | [main_injector_1994/12_appendix_lattice_files p. 506; main_injector_1994/06_ch3.1c_magnets p. 228] |
 | NAL main ring example (Teng) | 400 GeV | 6207.83 m | not given | FODO with π-straights | [teng_transition_design p. 12-14] |
 | KAON example (Gupta) | 30 GeV | R = 131.6 m | not given | modulated drifts | [gupta_transition_design p. 2-3] |
 
@@ -104,7 +108,11 @@ Note (not in source): Gupta's $2\pi \times 131.6 = 826.9$ m.
    winding and vacuum flanges"; an expert starting lattice with 0.1 m gaps was
    counted infeasible [padidar_lattice_optimization p. 4, 8, 10]. Take 0.2 m
    as an absolute floor, not a working value: it holds no BPM, corrector,
-   pump or valve.
+   pump or valve. The one built ring that puts two main magnets this close
+   is the Main Injector: two 6 m dipoles of one half cell sit about 0.355 m
+   steel to steel (about 0.36 m magnetic drift in the lattice), with only a
+   bellows between them; the coil ends leave 1.195 in (30 mm) between the
+   magnets [main_injector_1994/04_ch3.1a_magnets p. 139, 160; main_injector_1994/12_appendix_lattice_files p. 509].
 3. Magnetic interference rule: the iron-to-iron distance between adjacent
    magnets is usually at least the diameter of the pole opening
    [wei_ring_design/01_p001-028 p. 22]. Large apertures make interference
@@ -113,7 +121,14 @@ Note (not in source): Gupta's $2\pi \times 131.6 = 826.9$ m.
    0.05 to 0.30 m per end in the sources (Booster 0.05 to 0.08 m, J-PARC
    transport magnets 0.14 to 0.23 m, PD2 dipole coil 0.30 m); vacuum ducts
    through magnets are 0.15 to 0.29 m longer per end than the core (see the
-   overhang table). Always check whether a spacing is magnetic or physical.
+   overhang table). Main Injector numbers are smaller where the end is
+   compact: dipole effective length only 1.6 to 4.2 mm beyond the physical
+   length per end; quadrupole effective end 28 mm beyond the last lamination;
+   sextupole and trim dipole coils 38 mm and 64 mm per end beyond the steel;
+   permanent magnets 64 mm per end; but 0.15 m per end for the coil ends of a
+   3Q120 quadrupole and 0.12 to 0.20 m per end for Lambertsons, C-magnets
+   and kickers [main_injector_1994/04_ch3.1a_magnets p. 162; main_injector_1994/05_ch3.1b_magnets p. 188, 205, 209; main_injector_1994/06_ch3.1c_magnets p. 217, 220, 223, 229; main_injector_1994/08_ch3.4-3.5_rf_extraction p. 320].
+   Always check whether a spacing is magnetic or physical.
 5. Quadrupole to quadrupole used: 0.47 m (PD2 rule) [protondriver2_2002/01_ch01-03_layout_optics p. 24];
    0.50 m (Chou) [chou_rcs p. 2]; 1.199 m free between iron ends with BPM and
    correctors (J-PARC RCS arc) [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 605].
@@ -121,7 +136,8 @@ Note (not in source): Gupta's $2\pi \times 131.6 = 826.9$ m.
    0.70 m (Nagaitsev, bellows and pump cross) [nagaitsev_lebdev_rcs p. 5, 8];
    1.175 m (Chou) [chou_rcs p. 2]; 1.125 to 1.825 m free (J-PARC RCS arc) [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 605];
    0.32 m (pumping port) and 0.47 m (steering plus BPM) on the two sides of
-   each J-PARC MR bend [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 611].
+   each J-PARC MR bend [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 611];
+   about 1.30 m per side in the Main Ring/Main Injector arc (see item 26).
 7. Magnet to corrector: Nagaitsev uses quad, 0.20 m drift, 0.20 m corrector,
    0.30 m drift, dipole [nagaitsev_lebdev_rcs p. 5]. PD2 trim quads sit 0.19 m
    from the main quads [protondriver2_2002/01_ch01-03_layout_optics p. 25].
@@ -132,16 +148,28 @@ Note (not in source): Gupta's $2\pi \times 131.6 = 826.9$ m.
    long straight [bar_rf_booster_tunnel p. 5, 6; pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 54; booster_rookie_book/02_p047-086 p. 82].
    PD2 requires at least 7.05 m between quads for three 2.35 m cavities, i.e.
    no margin, and notes there is no room for correctors in RF cells
-   [protondriver2_2002/01_ch01-03_layout_optics p. 24, 35].
-9. Component lengths (along the beam, see the full table): bellows 0.14 to
-   0.20 m; BPM 0.15 to 0.38 m; gate valve 0.45 to 0.505 m; ion pump with
-   bellows 0.2 to 0.45 m; corrector 0.1 to 0.2 m core, 0.6 m for the nested
-   Booster package; sextupole 0.25 to 0.7 m; collimator assembly 0.6 to 2.3 m
-   with bellows; kicker module 0.28 to 1.2 m.
+   [protondriver2_2002/01_ch01-03_layout_optics p. 24, 35]. The Main Injector
+   puts 53 MHz cavities of about 71 1/4 in (1.81 m) overall on 2.823 m
+   centres (λ/2), four or five per 17.29 m half cell; Note (not in source):
+   this leaves about 1.01 m between cavities and 0.85 m (closest) to 3.32 m
+   between a quadrupole end and a cavity end [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305, 307].
+9. Component lengths (along the beam, see the full table): bellows 0.08 to
+   0.20 m (MI elliptical bellows convolute 3 1/4 in = 83 mm); BPM 0.15 to
+   0.43 m (MI in-quad BPM section 16.75 in = 0.425 m); gate valve 0.45 to
+   0.505 m; ion pump with bellows 0.2 to 0.45 m (MI pumps sit on side ports
+   of the beam tube and take no extra length); corrector 0.1 to 0.3 m core,
+   0.43 m physical for the MI trim dipole, 0.6 m for the nested Booster
+   package; sextupole 0.25 to 0.7 m (MI 0.457 m steel, 0.533 m physical);
+   collimator assembly 0.6 to 2.3 m with bellows; kicker module 0.28 to 1.2 m
+   (MI 8 GeV kickers 1.95 m magnetic, 2.24 m physical).
 10. J-PARC RCS puts one 380 mm BPM at every quadrupole with the correction
     magnet; bellows on one side only [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603].
     Note (not in source): BPM 0.38 + bellows 0.20 + ion pump with bellows
     0.45 = 1.03 m, close to the smallest J-PARC arc free length (1.125 m).
+    The Main Injector also has a BPM at every quadrupole (208), built into
+    the downstream end of the quadrupole beam pipe "to conserve tunnel
+    space", one plane per quad, about 4 per betatron wavelength per plane
+    [main_injector_1994/09_ch3.6_instrumentation p. 342].
 11. Existing Booster (combined function): 0.5 m between F and D magnets holds
     the high-vacuum pump connection; the 1.2 m short straight holds BPM,
     corrector package, gate valve and turbo pump port; the 6 m long straight
@@ -150,15 +178,24 @@ Note (not in source): Gupta's $2\pi \times 131.6 = 826.9$ m.
 12. Ion pumps: one per magnet pair (Booster, 600 l/s) [booster_1973/02_p054-097 p. 63];
     0.8 m³/s every 10 to 15 m (J-PARC RCS) [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 483];
     4 per long dipole, 2 per short dipole, 1 per quad (PD2, 800 l/s, canned
-    magnets) [protondriver2_2002/03_ch05_technical_systems p. 78-79].
+    magnets) [protondriver2_2002/03_ch05_technical_systems p. 78-79];
+    30 l/s ion pumps, three per 17.29 m half cell and two per 12.97 m half
+    cell (one every about 5.8 to 6.5 m) for < 2e-8 Torr (Main Injector); one
+    every about 50 ft (15 m) gives 3e-7 Torr in the 8 GeV line
+    [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 258, 261].
 13. Gate valves: 8 sectors (Booster) [booster_1973/02_p054-097 p. 63], 6 sectors
     or 10 gate valves (J-PARC RCS) [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 483; jparc_tdr/13_ch10b_parameter_list p. 763].
     Put valves at every junction with injection, dump and extraction lines and
     around the foil and collimators [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603].
+    Main Injector: 21 sectors over 3319 m (valve spacing 170 to 1000 ft),
+    RF cavity groups isolated by their own valves, valves sit in quadrupole
+    slots [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 248, 257].
 14. Pressure: below 2e-6 Torr gas scattering is not significant; the Booster
     was designed for 5e-7 Torr and runs at 1e-7 Torr
     [booster_1973/02_p054-097 p. 61; booster_rookie_book/02_p047-086 p. 60]. PD2
     asks < 2e-7 Torr [protondriver2_2002/03_ch05_technical_systems p. 78], Nagaitsev ≤ 1e-7 Torr [nagaitsev_lebdev_rcs p. 8].
+    The Main Injector, with seconds-long cycles, was designed for < 2e-8 Torr
+    with all-metal seals [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 248, 258].
 15. Three chamber families exist for rapid-cycling magnets: (a) no chamber,
     the magnet is inside the vacuum (Booster, PD2); (b) thin metal chamber
     (stainless 0.7 mm at 10 Hz in Nagaitsev; Inconel 718 0.45 mm at 15 Hz in
@@ -208,6 +245,31 @@ Note (not in source): Gupta's $2\pi \times 131.6 = 826.9$ m.
     a J-PARC RCS unit 2.3 m with bellows [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 604],
     and MI collimators need about 2.5 m of local shielding including the next
     quadrupole [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 203].
+26. Main Injector quadrupole slot, the most complete built example: 186.346
+    in (4.733 m) from dipole to dipole for an 84 in (2.134 m) quadrupole,
+    holding pump-out port, sextupole, BPM, quadrupole, vertical trim dipole,
+    sector valve and ion pump [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257].
+    Note (not in source): that is 2.60 m of non-quadrupole length, about
+    1.30 m between the quad end and each dipole end; the MAD lattice gives
+    the same 4.738 m (2 x 2.369 m from quad centre to dipole end), see
+    section 3.3.
+27. In the MI arc each quad slot holds a sextupole (0.457 m steel, 0.533 m
+    physical), often an octupole (6 in steel), one trim dipole (0.305 m
+    steel, 0.432 m physical), in some slots a trim or skew quadrupole (12 in
+    or 6 in steel), the BPM inside the quad pipe, a pump port and the bellows;
+    the derived magnetic gaps between these elements are only 0.09 to 0.18 m
+    [main_injector_1994/05_ch3.1b_magnets p. 205, 208, 209; main_injector_1994/12_appendix_lattice_files p. 509].
+28. MI-style integration saves length: BPM pickups cut into the quadrupole
+    beam pipe, pump ports as slotted side ports on the magnet beam tubes,
+    ion pumps mounted on top of the magnets, one welded bellows per joint
+    (516 bellows for 552 magnets) [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251-257; main_injector_1994/10_ch3.9_utilities_abort p. 404; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 124].
+29. A thin (16 gauge, about 1.5 mm) 316L elliptical stainless pipe of about
+    4.8 x 2.1 in works in the MI dipoles because the ramp is only about
+    4.5 T/s; the eddy sextupole it makes is significant but correctable with
+    the chromaticity sextupoles [main_injector_1994/04_ch3.1a_magnets p. 153, 158, 159; main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251, 260].
+    Note (not in source): a 20 Hz, 0.8 to 8 GeV ring ramps at 46 to 74 T/s
+    peak, 10 to 16 times faster, so eddy heating per metre (∝ $\dot B^2$) is
+    100 to 270 times higher; the MI chamber does not transfer.
 
 ## 1. Lengths of a magnet: magnetic, iron, coil, flange
 
@@ -227,6 +289,19 @@ vacuum flange. The sources give the following differences.
 | J-PARC 3NBT steering S2650MIC | pole 500 mm | 852 mm | 176 mm | | same |
 | PD2 long dipole | magnetic 5.646 m (Table 5.3.1); "magnet length" 5.72 m (Table 5.2.1) | coil 6325 mm overall, straight part 5720 mm | 302.5 mm coil beyond straight part | 4 in (101.6 mm) vertical | [protondriver2_2002/03_ch05_technical_systems p. 64-65, 76] |
 | PIP-II injection chicane dipole ORBUMP | magnetic 0.5585 m | flange-to-flange 0.69171 m | 0.067 m | | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56] |
+| MI ring dipole IDA/IDB (6 m) | effective = physical + 1.6 to 4.2 mm per end (end pack measured, varies with current) | 6.096 m (240 in; drawing 240.150 in) | steel to steel 0.355 m between the two dipoles of a half cell; 1.195 in (30 mm) between magnets as drawn | gap 50.8 mm | [main_injector_1994/04_ch3.1a_magnets p. 139, 142, 160, 162] |
+| MI ring quad BQB (84 in) | effective 2.1136 m; laminations 2.0574 m | 2.1336 m | effective end 28 mm beyond last lamination; physical 10 mm beyond effective | pole radius 41.74 mm | [main_injector_1994/05_ch3.1b_magnets p. 188, 191] |
+| MI ring quads IQC / IQD | effective 2.5313 / 2.9390 m | steel 2.5394 / 2.9452 m | see note | 41.74 mm | [main_injector_1994/05_ch3.1b_magnets p. 191] |
+| MI chromaticity sextupole | steel 0.457 m (18.0 in) | 21.0 in (0.533 m) with coils | 1.5 in (38 mm) | 48.0 mm to side poles | [main_injector_1994/05_ch3.1b_magnets p. 205] |
+| MI trim dipole (H and V) | steel 0.305 m (12.0 in) | max 17.0 in (0.432 m) | 2.5 in (64 mm) | gap 2.0 in (H), 5.0 in (V) | [main_injector_1994/05_ch3.1b_magnets p. 209] |
+| Main Ring correctors (trim quad, skew quad, octupole) | steel 12, 6, 6 in | 2 to 3 in longer than steel | 1 to 1.5 in | | [main_injector_1994/05_ch3.1b_magnets p. 207-208] |
+| 3Q120A beamline quad | iron 120 in | overall 132 in | 6 in (0.152 m) coil ends; beam tube 3 5/64 in beyond iron | bore about 2.035 in ID tube (read approx.) | [main_injector_1994/06_ch3.1c_magnets p. 217] |
+| MI Lambertson | steel 2.80 m (110.25 in) | max 120 in | 4.875 in (0.124 m) | | [main_injector_1994/06_ch3.1c_magnets p. 219-220] |
+| MI C-magnet | steel 3.330 m (131.1 in); coils 140.9 in | flange to flange 146.8 in | 7.85 in (0.199 m) flange; 4.9 in coil | | [main_injector_1994/06_ch3.1c_magnets p. 223] |
+| 8 GeV line permanent magnets (PDD, PDV, PGD, PQP) | magnetic 97, 140, 157.5, 20 in | 102, 145, 161.5, 24.75 in | 2.5 in (64 mm): 2 in flux-return overhang + 0.5 in end plate | 2 in gap (dipoles) | [main_injector_1994/06_ch3.1c_magnets p. 228-229] |
+| 8 GeV line magnet vacuum chambers | | chamber = magnet body + 2 in at each end (e.g. 8DH 102 in body, 106 in overall) | 2 in (51 mm) beyond the magnet | | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 264] |
+| MI 8 GeV extraction kicker | magnetic 1.95 m | physical 2.24 m | 0.145 m | gap 50.8 mm | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 320] |
+| MI 150 GeV p-bar extraction and proton abort kickers (reused MR abort magnets) | magnetic 1.89 m | physical 2.20 m | 0.155 m | gap 50.8 mm | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 324, 326] |
 | J-PARC RCS dipole | core 2770 mm [jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies p. 428] or 3000 mm [jparc_tdr/12_ch10a_parameter_list p. 742] | | see note | gap 210 mm | |
 | J-PARC MR dipole | core 5850 mm | chamber 6429 mm (table: 6.41 m) | 290 mm (chamber) | gap 106 mm | [jparc_tdr/10_sec3.3_mr_components p. 561; jparc_tdr/13_ch10b_parameter_list p. 783] |
 | J-PARC MR quads | | ducts about 0.42 m longer than the magnet | about 0.21 m (duct) | | [jparc_tdr/13_ch10b_parameter_list p. 783] |
@@ -246,6 +321,26 @@ Notes (not in source):
   this is (3.04 - 2.77)/2 = 0.13 m of fringe field per end (0.63 of the
   210 mm gap); against a 3000 mm core it is 0.02 m per end. The two core
   lengths in the TDR conflict.
+- MI dipole: Fig. 3.1-1 shows 1.195 in between the two magnets of a half
+  cell and "14.000 at center"; the text gives 0.355 m between magnets at the
+  non-lead ends. 14.000 in = 0.3556 m. My reading: 14 in is steel to steel
+  on the beam line and 1.195 in is between the coil ends, which then stick
+  out (14.000 - 1.195)/2 = 6.4 in = 0.163 m beyond the steel per end. The
+  source does not label the dimensions this way.
+- MI dipole end pack: 51 profiled (Rogowski-like) laminations plus plain
+  laminations to 0.15 m (6 in) [main_injector_1994/05_ch3.1b_magnets p. 179].
+  The end contribution (both ends) falls from about 6.5 mm at 3000 A to
+  4.8 mm at 9500 A (read from figure), i.e. the magnetic length changes with
+  excitation by about 1.7 mm (2.8e-4 of 6.096 m); this matters when two
+  dipole lengths share one bus [main_injector_1994/04_ch3.1a_magnets p. 160, 162].
+- MI quads: (2.1336 - 2.1136)/2 = 0.010 m; (2.1136 - 2.0574)/2 = 0.028 m.
+  For IQC/IQD the printed steel lengths exceed the printed effective
+  lengths by only 8.1 and 6.2 mm, not by 2 x 28 mm; the source does not say
+  what "steel length" includes (see the gaps section).
+- MI sextupole (21.0 - 18.0)/2 = 1.5 in = 38 mm; trim dipole (17 - 12)/2 =
+  2.5 in = 64 mm; 3Q120A (132 - 120)/2 = 6 in = 152 mm; Lambertson
+  (120 - 110.25)/2 = 4.875 in = 124 mm; C-magnet (146.8 - 131.1)/2 = 7.85 in
+  = 199 mm; kickers (2.24 - 1.95)/2 = 0.145 m, (2.20 - 1.89)/2 = 0.155 m.
 
 ### 1.2 Fringe field extension
 
@@ -253,6 +348,22 @@ Notes (not in source):
   each end for a 106 mm gap (depending on end shape: Rogowski or constant-B
   end) [jparc_tdr/10_sec3.3_mr_components p. 526]. Note (not in source): 0.41 to
   0.54 of the gap per end.
+- MI dipole (50.8 mm gap, Rogowski-like end packs): effective length only
+  1.6 to 4.2 mm beyond the physical length per end, current dependent
+  [main_injector_1994/04_ch3.1a_magnets p. 162]. The physical length here
+  evidently includes a stepped end pack that already sits inside the fringe
+  region, so this does not contradict the J-PARC ratio. MI quadrupole
+  (41.74 mm pole radius): 28 mm effective end per end beyond the last
+  lamination, from the end plate [main_injector_1994/05_ch3.1b_magnets p. 188].
+  Note (not in source): 28/41.74 = 0.67 of the pole radius.
+- MI dipole on-axis tail at 9500 A (read from figure, approx.): about 0.05 T
+  at z = 181 in, 0.025 T at 182.5 in, 0.01 T at 185 in, 0.004 T at 189 in,
+  0.002 T at 194 in, about 0 by 205 in without the neighbouring steel
+  [main_injector_1994/04_ch3.1a_magnets p. 164]. Note (not in source): the
+  field falls to under 1% of the 1.7 T body field within about 4 in
+  (0.1 m, two gap heights) of the point where it is 3%.
+- MI correctors: physical length of Main Ring correctors including coils is
+  2 to 3 in longer than the steel [main_injector_1994/05_ch3.1b_magnets p. 207].
 - Fringe-field kick relative to the main kick [wei_ring_design/01_p001-028 p. 21-22]:
   $$\frac{\Delta x'_{fr}}{\Delta x'_0} \approx \frac{\epsilon_\perp}{L}\sqrt{\frac{1+0.75\beta'^2}{8}}$$
   with $\epsilon_\perp$ the emittance, $L$ the magnet length and $\beta' = d\beta/ds$.
@@ -277,12 +388,41 @@ measurements and modelling are needed and trim coils may be required
 [wei_ring_design/01_p001-028 p. 22]. Large apertures raise cost and cause
 field interference between magnets [tang_ring_design p. 8].
 
+Measured case, Main Injector [main_injector_1994/04_ch3.1a_magnets p. 160, 163-164]:
+at the non-lead ends the two dipoles of a half cell are only 0.355 m apart.
+A dummy, unexcited dipole half core with a square end was placed where the
+next magnet goes, and the end field was scanned at 0 and 9500 A from 0.20 m
+outside to 0.25 m inside the dummy core (Table 3.1-6):
+
+| run | configuration | current | integral |
+|---|---|---|---|
+| A | both magnets | 9500 A | 20.35e-4 T m |
+| B | both magnets | 0 A | -0.09e-4 T m |
+| C | dipole only | 9500 A | 27.53e-4 T m |
+| D | dipole only | 0 A | 0.24e-4 T m |
+
+Net effect of the adjacent steel on the excitation field: -6.85e-4 T m,
+against about 10.76 T m for a 6 m dipole at 9500 A, i.e. about 0.6 units
+(1 unit = 1e-4): "small and uniform, no problem expected". The coil end
+connections also form solenoid loops (half the magnet current at the lead
+end, the full current where two non-lead ends meet), which couple the
+planes; correction needs only 1% of the skew quadrupole strength
+[main_injector_1994/04_ch3.1a_magnets p. 160].
+Note (not in source): 0.355 m is 7.0 times the 50.8 mm dipole gap, well
+above Wei's "iron-to-iron at least the pole-opening diameter" rule, and the
+measured interference is 0.6e-4. The MI therefore gives one calibration
+point: at 7 gap heights, interference between like dipoles on one bus is
+negligible. It does not tell how much closer is acceptable.
+
 Note (not in source): pole-opening diameters for scale: PD2 quad pole-tip
 inscribed circle 176 mm [protondriver2_2002/03_ch05_technical_systems p. 71];
 J-PARC RCS quad bores 290 to 410 mm [jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies p. 428-430];
 Nagaitsev chamber OD 44 mm [nagaitsev_lebdev_rcs p. 8]. So the rule gives
 an iron-to-iron minimum of about 0.05 m (Nagaitsev), 0.18 m (PD2) and
-0.29 to 0.41 m (J-PARC RCS).
+0.29 to 0.41 m (J-PARC RCS). MI quadrupole bore 2 x 41.74 = 83.5 mm
+[main_injector_1994/05_ch3.1b_magnets p. 187], MI dipole gap 50.8 mm: the
+rule asks 0.05 to 0.08 m; the MI uses 0.355 m between dipoles and more than
+1 m between quadrupole and dipole.
 
 ## 2. Spacing rules stated in the sources
 
@@ -301,6 +441,13 @@ an iron-to-iron minimum of about 0.05 m (Nagaitsev), 0.18 m (PD2) and
 | 0.32 m on one side, 0.47 m on the other side of each bend | bend to neighbour | | pumping port; steering + BPM | J-PARC MR, 1567.5 m, 3-50 GeV | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 611] |
 | absorber ≥ 0.5 m | injection absorber in the straight | | 800 MeV H$^-$/H$^0$ waste beam | Booster PIP-II | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 55-56] |
 | ≈ 2.5 m local shielding including next quad | collimator to next quadrupole | | 5 kW per secondary | MI (PD2 study) | [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 203] |
+| 186.346 in (4.733 m) slot | dipole to dipole around an 84 in quad, with sextupole, BPM, trim dipole, sector valve, ion pump, pump-out port | as drawn ("REF") | typical slot with valve | MI, 3319 m, 8.9-150 GeV/c | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257] |
+| 0.355 m | dipole to dipole in a half cell, bellows only | steel (non-lead ends) | adjacent steel effect 0.6e-4 | MI | [main_injector_1994/04_ch3.1a_magnets p. 160, 163] |
+| interelement spacings as in the Main Ring | all | | reuse of MR practice | MI | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14] |
+| cavities at multiples of λ/2 (2.823 m at 53 MHz) | RF cavity to cavity | centre to centre | RF phasing for protons and antiprotons | MI | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 305] |
+| BPM inside the downstream end of every quad | BPM placement | | conserve tunnel space, keep pipe shape, lower impedance | MI | [main_injector_1994/09_ch3.6_instrumentation p. 342] |
+| H (V) trim dipole next to every F (D) quad; F (D) sextupole at every F (D) arc quad | corrector placement | | | MI | [main_injector_1994/05_ch3.1b_magnets p. 200, 209] |
+| straights by omitting dipoles, quad spacing kept | straights | | uniform quad pitch | MI | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18] |
 
 Other statements without a number:
 - "Longitudinal space quite limited; device lengths may need shortening or
@@ -317,6 +464,20 @@ Other statements without a number:
 - The MI γt-jump study shows how tight a real ring is: one pulsed-quad
   location needs "shorten BPM by 1 inch or eliminate the bellows", another
   needs the abort kicker moved by 1 m [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 175].
+- MI: the reused Main Ring quads had their old welded cradle carrying the
+  correction elements cut off and replaced by feet on a long cradle that
+  also carries the correctors; their old vacuum end connections were cut
+  flush and a new pipe of the dipole-pipe shape slid in, carrying the BPM
+  pickups, to reduce impedance at shape transitions
+  [main_injector_1994/05_ch3.1b_magnets p. 197].
+- MI: sextupoles and trim dipoles are split top and bottom so they can be
+  assembled around the beam pipe in the tunnel
+  [main_injector_1994/05_ch3.1b_magnets p. 200, 205, 209].
+- MI dipole beam tubes are inserted after magnetic measurement and the last
+  flange is welded just before installation
+  [main_injector_1994/04_ch3.1a_magnets p. 145; main_injector_1994/05_ch3.1b_magnets p. 183].
+- MI: the dipole bus and water connections are made at the quadrupole
+  location between dipoles [main_injector_1994/10_ch3.9_utilities_abort p. 405].
 
 ## 3. Spacings used in lattices
 
@@ -358,6 +519,13 @@ model. "Free" = between physical magnet ends as drawn.
 | Teng example (400 GeV) | dipole to dipole / quad to dipole | 0.3048 / 2.1082 | magnetic | | [teng_transition_design p. 13] |
 | Gupta example (30 GeV) | shortest drift | 1.55 (others 2.34, 4.64, 5.63) | magnetic | long drifts for RF, injection, extraction | [gupta_transition_design p. 3] |
 | Booster PIP-II injection insert | drifts between chicane magnets | 0.022 to 1.01 | flange to flange | | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56] |
+| MI (3319 m, 8.9-150 GeV/c) | dipole to dipole around a quad (quad slot) | 4.733 | as drawn, Fig. 3.2-8 | 2.134 m quad, sextupole, BPM, trim dipole, valve, pump, port | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257] |
+| MI | quad end to dipole end, arc | about 1.30 each side | magnetic, derived from MAD output (Note, section 3.3) | sextupole + octupole on one side; trim dipole (+ trim or skew quad) on the other | [main_injector_1994/12_appendix_lattice_files p. 509] |
+| MI | dipole A to dipole B in a half cell | about 0.36 (magnetic, derived); 0.355 steel to steel | | bellows | [main_injector_1994/12_appendix_lattice_files p. 509; main_injector_1994/04_ch3.1a_magnets p. 160] |
+| MI | quad end to sextupole / sextupole to octupole / trim dipole to quad / trim quad to trim dipole | about 0.14 to 0.15 / 0.09 / 0.18 / 0.11 | magnetic, derived | | [main_injector_1994/12_appendix_lattice_files p. 509] |
+| MI RF straight | cavity to cavity | about 1.01 free (2.823 m pitch, 1.81 m cavity) | physical, derived | | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305, 307] |
+| MI RF straight | quad end to cavity end | about 0.85, 1.20, 1.56, 3.32 | physical, derived | | same |
+| MI RF straight | coalescing cavity pitch | about 1.39 centre to centre | | | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305] |
 | PIP-II MEBT (linac) | per period | 0.65 (0.48 in section 0) | flange to flange free space | | [pip2_cdr/01_ch1-2.1_goals_linac p. 17] |
 
 Notes (not in source):
@@ -441,10 +609,139 @@ windings in the dipoles (5 mrad maximum); no room for correctors in RF cells
 replace the trim quads nearest the short dipole
 [protondriver2_2002/01_ch01-03_layout_optics p. 25].
 
+Main Injector arc quadrupole slot: see section 3.3.
+
 PIP-II transfer line (not ring, for comparison): space for H correctors after
 each F quad, V correctors after each D quad, ion pumps, BPMs, possible
 debunchers and collimators; quads 0.20 m; collimators about 1 m
 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 48].
+
+### 3.3 The Main Injector quadrupole slot in detail
+
+The Main Injector (3319.39 m, 8.9 to 150 GeV/c, 90° FODO) is the only
+source that gives both an engineering drawing of what sits between two
+dipoles at a quadrupole and the lattice positions of the same elements. Its
+interelement spacings were taken over from the Main Ring
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14]. It is
+not a rapid-cycling machine (cycle 1.47 to 4 s), but the hardware in the
+slot (BPM, sextupole, trim dipole, valve, pump, bellows) is ring hardware
+for an 8 GeV injection energy and a beam pipe of about 4.8 x 2.1 in, close
+to Booster scale.
+
+**Drawing (Fig. 3.2-8, "Typical Quadrupole Slot Length with Valve", type
+08 chamber, quads 121 and 421)** [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257]:
+
+- Sequence as drawn, from MI dipole "A" to MI dipole "B": pump-out port,
+  sextupole (on the CSD stand), BPM, quadrupole (on the IQB stand), vertical
+  trim dipole (VD stand), sector valve, ion pump, dipole B.
+- Dimensions (in): 186.346 REF dipole to dipole; 166.500 and 155.000
+  (chamber lengths); 41.250 dipole A end to quad; 84.000 REF quad; 29.750
+  quad end to the trim region; "159" near the beam tube.
+
+Quadrupole beam-pipe assemblies (Fig. 3.2-7; overall length, BPM to far
+end, flange end to BPM; inches) [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 254-256]:
+
+| quad | chamber types | qty | dimensions (in) |
+|---|---|---|---|
+| 84 in | 01-06 | 96 | 166.500 overall; 34.625; 115.125 |
+| 84 in | 07, 08 (slots with valve) | 4 | 155.000; 34.625; 103.625 |
+| 84 in | 09, 10 | 23 | 111.125; 94.375 |
+| 84 in | 11 (between MI Lambertsons) | 4 | 100.774; 88.750; 9.387 |
+| 84 in | 12 | 1 | 88.750 |
+| 100 in | 21, 22 | 8 | 161.375; 34.625; 110.000 |
+| 100 in | 23, 24, 29 | 8 | 140.250; 13.500; 110.000 |
+| 100 in | 25, 26 | 8 | 161.375; 13.500; 131.125 |
+| 100 in | 27, 28, 30 | 8 | 126.750; 110.000 |
+| 116 in | 41, 42 | 48 | 156.250; 13.500; 126.000 |
+
+BPM location detail: BPM body 6.625 in from the quad steel face, outside
+the steel; BPM-to-steel length 16.750 in [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 256].
+
+Notes (not in source):
+- 186.346 in = 4.733 m; 166.5 in = 4.229 m; 155.0 in = 3.937 m; 41.25 in =
+  1.048 m; 29.75 in = 0.756 m.
+- 41.25 + 84 + 29.75 = 155.0 in, the type 07/08 chamber. So that chamber
+  runs from the dipole A end through the quad and on under the trim dipole
+  (which is split and assembled around the pipe). 186.346 - 155.0 = 31.35 in
+  (0.796 m) is left for sector valve, ion pump and bellows. In a slot
+  without valve the 166.5 in chamber leaves 186.346 - 166.5 = 19.85 in
+  (0.504 m) for the joints to the dipole pipes.
+- In each chamber, overall minus the two other dimensions is 16.75 in, the
+  BPM section (166.5 - 34.625 - 115.125 = 16.75; 156.25 - 13.5 - 126 =
+  16.75), so the BPM is a 0.425 m section of the quadrupole chamber.
+- A 116 in quad chamber is 156.25 in = 3.969 m, 40.3 in (1.02 m) longer
+  than the IQD steel (115.95 in).
+
+**Lattice (MAD output, arc cell M_628 to M_630; positions of element
+exits)** [main_injector_1994/12_appendix_lattice_files p. 509]: quad centre
+to S exit 1.668 m; S to O exit 0.242; O to DIPOLE_A exit 6.555; DIPOLE_A to
+DIPOLE_B exit 6.455; DIPOLE_B to VC exit 1.137; VC exit to quad centre
+1.232; in the next half cell quad centre to S exit 1.667, S to DIPOLE_A exit
+6.797, DIPOLE_A to DIPOLE_B exit 6.455, DIPOLE_B to QC exit 0.721, QC to HC
+exit 0.416, HC exit to quad centre 1.232. Quad-centre spacing 17.2886 m in
+the arc and straights, 12.9664 m in the dispersion suppressors.
+
+Note (not in source): the appendix prints no element lengths. With the
+lengths from the magnet chapter (dipole 6.096 m, BQB effective 2.1136 m,
+sextupole 0.457 m, octupole 6 in = 0.152 m, trim dipole and MR trim quad
+0.305 m), the arc half cell decomposes as follows (m, magnetic):
+
+| from quad centre | element | length | gap before next |
+|---|---|---|---|
+| 0 | half quad | 1.057 | 0.154 |
+| 1.211 | sextupole S | 0.457 | 0.090 |
+| 1.758 | octupole O | 0.152 | 0.459 |
+| 2.369 | dipole A | 6.096 | 0.359 |
+| 8.824 | dipole B | 6.096 | 0.832 (or 0.416 to a trim quad QC) |
+| 15.752 | trim dipole VC or HC | 0.305 | 0.175 |
+| 16.232 | half quad | 1.057 | |
+
+- Check: 2.369 + 6.096 + 0.359 + 6.096 + 0.832 + 0.305 + 0.175 + 1.057 =
+  17.289 m. Quad end to dipole end is 2.369 - 1.057 = 1.312 m on both sides
+  (1.302 m with the 2.1336 m physical quad length), and dipole end to dipole
+  end around the quad is 2 x 2.369 = 4.738 m, matching the 4.733 m of the
+  drawing.
+- With a trim quad: dipole B, 0.416 gap, QC 0.305, 0.111 gap, HC 0.305,
+  0.175 gap, quad.
+- The 0.832 m gap between dipole and trim dipole on one side corresponds to
+  the 0.796 m that the drawing leaves for valve, pump and bellows.
+- Direction: the lattice has the trim dipole upstream and the sextupole
+  downstream of each quad; the BPM is in the downstream end of the quad
+  [main_injector_1994/09_ch3.6_instrumentation p. 342], and Fig. 3.2-8 shows
+  the BPM between quad and sextupole. So the drawing is drawn against the
+  proton direction. This is my reading.
+- The drawing's 41.25 in (1.048 m) from the dipole end to the quad is about
+  0.25 m shorter than the magnetic 1.30 m; the drawing measures to physical
+  ends (coil ends, flanges), the lattice to magnetic ends. With the dipole
+  coil ends of about 0.16 m (section 1.1 note) most of the difference is
+  accounted for; the source does not give the split.
+- Budget per side, for a Booster-scale design: about 1.3 m magnetic between
+  quad and dipole holds either sextupole + octupole + BPM + pump port, or
+  corrector (+ trim quad) + sector valve + ion pump + bellows. The tightest
+  magnetic gaps between adjacent short magnets are 0.09 to 0.18 m.
+
+Other MI layout facts:
+- BPM: 208 in total, in every quad, about 4 per betatron wavelength per
+  plane; one plane per quad, both planes at 20 positions near transfer
+  points; 5 wide-aperture BPMs next to Lambertsons are mounted outside the
+  quadrupole [main_injector_1994/09_ch3.6_instrumentation p. 342, 344].
+- Ion-chamber loss monitors (short PVC-enclosed glass tubes, outside the
+  vacuum) at every quadrupole [main_injector_1994/09_ch3.6_instrumentation p. 354].
+- LCW: each "hydraulic cell" is two dipoles, one quadrupole and one
+  sextupole; ion pump drawn on top of the magnet in the enclosure section
+  [main_injector_1994/10_ch3.9_utilities_abort p. 403-404].
+- RF straight MI-60: 18 cavities in groups of 4 or 5 per 17.29 m half cell
+  between 2.13 m quads, centres 111.126 in (2.823 m, λ/2 at 53 MHz) apart,
+  3λ/2 across a quad; six coalescing cavities at about 1.39 m pitch in the
+  next half cell [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305;
+  main_injector_1994/12_appendix_lattice_files p. 528-529]. Cavity overall
+  length about 71 1/4 in (unit not printed; 1.81 m)
+  [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 307]. Note (not in
+  source): quad-centre to nearest-cavity-centre distances from Fig. 3.4-2
+  are 2.823 m (at MI60), 3.176 m, 3.529 m and 5.292 m; minus half a quad
+  (1.067 m) and half a cavity (0.905 m) these give quad-to-cavity free
+  lengths of 0.85, 1.20, 1.56 and 3.32 m; cavity to cavity 2.823 - 1.810 =
+  1.01 m.
 
 ## 4. Component lengths
 
@@ -459,12 +756,17 @@ the table says so.
 | MI γt-jump Inconel pipe end flange | 3/16 in Inconel 718 sheet, with SS 316 transition flange | | MI | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 188] |
 | J-PARC RCS flanges | chain-clamp flanges with Helicoflex gaskets; 600 flanges, 300 gaskets; no thickness | | J-PARC RCS | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 483-484; jparc_tdr/13_ch10b_parameter_list p. 764] |
 | J-PARC MR flanges | Helicoflex-Delta, 130 mm collar, chained clamps; dipole chamber flange 134 mm diameter; remote φ200 square flanges | | J-PARC MR | [jparc_tdr/10_sec3.3_mr_components p. 561; jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 613] |
+| MI ring joints | chambers joined by welded bellows; Conflat (copper gasket) flanges only for gauges and ion pumps; all metal seals except valve gate seals; no thickness given | | MI | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 248, 257, 258] |
+| 8 GeV line joints | all-welded; flanges (MDC Del-Seal, rotatable and non-rotatable) only at pumps, valves, gauges; round-to-elliptical transition plate 0.188 in thick with 1.00 in tube | | MI 8 GeV line | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 261, 263, 265] |
 | **Bellows** | | | | |
 | standard bellows | 200 mm | | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 604] |
 | bellows (transport line) | 0.2 m, 472 units | | J-PARC 3NBT | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 506] |
 | bellows | 140 mm; hydro-formed Ti, 181 OD x 157 ID, 6 convolutions, 0.13 mm sheet, 3.2 N/mm, 61 Be-Cu RF fingers 0.2 mm with Inconel springs | RF contact | J-PARC MR | [jparc_tdr/10_sec3.3_mr_components p. 563; jparc_tdr/13_ch10b_parameter_list p. 797-808] |
 | test bellows | 245 OD x 200 ID, 7 convolutions, 0.2 mm; Ti 25 N/mm, SS 39 N/mm; length not given | needs inner RF fingers | J-PARC RCS | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 479] |
 | Booster magnet bellows | one end of each magnet; no length | | Booster | [booster_1973/01_p001-053 p. 22-23] |
+| elliptical welded bellows | convolute length 3 1/4 in (83 mm), 2.09 in high, 4.84 in wide; 1/2 in overlap; 1 3/8 in each side of the finger section | sliding insert with stainless spring fingers (RF) | MI (516 in the ring) | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 124] |
+| bellows (impedance model) | 10 to 17 convolutions over one inch, 0.5 in deep | | MI | [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 124] |
+| 4 in round bellows | length not given | | MI 8 GeV line | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 261, 265] |
 | **BPMs** | | | | |
 | BPM | 380 mm | bellows on one side only | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603] |
 | beam monitor | 0.330 m (plan label, read approx.) | inside 0.2 m steering core | J-PARC MR | [jparc_tdr/13_ch10b_parameter_list p. 797-808; jparc_tdr/10_sec3.3_mr_components p. 531] |
@@ -472,17 +774,26 @@ the table says so.
 | ferrite position transformer | "7 1/4" dimension on sketch (units presumably in) | | Booster 1973 | [booster_1973/02_p054-097 p. 70] |
 | monitor duct | 0.2 m | | J-PARC 3NBT | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 506] |
 | diagnostics / instrumentation | about 0.25 m | | Booster PIP-II injection straight | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56] |
+| ring BPM (four striplines cut into the elliptical pipe) | section 16.750 in (0.425 m) finished, 20.500 in unfinished; plates 250 mm long, 13 mm wide, 47 mm apart (Table 3.6-3); "about 40 cm" in Sec. 2.9 | part of the quad beam pipe, inside the quad end | MI | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 253, 256; main_injector_1994/09_ch3.6_instrumentation p. 346; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123] |
+| existing Booster BPM | four 6 in plates, 4.625 in aperture | stated to fit the MI space at transfer points | Booster | [main_injector_1994/09_ch3.6_instrumentation p. 342] |
+| wideband stripline / damper plates / resonant slow-spill BPM | 55 in / 48 in / 1 m (7 in version exists) | | MI, Tevatron | [main_injector_1994/09_ch3.6_instrumentation p. 358, 359, 362] |
+| DCCT | 42 in long, 4.75 in aperture (MR unit); commercial alternative about 4.25 in long, needs a ceramic break | | MI | [main_injector_1994/09_ch3.6_instrumentation p. 361] |
+| resistive wall monitor | 3.25 in round ceramic gap, absorber in 4 in pipe up and downstream; length not given | | MI | [main_injector_1994/09_ch3.6_instrumentation p. 357-358] |
+| BPM assembly in transfer line | prefabricated pump/BPM or multiwire/pump/BPM assemblies on own stands between magnet pairs | | MI 8 GeV line | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 261] |
 | **Valves** | | | | |
 | gate valve | 505 mm | | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603] |
 | vacuum bypass and valve | 0.45 m | | Booster PIP-II | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56] |
 | gate valves 200, 250, 320 mm bore; fast valve 300 mm flap, 25 ms | body length not given | | J-PARC 3NBT | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 506] |
 | bellows-sealed gate valves (8 sectors), 3 in turbo valves | length not given | | Booster | [booster_1973/02_p054-097 p. 63-64] |
+| sector valve (standard 100 mm RF-contact gate valve with 4 in round-to-elliptical transitions and elliptical bellows) | body length not printed; "19" (in) vertical; fits with ion pump and bellows in about 0.80 m of the quad slot (Note, section 3.3) | transitions, bellows | MI (16 x 4 in, 5 x 6 in, RF shields) | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 250-251, 257] |
 | **Pumps** | | | | |
 | ion pump | 450 mm | both bellows | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603] |
 | ion pump / TMP and roughing port | 0.320 / 0.320 m (plan labels, read approx.) | | J-PARC MR | [jparc_tdr/13_ch10b_parameter_list p. 797-808] |
 | pumping port beside each bend | 0.32 m | | J-PARC MR | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 611] |
 | ion pumps | 0.2 m | | Booster PIP-II | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56] |
 | pumping unit (TMP + ion pump on DN200 ports) | 2200 mm | subsection, bellows, gauge ports | J-PARC 3NBT | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 513] |
+| ion pump port on beam tube | side port with slotted pumping screen (pumps and carries image current), port 11 1/4 in along the tube, 7 1/8 in high; dual-port tubes 3 to 5 in dim. A (read from figure) | no extra beam length | MI | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251-253] |
+| 30 l/s diode ion pump | on the downstream end of each dipole (bracket) or on top of the magnet | | MI | [main_injector_1994/05_ch3.1b_magnets p. 183; main_injector_1994/10_ch3.9_utilities_abort p. 404] |
 | **Correctors** | | | | |
 | corrector package (dipole + sextupole windings) | 0.20 m effective, 44 mm aperture | | Nagaitsev | [nagaitsev_lebdev_rcs p. 5, 26, 30] |
 | skew quad | 0.20 m | | Nagaitsev | [nagaitsev_lebdev_rcs p. 6] |
@@ -492,10 +803,13 @@ the table says so.
 | correction magnet | 100 mm core, gap 330 / 410 mm | | J-PARC RCS | [jparc_tdr/12_ch10a_parameter_list p. 744] |
 | steering S2260 / S2650MIC | pole 0.6 / 0.5 m, overall 0.88 / 0.852 m | | J-PARC 3NBT | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 507-511] |
 | nested corrector package (H, V dipole, quad, skew quad, air core on 4.5 in pipe) | 0.6 m (PIP-II figure); not given in 1973 report | | Booster | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56; booster_1973/02_p054-097 p. 56-57] |
+| trim dipole H / V | 0.305 m (12 in) steel, 17 in (0.432 m) max physical; 0.060 / 0.030 T m; gap 2 / 5 in; split, assembled around the pipe; one at every quad | | MI | [main_injector_1994/05_ch3.1b_magnets p. 209-210] |
+| MR trim quad / skew quad / octupole | steel 12 / 6 / 6 in; physical 2 to 3 in longer | | MI | [main_injector_1994/05_ch3.1b_magnets p. 207-208] |
 | **Sextupoles** | | | | |
 | sextupole | 0.3 m (0.25 m in the alternative lattice) | | PD2 | [protondriver2_2002/01_ch01-03_layout_optics p. 25, 41] |
 | sextupole | 400 mm core | | J-PARC RCS | [jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies p. 428] |
 | sextupole | 0.7 m, 136 mm aperture | | J-PARC MR | [jparc_tdr/10_sec3.3_mr_components p. 523] |
+| chromaticity sextupole | 0.457 m (18.0 in) steel, 21.0 in (0.533 m) with coils; 120 T/m² at 300 A; 48.0 / 26.4 mm to side / top poles; "geometry limits steel length to 0.46 m" | | MI (108 units) | [main_injector_1994/05_ch3.1b_magnets p. 200, 205] |
 | **Collimators** | | | | |
 | collimator unit | 2300 mm | special bellows | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 604] |
 | collimator (outline) | 1600 L x 2500 W x 2200 H mm | | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 606] |
@@ -520,6 +834,10 @@ the table says so.
 | extraction septa | 0.9, 1.0, 1.0 m | | J-PARC RCS | [jparc_tdr/13_ch10b_parameter_list p. 751-754] |
 | injection bumps / septum | 0.5, 0.8, 0.3 m / 1.5 m | | J-PARC RCS | [jparc_tdr/12_ch10a_parameter_list p. 747-749] |
 | Lambertson | 2.85 m | | Nagaitsev | [nagaitsev_lebdev_rcs p. 24] |
+| MI 8 GeV extraction kickers | 2 x 1.95 m magnetic, 2.24 m physical, 1.25 mrad total | | MI | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 319-320] |
+| MR abort kickers (reused) | 1.89 m magnetic, 2.20 m physical | | MI | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 324, 326] |
+| MI Lambertson / C-magnet | 2.80 m steel, 120 in physical / 3.33 m steel, 146.8 in flange to flange | | MI | [main_injector_1994/06_ch3.1c_magnets p. 220, 223] |
+| electrostatic septa | 3 x 10 ft (3.048 m) between two quads | | MI slow extraction | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 336] |
 | chicane dipole ORBUMP | 0.69171 m flange to flange (0.5585 m magnetic) | flanges | Booster PIP-II | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56] |
 | foil changer | 0.3047 m | | Booster PIP-II | same |
 | injection absorber | 0.5 m (≥ 0.5 m at 800 MeV) | | Booster PIP-II | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 55-56] |
@@ -527,6 +845,7 @@ the table says so.
 | Booster cavity | 2.35 m flange to flange (drawing 92.70 in) | flanges | Booster | [bar_rf_booster_tunnel p. 5, 6] |
 | Booster cavity (1973) | 7 ft 9 in | | Booster | [booster_1973/02_p054-097 p. 89] |
 | J-PARC RCS MA cavity | 1.966 m (Table 3.4.1.2); 2000 mm outline; "500 mm" in Sec. 4.2.2 | | J-PARC RCS | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 581, 603, 606] |
+| MI 53 MHz cavity (reused MR) | overall 71 1/4 (in, unit not printed; 1.81 m); 2.823 m pitch | | MI | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305, 307] |
 
 Notes (not in source): 0.740 in = 18.8 mm; 92.70 in = 2.355 m; 7 ft 9 in =
 2.362 m; 3/16 in = 4.8 mm; the Booster corrector quad effective length from
@@ -701,6 +1020,46 @@ J-PARC MR (slow ramp, 0.3 Hz) [jparc_tdr/10_sec3.3_mr_components p. 561-563]:
 - 2 mm SS316L gives dB/B = 4.2e-4 at 0.1 s; Ti alloy (6.7e5 S/m against
   1.4e6 S/m for SS) gives 2.1e-4; pure Ti is acceptable in quads.
 
+Main Injector (slow ramp, dipole about 4.5 T/s; 8.9 to 150 GeV/c)
+[main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251-260; main_injector_1994/04_ch3.1a_magnets p. 153, 157-159; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 122]:
+- Dipole beam tube: 16 gauge 316L stainless, formed, seam welded,
+  chemically cleaned; elliptical, about 4.835 x 2.105 in outside (Table
+  3.2-2); shaped to pass through the old Main Ring quad tubes and be held by
+  the MI dipole pole tips. Quadrupole chambers of the same material and
+  shape carry the BPM. Same shape everywhere to lower impedance at
+  transitions.
+- Under vacuum the minor axis shrinks by 0.100 to 0.115 in and the major
+  axis grows by 0.030 to 0.050 in; plastic deformation begins at 22.5 psi
+  external; tubes are not stress relieved. Cutting a tube changes the minor
+  diameter by about 0.095 in locally.
+- Note (not in source): with a 0.06 in wall the inside under vacuum is about
+  4.75 x 1.87 in (121 x 47 mm). The vertical aperture budget must carry the
+  0.1 in vacuum deflection.
+- Curved: tubes are forced to follow the beam trajectory inside the curved
+  dipoles (sagitta 16 mm in 6 m) and held by three G-10 supports
+  [main_injector_1994/05_ch3.1b_magnets p. 183].
+- Eddy currents in the pipe make dipole, sextupole and decapole terms; the
+  sextupole is "significant but correctable", measured within 10% of
+  calculation at 15000 A/s; 330 stainless (more resistive) gives about 0.65
+  of the 316 eddy sextupole, but 316L was chosen for cost, availability and
+  compatibility with other vacuum parts. The eddy sextupole raises the
+  effective natural chromaticity to -55 (V, near 20 GeV), which the
+  chromaticity sextupoles must cover [main_injector_1994/05_ch3.1b_magnets p. 200].
+- Resistive-wall model: rectangular 4.78 cm x 12.0 cm, 1.5 mm wall, 74 µΩ cm
+  (or round b = 2.39 cm); growth time 0.35 ms at 8.9 GeV with zero
+  chromaticity, 2 ms at -20; handled by damper, chromaticity and octupoles.
+- 8 GeV transfer line: elliptical 3.875 x 1.955 in outside, 0.065 in wall
+  in the magnets (inside about 3.74 x 1.82 in = 95 x 46 mm); 4 in round
+  (4.00 OD x 0.065 in wall) tubing in the drifts, joined by 4 in round
+  bellows and round-to-elliptical transition pieces
+  [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 261-263].
+- Note (not in source): $\dot B$ = 1.8 T/0.4 s = 4.5 T/s in the MI, against
+  $\omega B_{AC}$ = 46 to 74 T/s peak for a 20 Hz, 0.8 to 8 GeV ring
+  (consequences item 7). Eddy power per metre scales as $\dot B^2$, so a
+  16 gauge MI-type pipe would see 100 to 270 times the MI heating, and the
+  field error (∝ $\dot B$) 10 to 16 times. The MI pipe is a reference for
+  shape, aperture and mechanics, not for eddy behaviour at 20 Hz.
+
 Rejected at 25 Hz: 0.1 mm Ti, 200 mm diameter (field error about 1e-3,
 ≥ 1 kW/m); metal thinner than the skin depth was also rejected for RF
 leakage [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 479].
@@ -770,6 +1129,7 @@ Other ceramic variants [wei_ring_design/01_p001-028 p. 11, 23; tang_ring_design 
 | thin stainless | Nagaitsev design | 10 Hz | 0.7 mm, a = 22 mm | 10 W/m, 15 °C, ΔB/B 8.5e-4 | resistive wall, damper needed | 0.7 mm per side | [nagaitsev_lebdev_rcs p. 6-9] |
 | thin Inconel 718 | Eldred design; PD2 in eddy-heated magnets; MI γt-jump quads | 15 Hz; pulsed | 0.45 mm (Eldred); 0.635 mm (MI) | up to 4x lower than SS; χ ≤ 0.012 m$^{-1}$ | higher than SS by same factor (product rule) | small | [eldred_valishev_rcs p. 16-17; protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 188] |
 | thick metal (SS, Ti) | J-PARC MR | 0.3 Hz | 2 mm | dB/B 4.2e-4 (SS), 2.1e-4 (Ti alloy) | low | 2 mm + insulator | [jparc_tdr/10_sec3.3_mr_components p. 561-563] |
+| 16 gauge 316L elliptical | Main Injector | cycle 1.5 to 4 s, about 4.5 T/s | about 1.5 mm | eddy sextupole significant, corrected by sextupoles | resistive wall, damper | 1.5 mm per side + 0.1 in vacuum deflection | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251, 260; main_injector_1994/04_ch3.1a_magnets p. 153] |
 | ceramic + external Cu stripes + capacitors + TiN | J-PARC RCS; CSNS | 25 Hz | 5 to 15 mm alumina + 1.5 mm Cu | none from the duct | low (stripes carry image current) | 11.5 to 13 mm per side | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 479-482] |
 | ceramic + internal wires or printed stripes | ISIS; KAON; SNS RCS version | 50 Hz (ISIS) | 11 to 20 mm (SNS) | none | low | 15 mm per side vertically (SNS) | [wei_ring_design/01_p001-028 p. 11, 23] |
 
@@ -808,6 +1168,30 @@ SNS ring impedance budget below 10 MHz (revolution frequency 1.058 MHz)
 - Collimators and bellows must survive at least one full beam pulse
   [wei_ring_design/01_p001-028 p. 23].
 
+Main Injector impedance of drift components (3319 m ring, revolution
+frequency 90.3 kHz, rms bunch length 1.24 ns at 8.9 GeV; budget
+$|Z_\parallel/n|$ < 36.9 Ω at 8.9 GeV)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123-127]:
+- 208 stripline BPMs (strips about 1 cm wide, 40 cm long, cut into the
+  pipe): total $Z_\parallel/n$ = j0.095 Ω, $Z_{\perp y}$ = j5.15 kΩ/m,
+  $Z_{\perp x}$ = j2.66 kΩ/m; "much lower than other components, due to the
+  narrow striplines".
+- 516 bellows, each two resonators ($R_s$ = 40 Ω, Q = 5.3, 4 GHz; 120 Ω,
+  Q = 4.3, 8.5 GHz): total $R_s/n$ = 0.47 and 0.658 Ω; transverse
+  $R_\perp/n$ = 8.74 kΩ/m; RF-finger shielding (Ch. 3.2) cuts this by about
+  a factor 2 (p. 130).
+- 30 vacuum valves (MAFIA; with and without pillbox cavities): narrow-band
+  modes at 1.3 to 3.2 GHz, e.g. 76 and 117 kΩ (Q 2090, 3800) per valve
+  with pillboxes, 52 and 13.4 kΩ without; coupled-bunch growth times above
+  100 ms except 62 ms for one mode; modes lie above the beam spectrum.
+- Design measures: slotted pump ports that carry the image current, sliding
+  RF-finger inserts in all bellows, RF-shielded sector valves, one pipe shape
+  in dipoles and quads [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251, 257].
+- Wall-current monitor: discontinuities launch fields that can reach 10% of
+  the beam signal; microwave absorber up and downstream; a round section
+  through the monitor with abrupt transitions to the elliptical pipe is
+  proposed [main_injector_1994/09_ch3.6_instrumentation p. 357].
+
 ## 6. Pumping, pressure and sectors
 
 | machine | pressure | pumps | pump spacing | sectors | origin |
@@ -818,6 +1202,9 @@ SNS ring impedance budget below 10 MHz (revolution frequency 1.058 MHz)
 | Nagaitsev | ≤ 1e-7 Torr | ion pumps | at pump crosses, one per half cell in Fig. 3 | not given | [nagaitsev_lebdev_rcs p. 8] |
 | J-PARC RCS | about 1e-6 Pa (Sec. 3.2.3); "below a few 1e-6 Pa" (Sec. 4.2.2); "~1e-7 Pa" (parameter list) | 0.8 m³/s ion pumps; 18 arc + 12 insertion; roughing Roots + TMP 1000 l/s | 10 to 15 m (about 15 m in arcs) | 6 sectors; 10 gate valves | [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 483; jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603-604; jparc_tdr/13_ch10b_parameter_list p. 763] |
 | J-PARC MR | 1.5e-7 to 5.3e-7 Pa calculated; < 1e-6 Pa required | 0.4 m³/s ion pumps | 16.7 m | not given | [jparc_tdr/10_sec3.3_mr_components p. 565; jparc_tdr/13_ch10b_parameter_list p. 783] |
+| Main Injector (3319 m) | < 2e-8 Torr average (design) | 646 x 30 l/s diode ion pumps, 25 x 600 l/s; portable turbo carts for roughing (no permanent stations) | 3 per 17.29 m half cell, 2 per 12.97 m half cell (about 1.3 x Main Ring density) | 21, pneumatic fail-closed sector valves 170 to 1000 ft apart | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 248, 251, 258] |
+| MI 8 GeV line | 3e-7 Torr | 60 x 30 l/s | about 50 ft | 4 (valves at 809, 828, 846, 852) | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 251, 261] |
+| MI 150 GeV lines | 5e-7 Torr | 30 l/s; 60 l/s at kickers; 30 l/s every 1 m at Lambertsons | about 8 m | Lambertson sets between valve pairs | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 274] |
 
 Pressure estimate for a line with pumps every $L$
 [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 497]:
@@ -841,6 +1228,26 @@ around the foil and the momentum collimator for frequent maintenance
 must be at least 20 m upstream of a window (water vapour travels about 15 m
 in the 27 ms closing time) [jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport p. 497].
 
+Main Injector vacuum practice [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 248-260]:
+- Sector valves isolate the RF cavity groups so the cavities stay under
+  vacuum during lattice maintenance. Valves close on Pirani-gauge or
+  ion-pump-current permits; each has a ballast air tank to close once
+  without power.
+- Between each pair of sector valves: two convectron gauges and one cold
+  cathode gauge, mounted on the quadrupole chambers with Conflat flanges;
+  48 roughing ports (2 1/2 in), 50 utility valves.
+- All permanently installed seals are metal; elastomers only in the valve
+  gates.
+- Pump-down test of a full half cell (Fig. 3.2-10, read from figure,
+  approx.): unpolished tube with 20 l/s pumps about 4e-7 Torr after 8 days;
+  polished tube with 30 l/s triodes about 1.5e-8 Torr after 40 to 52 days;
+  second and third pump-downs about 5e-9 to 8e-9 Torr within 3 to 20 days.
+- Note (not in source): one 30 l/s pump per 5.76 m (17.2886/3) and per
+  6.48 m (12.9664/2). The 8 GeV line, with pumps every 15 m, reaches 3e-7
+  Torr; the 150 GeV lines with older hardware at 8 m reach 5e-7 Torr. The
+  Booster's 5e-7 Torr design (one 600 l/s pump per 9.9 m) is in the same
+  range as the transfer lines.
+
 ## Consequences for the Booster replacement
 
 Requirements from `master_prompt.txt`: 474.2 m, dipole field below 1.4 T,
@@ -857,13 +1264,23 @@ fit in the existing tunnel, minimize peak β.
    a 24-cell doublet ring with two dipoles per cell has 24 doublet gaps and
    at least 96 quad-dipole or dipole-dipole boundaries; with 0.85 m each
    that is 24 x 0.47 + 96 x 0.85 = 92.9 m of minimum gaps, 20% of the ring,
-   before any straight.
+   before any straight. Note (not in source): if the two dipoles of each
+   cell sit side by side (doublet, D, D, doublet), there are 48 quad-dipole
+   gaps and 24 dipole-dipole gaps; with Main Injector practice (1.3 m
+   quad-to-dipole holding all slot equipment, 0.36 m dipole-to-dipole) this
+   costs 24 x 0.47 + 48 x 1.3 + 24 x 0.36 = 82.3 m (17% of the ring). The MI
+   slot puts correctors, BPM, sextupole and pumps inside that 1.3 m, while
+   the PD2 0.85 m holds nothing but the magnet ends and bellows.
 2. **Dipole field below 1.4 T.** Note (not in source): at 8 GeV Bρ = 29.65
    T m, so ρ ≥ 21.18 m and the total bend length is at least 2π x 21.18 =
    133.1 m. A larger field swing raises the eddy heating of any metal chamber
    as $B_{AC}^2$ (item 7 below).
 3. **Stable Twiss.** Place a BPM at every quadrupole and a corrector near it
-   (J-PARC RCS, J-PARC MR, Booster); correctors preferably at peak β, several
+   (J-PARC RCS, J-PARC MR, Booster, Main Injector; MI puts an H trim next to
+   every F quad and a V trim next to every D quad, i.e. at the peak β of
+   each plane, and builds the BPM into the quad pipe
+   [main_injector_1994/05_ch3.1b_magnets p. 209; main_injector_1994/09_ch3.6_instrumentation p. 342]);
+   correctors preferably at peak β, several
    per betatron wavelength [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603; wei_ring_design/01_p001-028 p. 22].
    Leave reserved free slots for trims and octupoles (J-PARC: four per arc
    period) [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 604].
@@ -876,8 +1293,10 @@ fit in the existing tunnel, minimize peak β.
    | quad to quad with BPM, corrector, bellows | | about 1.2 m free (J-PARC RCS) | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 605] |
    | quad to dipole, nothing between | 0.85 m | 0.70 m with bellows and pump cross at 44 mm aperture (Nagaitsev) | PD2 rule; [nagaitsev_lebdev_rcs p. 5, 8] |
    | quad to dipole with BPM, corrector, pump | | 1.1 to 1.8 m free (J-PARC RCS) | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 605] |
-   | magnet to corrector | 0.2 to 0.3 m | corrector 0.2 m | [nagaitsev_lebdev_rcs p. 5] |
-   | magnet to RF cavity | no rule | Booster: 2 x 2.35 m cavities plus BPM and corrector package in 5.68 m flange-to-flange | [bar_rf_booster_tunnel p. 5; pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 54] |
+   | quad to dipole, full slot equipment (sextupole, octupole or trim dipole, BPM in quad pipe, pump port or valve + pump) | | about 1.30 m magnetic per side; 4.73 m dipole to dipole around a 2.13 m quad (Main Injector) | [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257; main_injector_1994/12_appendix_lattice_files p. 509] |
+   | dipole to dipole, same bus, bellows only | 0.36 m (MI, 50.8 mm gap) | | [main_injector_1994/04_ch3.1a_magnets p. 160; main_injector_1994/12_appendix_lattice_files p. 509] |
+   | magnet to corrector | 0.2 to 0.3 m | corrector 0.2 m; MI 0.09 to 0.18 m between short correctors and quads | [nagaitsev_lebdev_rcs p. 5; main_injector_1994/12_appendix_lattice_files p. 509] |
+   | magnet to RF cavity | no rule | Booster: 2 x 2.35 m cavities plus BPM and corrector package in 5.68 m flange-to-flange; MI: 0.85 m minimum quad end to cavity end, 1.01 m cavity to cavity | [bar_rf_booster_tunnel p. 5; pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 54; main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305, 307] |
    | absolute floor | 0.2 m | not enough for any device | [padidar_lattice_optimization p. 4, 8] |
 
    Notes (not in source):
@@ -894,6 +1313,20 @@ fit in the existing tunnel, minimize peak β.
    - Physical and magnetic gaps differ by the fringe extension: for a 0.1 m
      dipole gap this is about 0.04 to 0.06 m per end (J-PARC MR ratio 0.41 to
      0.54 of the gap), for the 210 mm J-PARC RCS gap up to 0.13 m per end.
+     Coil ends beyond the steel: MI dipole about 0.16 m (my reading of
+     Fig. 3.1-1), MI sextupole 0.04 m, trim dipole 0.06 m, 3Q120 quad 0.15 m.
+   - A rule set a design agent can use, built from the MI slot and the
+     tighter rules above (magnetic lengths): quad to quad (doublet, nothing
+     between) ≥ 0.47 m; dipole to dipole (bellows only) ≥ 0.36 m; quad to
+     dipole with nothing between ≥ 0.85 m; quad to dipole holding a
+     corrector, BPM and pump ≥ 1.2 to 1.3 m (J-PARC RCS 1.13 m free, MI
+     1.30 m); short corrector or sextupole to a neighbouring magnet ≥ 0.1 to
+     0.2 m; sector valve plus ion pump plus bellows ≥ 0.8 m (MI 0.80 to
+     0.83 m; J-PARC valve alone 0.505 m); quad to RF cavity ≥ 0.85 m
+     (MI); add the coil end overhang if the gap is measured between physical
+     ends. The MI numbers come from a 1.5 mm stainless pipe of 4.8 x 2.1 in;
+     a ceramic chamber with RF-shield flanges at 20 Hz needs more per joint
+     (J-PARC: 0.2 m bellows, 0.38 m BPM).
 5. **0.8 to 8 GeV.** Note (not in source): Bρ goes from 4.881 to 29.65 T m
    (ratio 6.07), against 9.29 to 29.65 T m (ratio 3.19) in the Nagaitsev 2 to
    8 GeV design. For the same peak field the swing $B_{AC}$ is larger: with
@@ -936,7 +1369,14 @@ fit in the existing tunnel, minimize peak β.
      or 45.9 T/s (0.874 T); Wei quotes about 50 T/s for RCS magnets
      [wei_ring_design/01_p001-028 p. 21].
    - At 25 Hz J-PARC chose ceramic; at 15 Hz the Booster and PD2 chose no
-     chamber; metal chambers have been proposed up to 15 Hz only.
+     chamber; metal chambers have been proposed up to 15 Hz only. The MI's
+     16 gauge stainless pipe ran at about 4.5 T/s, 10 to 16 times below the
+     20 Hz ramp rate [main_injector_1994/04_ch3.1a_magnets p. 159].
+   - RF cavity packing: MI cavities (1.81 m, 53 MHz) at λ/2 pitch fill a
+     17.29 m half cell with four or five cavities; the Booster cavities are
+     2.35 m [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305; bar_rf_booster_tunnel p. 5].
+     Give each RF group its own sector valves (MI practice)
+     [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 248].
 8. **Injection straight ≥ 8 m.** The present Booster long straight is 5.68 m
    flange-to-flange and is completely filled by the 800 MeV chicane (four
    0.69 m dipoles), foil changer 0.30 m and 0.5 m absorber, with drifts down
@@ -947,7 +1387,9 @@ fit in the existing tunnel, minimize peak β.
    Note (not in source): if 8 m is meant flange-to-flange, the magnetic drift
    must be about 8.16 m or more (the Booster's 6.0 m magnetic is 5.68 m
    flange-to-flange, 0.16 m per end). Details in
-   `injection_straight_and_h_minus_injection.md`.
+   `injection_straight_and_h_minus_injection.md`. For the extraction
+   straight, MI 8 GeV kickers are 1.95 m magnetic and 2.24 m physical each
+   [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 320].
 9. **Tunnel fit.** Transverse sizes of magnets and devices (J-PARC Table
    4.2.1: bend with duct 2.1 m wide, quad 2.0 m, collimator 2.5 m, kicker
    tank 2.4 m [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 606]) and
@@ -967,11 +1409,18 @@ fit in the existing tunnel, minimize peak β.
   (0.740 in, drawing reading) and the MI γt-jump Inconel flange sheet
   (3/16 in). J-PARC states only the type (chain clamp, Helicoflex).
 - **Gate valve body length** is given only by J-PARC RCS (505 mm) and the
-  PIP-II "vacuum bypass and valve" (0.45 m). Booster and PD2 valve lengths are
-  not given.
+  PIP-II "vacuum bypass and valve" (0.45 m). Booster, PD2 and MI valve body
+  lengths are not given; the MI slot only bounds valve + pump + bellows at
+  about 0.8 m (derived).
 - **BPM lengths** are known for J-PARC RCS (380 mm), J-PARC MR (0.330 m, plan
-  label) and the present Booster stripline (6 in). No source gives a BPM length
-  for a Booster-size RCS design (PD2, Nagaitsev, Eldred are silent).
+  label), the MI in-quad BPM section (16.75 in = 0.425 m) and the present
+  Booster stripline (6 in). No source gives a BPM length for a Booster-size
+  RCS design (PD2, Nagaitsev, Eldred are silent).
+- **MI quad slot interpretation**: the drawing (Fig. 3.2-8) gives only a few
+  dimensions and does not say whether "dipole to dipole" is between steel,
+  coil or flange ends; the lattice appendix prints no element lengths, so
+  the per-element gaps in section 3.3 rest on lengths taken from the magnet
+  chapter. The total (4.73 m) agrees between drawing and lattice.
 - **Magnet-to-cavity spacing** has no stated rule in any source. Only used
   configurations (Booster long straight, PD2 7.05 m) exist.
 - **Magnetic or physical?** Chou does not say whether his free spaces are
@@ -992,6 +1441,22 @@ fit in the existing tunnel, minimize peak β.
     2.36 m [booster_1973/02_p054-097 p. 89] (small).
   - Booster turbo roughing target 5e-6 Torr (p. 61) against 5e-5 Torr (p. 64)
     [booster_1973/02_p054-097].
+  - MI BPM stripline length: 250 mm (Table 3.6-3) [main_injector_1994/09_ch3.6_instrumentation p. 346]
+    against "about 40 cm" [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123]
+    and an 18 cm stripline in a figure caption [main_injector_1994/09_ch3.6_instrumentation p. 349];
+    the BPM pipe section is 16.75 in in the vacuum drawings.
+  - MI IQC/IQD: printed steel lengths (2.5394, 2.9452 m) exceed the printed
+    effective lengths by only 8.1 and 6.2 mm, although each end adds 28 mm
+    of effective length beyond the laminations; the stated effective
+    lengths also do not follow exactly from the stated strength ratio
+    [main_injector_1994/05_ch3.1b_magnets p. 188, 191].
+  - MI dipole spacing: 0.355 m between magnets (text) against 1.195 in
+    drawn between magnets with "14.000 at center" [main_injector_1994/04_ch3.1a_magnets p. 139, 160];
+    I read these as steel-to-steel and coil-to-coil.
+  - MI Lambertson and C-magnet lengths differ between Tables 3.1-2 and 3.1-3,
+    and the C-magnet iron is 132 in on the drawing and 131.1 in in the table
+    [main_injector_1994/04_ch3.1a_magnets p. 137, 141; main_injector_1994/06_ch3.1c_magnets p. 222-223].
+  - MI cavity overall length "71 1/4" has no unit printed (inches assumed).
   - Spacing rules themselves disagree: 0.2 m (Padidar) against 0.47/0.85 m
     (PD2) against used free lengths of 1.1 to 1.8 m (J-PARC RCS). The
     difference is what the drift must hold (nothing, bellows only, or BPM
@@ -1006,7 +1471,14 @@ fit in the existing tunnel, minimize peak β.
   4 x 6 in) are not given; J-PARC and SNS numbers are for 190 to 314 mm
   apertures.
 - **Coil end overhang of ring magnets** is given only for the PD2 dipole coil,
-  the Booster gradient magnet and J-PARC transport magnets; no quadrupole
-  coil end length for an RCS ring magnet is given.
+  the Booster gradient magnet, J-PARC transport magnets and MI/Fermilab
+  beamline magnets (3Q120 quad 6 in per end, sextupole, trim dipole,
+  Lambertson, C-magnet). The MI dipole and ring quad coil end lengths are
+  not printed. No quadrupole coil end length for an RCS ring magnet is
+  given.
+- **Interference at short distances**: the only measurement (MI, 0.355 m
+  between 50.8 mm gap dipoles, 0.6e-4) is at 7 gap heights; nothing is
+  measured closer, and nothing for quad-to-dipole or quad-to-corrector
+  pairs.
 - **Booster corrector package length** is not in the 1973 report; the 0.6 m
   value comes from the PIP-II list.

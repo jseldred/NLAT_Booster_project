@@ -13,6 +13,7 @@ PDF page numbers are the ones `pdftotext -f` and the Read tool use.
 |---|---|---|---|
 | `JPARC TDR.pdf` | 822 | 564 | 258 |
 | `PIP2_CDR.pdf` | 257 | 96 | 161 |
+| `Main_Injector_1994.pdf` | 623 | 554 | 69 |
 | `ProtonDriver2_2002.pdf` | 234 | 230 | 4 |
 | `MADX_Users_Guide.pdf` | 291 | 191 | 100 |
 | all other files in `references/` | all | all | none |
@@ -59,6 +60,15 @@ The table of contents is in `sources/pip2_cdr/01_ch1-2.1_goals_linac.md`.
 | 217-222 | 3.8 | machine protection system |
 | 223-257 | 4 | siting and conventional facilities, site power, fluids |
 
+### `Main_Injector_1994.pdf` (page offset varies by chapter; see the header of each page in `sources/main_injector_1994/`)
+
+| PDF pages | section | content |
+|---|---|---|
+| 372-385 | 3.7 (WBS 1.1.9) | controls |
+| 386-402 | 3.8 (WBS 1.1.10) | safety system |
+| 431-444 | 3.10 (WBS 1.1.13) | installation |
+| 482-505 | appendices | integrated and summary schedules, budget data sheets |
+
 ### `ProtonDriver2_2002.pdf`
 
 | PDF pages | section | content |
@@ -99,6 +109,9 @@ All numbers and tables were kept unless stated; the prose was compressed.
 | `ProtonDriver2_2002.pdf` | 109-122, 134-141 | Ch. 8 linac, Ch. 9 transport lines, Ch. 11 ES&H | `protondriver2_2002/04_...` | prose |
 | `MADX_Users_Guide.pdf` | 83-85, 89-94, 96-100, 103 | 11.9, 11.10, 11.14-11.18, 11.22, 11.23, 11.30: solenoid, elliptic nonlinear lens, travelling-wave cavity, RF multipole, crab cavity, AC dipole, electrostatic separator, beam-beam, wire, SixTrack marker | `madx_users_guide/03_...` | syntax and attributes only; no examples, figures or the elliptic-lens equations |
 | `ProtonDriver2_2002.pdf` | 197-226 | Ch. 19-21 Main Injector radiation, technical systems, beamlines | `protondriver2_2002/06_...` | prose |
+| `Main_Injector_1994.pdf` | 445-481 | Ch. 4 civil construction | `main_injector_1994/11_...` | complete for enclosure cross-sections, aisle, alcoves, hatches, shielding, the 8 GeV line connection to the Booster enclosure; site work, utilities, permits and building architecture summarized |
+| `Main_Injector_1994.pdf` | 546-623 | construction drawings | `main_injector_1994/11_...` | the 18 drawings with enclosure cross-sections or component placement transcribed with dimensions (incl. AS-9, AS-16 of the existing Booster enclosure, pp. 562, 569); the rest listed by page and title |
+| `Main_Injector_1994.pdf` | 506-543 | appendix lattice files (MAD 8.17 output) | `main_injector_1994/12_...` | element-by-element tables not transcribed; ring summary, one arc cell, one dispersion suppressor, straights, extrema and 8 GeV line end optics kept. No MAD input is printed |
 
 ## Read but not recoverable from the scan
 
@@ -110,6 +123,11 @@ All numbers and tables were kept unless stated; the prose was compressed.
 - `BAR_RF_Booster_Tunnel.pptx`: the slides could not be rendered (no
   converter installed). Text, tables and embedded images were read; the
   position of labels on the slides is approximate.
+- `Main_Injector_1994.pdf`: OCR of a scan; the text layer scrambles most
+  tables, so values were read from page images. Small dimensions on several
+  drawings (abort, Figs. 3.9-14, -17, -18; 8 GeV line layout, Fig. 3.2-14
+  sheets 2-9) are illegible. The handbook mixes revisions (Aug 1994, Nov 1995,
+  Dec 1996, Feb 1997); the 8 GeV line pages differ between revisions.
 - Each page under `sources/` lists its own unreadable items under `## Caveats`.
 
 ## Figures

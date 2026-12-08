@@ -1,7 +1,7 @@
 ---
 topic: instabilities_and_impedance
 scope: Collective instabilities and impedance (longitudinal and transverse thresholds, resistive wall, laminated magnets without beam pipe, negative-mass instability, electron cloud, dampers, beam loading and Robinson stability) and what they imply for chamber and lattice choices.
-sources: [wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/13_ch10b_parameter_list, nagaitsev_lebdev_rcs, eldred_valishev_rcs, tang_ring_design, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, bar_rf_booster_tunnel]
+sources: [wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/13_ch10b_parameter_list, nagaitsev_lebdev_rcs, eldred_valishev_rcs, tang_ring_design, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, bar_rf_booster_tunnel, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/09_ch3.6_instrumentation]
 updated: 2026-12-08
 ---
 
@@ -24,7 +24,18 @@ coupling impedances that drive them, as treated in the references:
 - the trade-off between vacuum chamber impedance and eddy-current heating;
 - electron cloud and the electron-proton (e-p) instability;
 - beam loading and Robinson stability;
-- dampers, feedback and inductive inserts.
+- dampers, feedback and inductive inserts;
+- coherent and incoherent tune shifts from image fields (summary only) and
+  slow emittance growth from intrabeam and beam-gas scattering (Section 11).
+
+The Fermilab Main Injector Technical Design Handbook (1994/1995, "MI 1994"
+below) adds a complete impedance budget for a Fermilab ring with a metal
+chamber in the magnets (space charge, resistive wall, BPMs, bellows, vacuum
+valves, laminated Lambertson septa, RF cavity modes), microwave thresholds in
+both planes, coupled-bunch growth times, and a damper sizing formula. Its
+injection point (8.9 GeV/c momentum, 8.0 GeV kinetic, $\gamma = 9.53$) is the
+extraction point of the Booster replacement, so its 8.9 GeV numbers apply
+directly to the beam a new Booster delivers.
 
 For each instability the page gives the threshold or growth-rate formula with
 all symbols, the scaling with quantities the lattice designer controls
@@ -66,7 +77,13 @@ Neighbouring pages (material that is only summarised here):
   imaginary transition gamma; then $\eta = -1/31.6^2 - 1/\gamma^2$
   [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 288].
   Nagaitsev and Lebedev do not state their sign convention
-  [nagaitsev_lebdev_rcs p. 13].
+  [nagaitsev_lebdev_rcs p. 13]. MI 1994 writes $\eta = \gamma_t^{-2} - \gamma^{-2}$
+  with $\gamma_t = 21.8$, the same sign as this page
+  [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130].
+  MI 1994 labels its injection energy "8.9 GeV"; it is the momentum
+  8.9 GeV/c (kinetic 8.0 GeV)
+  [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8-9]. This
+  page keeps the source label "8.9 GeV" when quoting MI 1994.
 - Chromaticity: unnormalized, $\Delta\nu = \xi\,\Delta p/p$ (PD2
   [protondriver2_2002/01_ch01-03_layout_optics p. 29], Nagaitsev [nagaitsev_lebdev_rcs p. 5]).
   "Natural chromaticity" is the value without sextupoles; it is negative.
@@ -108,6 +125,7 @@ Machines referred to on this page (one row per machine):
 | SNS accumulator | 1 GeV (no acceleration) | 248 m | 60 Hz | below | 2 MW | [wei_ring_design/01_p001-028 p. 5], [wei_ring_design/02_p026-050 p. 31] |
 | LANL PSR accumulator | 0.8 GeV (no acceleration) | 90.2 m | (not given here) | $\eta$ = -0.187 | 3e13 | [wei_ring_design/02_p026-050 p. 34], [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 288] |
 | Fermilab Main Injector (MI) | 8 to 120 GeV | 3319.4 m | 1.533 s cycle (PD era) | 21.6 (crosses) | 6 x 2.5e13 | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 144-145, 159] |
+| Fermilab Main Injector, 1994 design (MI 1994) | 8 GeV (8.9 GeV/c) to 120 or 150 GeV | 3319.419 m (7 x Booster) | < 1.5 s (120 GeV), 2.4 s (150 GeV) | 21.8 (crosses); $\eta = -0.0089$ at injection (Note below) | 498 bunches x 6e10 = 3e13, h = 588 (53 MHz) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9], [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116, 130] |
 | Fermilab Recycler | 8 GeV fixed | 3319.4 m | | 21.6 | 972 bunches of 8.2e10 | [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88] |
 | BAR (Booster accumulator ring proposal) | 0.8 GeV fixed | 485.49 m | 20 Hz / 100 Hz | 6.36 | 1e13 | [bar_rf_booster_tunnel p. 3, 11] |
 
@@ -130,6 +148,14 @@ choices of $\gamma_t$, from $\eta = 1/\gamma_t^2 - 1/\gamma^2$:
 
 The injection value of $\eta$ hardly depends on the lattice; the extraction
 value does, by an order of magnitude. Most thresholds below scale with $|\eta|$.
+
+Note (not in source): MI 1994 at injection (8.9 GeV/c, $\gamma = 9.53$,
+$\gamma_t = 21.8$) has $\eta = 1/21.8^2 - 1/9.526^2 = 0.00210 - 0.01102 = -0.0089$,
+$E_{total} = 8.938$ GeV, $f_0 = 0.9945c/3319.4\ \text{m} = 89.8$ kHz,
+$R = 528.3$ m. Its $|\eta|$ at 8 GeV lies between the $\gamma_t = 15.17$ and
+$\alpha_c = 0$ rows of the table above, so its 8.9 GeV thresholds are a
+direct reference for the extraction end of the Booster replacement once the
+current and ring size are scaled.
 
 ## Short answers for the designer
 
@@ -260,6 +286,51 @@ value does, by an order of magnitude. Most thresholds below scale with $|\eta|$.
     $\chi = \max\beta/\rho^2 \le 0.012$ m$^{-1}$ as an eddy-heating figure of
     merit for an Inconel 718 chamber at 15 Hz [eldred_valishev_rcs p. 16-17].
     Minimizing peak beta helps impedance ($b^{-3}$), heating and Landau damping.
+21. MI 1994 gives the only full impedance budget for a Fermilab ring with a
+    metal (316L, 1.5 mm) chamber in the magnets. At 8.9 GeV/c the
+    longitudinal microwave limit is $|Z_\parallel/n| < 36.9\ \Omega$ and the
+    sum of all components is about 10 to 13 $\Omega$, dominated by space charge
+    ($-j12.3\ \Omega$); resistive wall, bellows (0.25 to 0.5 $\Omega$),
+    valves (resonances to about 3 $\Omega$) and BPMs ($j0.095\ \Omega$) are
+    small [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 117, 123-124, 130-133].
+22. The same budget at 8.9 GeV/c: transverse $|Z_\perp| < 500$ M$\Omega$/m at
+    0.81 GHz, narrowband $R_\perp/Q < 71.6$ M$\Omega$/m; laminated Lambertson
+    septa exposed to the beam (25.8 m) add a transverse
+    $(1+j)26.8/\sqrt n$ M$\Omega$/m, more than the whole 3.3 km beam pipe at the
+    lowest sideband (-35 versus -27.8 M$\Omega$/m)
+    [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 122-123, 127-128, 133].
+    Exposed laminations are the largest low-frequency transverse source even
+    when they are a small fraction of the ring.
+23. MI 1994 resistive-wall coupled-bunch growth at 8.9 GeV/c: 0.35 ms at zero
+    chromaticity, 2 ms at $\xi = -20$; the Main Ring was stable at
+    $2\times10^{13}$ with any one of damper on, $\xi$ = -30 to -40, or octupoles
+    on [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123].
+    Damper gain needed 470 V/mm [main_injector_1994/09_ch3.6_instrumentation p. 360].
+24. Damper sizing: 1/e damping time $N_D \approx 2/(G\sqrt{\beta_k\beta_d}\sin\Delta\psi)$
+    turns, $G$ the kick angle per unit displacement; put kicker and pickup at
+    high beta about 90 degrees apart; for injection errors damp faster than
+    decoherence, $N \approx 1/(\xi\,\Delta p/p)$ turns (100 turns for $\xi = 10$,
+    $\Delta p/p = 10^{-3}$) [main_injector_1994/09_ch3.6_instrumentation p. 359-360].
+25. Cavity HOMs: with 18 reused Main Ring 53 MHz cavities, longitudinal
+    coupled-bunch growth times are 2.1 ms (223 MHz mode, 111 k$\Omega$ per
+    cavity) to about 90 ms; passive HOM dampers cut the 128 MHz mode 25 times
+    and the 223 MHz mode about 10 times; a short-batch instability depends on
+    $R/Q$, not $R$, so passive dampers do not help and active feedback is needed
+    [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 119-120].
+26. Intrabeam and beam-gas scattering are slow: MI 1994 at 8.9 GeV/c, 6e10 per
+    bunch: IBS longitudinal growth time 45 s, transverse damping times 7800 s
+    and 6300 s; beam-gas 1% emittance growth in 44 s at $10^{-8}$ Torr
+    [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 114-115].
+    Note (not in source): both are 1000 times slower than a 25 ms
+    acceleration ramp; no source computes IBS at 0.8 GeV.
+27. A longitudinal emittance that is too small is an instability risk:
+    MI 1994 requires about 0.2 eVs at transition against negative-mass
+    instability, while the Booster delivered 0.06 eVs (bucket area limited to
+    about 0.08 eVs early in its cycle)
+    [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 113-114].
+    A Booster replacement that does not cross transition does not need
+    controlled blow-up for itself, but the downstream ring sets its own
+    longitudinal emittance requirement (`extraction_and_downstream_requirements.md`).
 
 ## 1. Coupling impedance: definitions and contributors
 
@@ -324,6 +395,17 @@ Numbers:
 | SNS (1 GeV, 248 m) | $-j196\ \Omega$ | $j(-5.8+0.45)\times10^3$ k$\Omega$/m | [wei_ring_design/02_p026-050 p. 31] |
 | PD2 (0.6 to 8 GeV, 474.2 m, 4 in x 6 in) | about 330 $\Omega$ at injection to 20 $\Omega$ at extraction (from figure) | $i54$ to $i7.3$ M$\Omega$/m (y), $i70$ to $i7.6$ M$\Omega$/m (x) | [protondriver2_2002/02_ch04_beam_dynamics p. 48] |
 | MI (8 GeV injection) | about 7 $\Omega$ at injection (from figure) | | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 150] |
+| MI 1994 (8.9 GeV/c, elliptical pipe 5.08 x 12.3 cm modelled as rectangular, round beam $a$ = 2.7 mm for 20$\pi$ mm mrad 95% normalized) | $-j12.3\ \Omega$ | $-j317$ (x), $-j303$ (y) M$\Omega$/m | [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 117] |
+
+The two MI values at injection differ (about 7 $\Omega$ in PD2 Chapter 14,
+12.3 $\Omega$ in MI 1994); the sources do not reconcile them (different beam
+size and pipe assumptions are possible; PD2 does not state its beam radius
+on the extracted page). MI 1994: the longitudinal space-charge impedance is
+below the microwave threshold except near transition, where the budget goes
+to zero (no Landau damping from revolution-frequency spread) but the growth
+rate also goes to zero; transverse space-charge impedance does not cause
+microwave instability because the tune spread always gives Landau damping
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 117].
 
 PD2: the transverse space-charge impedance is much larger than the stability
 limits, but a reactive impedance does not cause instability if the resistive
@@ -355,6 +437,42 @@ $|Z_1^y| = 0.07$, $|Z_1^x| = 0.14$ M$\Omega$/m at $f_0$
 [protondriver2_2002/02_ch04_beam_dynamics p. 47-48]. MI, stainless
 $\rho = 7.4\times10^{-6}\ \Omega$m (as printed), elliptic chamber 2h = 5.08 cm:
 10.6 $\Omega$ at $f_0$ [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 150].
+
+MI 1994 resistive-wall impedance from exact solutions for a circular pipe
+($b$ = 2.39 cm) and a rectangular pipe (4.78 cm high, 12.0 cm wide, 1.5 mm
+wall), resistivity 74 µ$\Omega$ cm (316L stainless), as a function of the
+revolution harmonic $n$; $n_c = 0.922$ is where the skin depth equals the
+wall thickness (thin-wall regime below, thick-wall above) (Table 2.9-6)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 122, 126]:
+
+| pipe | quantity | $n < n_c$ (thin wall) | $n > n_c$ (thick wall) |
+|---|---|---|---|
+| circular | $Z_\parallel/n$ | $10.9/n\ \Omega$ | $(1+j)\,11.3/\sqrt n\ \Omega$ |
+| circular | $Z_\perp$ | $20.3/n$ M$\Omega$/m | $(1+j)\,21.1/\sqrt n$ M$\Omega$/m |
+| rectangular | $Z_\parallel/n$ | $10.8/n\ \Omega$ | $(1+j)\,11.2/\sqrt n\ \Omega$ |
+| rectangular | $Z_{\perp x}$ | $8.24/n$ M$\Omega$/m | $(1+j)\,8.55/\sqrt n$ M$\Omega$/m |
+| rectangular | $Z_{\perp y}$ | $16.7/n$ M$\Omega$/m | $(1+j)\,17.3/\sqrt n$ M$\Omega$/m |
+
+$Z_{\perp y}$ of the flat pipe is not much below the circular one; $Z_{\perp x}$
+is about half of $Z_{\perp y}$. The text calls the low-frequency impedance
+"proportional to $\sqrt\omega$ and therefore sharply peaked at the origin";
+the table shows $1/\sqrt n$ and $1/n$, so "$\sqrt\omega$" should be read as
+$1/\sqrt\omega$ (flagged on the source page)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 122].
+
+Note (not in source): check of the thick-wall circular entry with Wei Eq. 37:
+$\delta_s(\omega_0) = \sqrt{2\rho/(\mu_0\omega_0)} = \sqrt{2\times7.4\times10^{-7}/(4\pi\times10^{-7}\times2\pi\times89.8\times10^3)} = 1.45$ mm;
+$R Z_0\delta_s/b^3 = 528.3\times377\times1.45\times10^{-3}/0.0239^3 = 21.1$ M$\Omega$/m,
+as printed. At the lowest sideband ($n = 0.6 < n_c$) the rectangular vertical
+thin-wall entry gives $16.7/0.6 = 27.8$ M$\Omega$/m, the value MI 1994 uses
+for the coupled-bunch growth (Section 6).
+
+Resistivity conflict: MI 1994 gives 74 µ$\Omega$ cm $= 7.4\times10^{-7}\ \Omega$m
+for the MI stainless pipe; PD2 Chapter 14 prints $7.4\times10^{-6}\ \Omega$m
+for the same ring [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 150].
+Note (not in source): the MI 1994 value agrees with the 73 µ$\Omega$ cm that
+Eldred and Valishev give for 316LN; the PD2 value is probably a factor 10
+misprint.
 
 Thin wall (Nagaitsev Eq. 6, Gaussian units), real part per unit length at the
 lowest betatron sidebands, valid for $\sqrt{a_w d_w} \ge \delta_w \ge d_w$
@@ -483,6 +601,45 @@ frequency, above 50 MHz where active transverse damping is very hard;
 $\mu = 500$ is not justified above about 10 MHz, so the steel curve is somewhat
 too high there but still far above stainless [nagaitsev_lebdev_rcs p. 9].
 
+Laminated septum magnets exposed to the beam (MI 1994 Lambertsons)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 127-129]:
+
+- Concern: low-frequency impedance from bare laminations. Model: annular
+  laminations 0.953 mm thick, inner radius $b$ = 2.54 cm, outer radius
+  $d$ = 5.08 cm; the image current flows radially out in one lamination,
+  crosses over and flows back in the next, confined to one skin depth;
+  impedance = resistance along this path. Lamination resistivity
+  20 µ$\Omega$ cm, relative permeability $\mu$ = 100; 25.8 m of Lambertsons
+  in the ring.
+- Results (Eqs. 2.9-3 to 2.9-5), $n$ the revolution harmonic:
+  $$\frac{Z_\parallel}{n} = (1+j)\frac{16.4}{n}\ \mathrm{M\Omega},\qquad Z_\perp = \frac{2c}{b^2}\frac{Z_\parallel}{\omega},\qquad Z_\perp = (1+j)\frac{26.8}{\sqrt n}\ \mathrm{M\Omega/m}.$$
+  The printed exponents are mutually inconsistent: with the middle relation,
+  $Z_\perp \propto Z_\parallel/n$, so a $1/\sqrt n$ transverse law implies
+  $Z_\parallel/n \propto 1/\sqrt n$, not $1/n$ (flagged on the source page;
+  the "M$\Omega$" unit of $Z_\parallel/n$ is also as printed). The transverse
+  form is the one used in the growth-rate estimate: at $n = 0.6$,
+  $26.8/\sqrt{0.6} = 34.6$, the "-35 M$\Omega$/m" of Section 6 (Note (not in
+  source): arithmetic mine).
+- Aperture sensitivity: 10% larger $b$ lowers $Z_\parallel$ by 10% and
+  $Z_\perp$ by 25%.
+- Higher frequencies: the gap between laminations treated as a radial
+  waveguide (gap $\varepsilon$ = 6, $\sigma$ = 0.01 S/m; lamination
+  $\sigma = 0.5\times10^7$ S/m, gap 0.02859 mm). Fig. 2.9-3 (read from figure,
+  approx.): Re $Z_\parallel/n$ above 2 $\Omega$ near zero frequency, about
+  0.7 $\Omega$ at 0.15 GHz, about 0.75 $\Omega$ at 0.45 GHz, about 0.1 $\Omega$
+  from 1.2 to 2 GHz. Fig. 2.9-4: Re $Z_\perp$ above 2 M$\Omega$/m near zero,
+  about 1.2 M$\Omega$/m at 0.4 GHz, about 0.15 M$\Omega$/m at 1.5 to 2 GHz.
+- At the lowest betatron sideband (54 kHz) the 25.8 m of Lambertsons give
+  -35 M$\Omega$/m against -27.8 M$\Omega$/m for the entire 3319 m beam pipe
+  (Section 6).
+
+Note (not in source): per metre, the Lambertsons give about 35/25.8 = 1.4
+M$\Omega$/m$^2$ at 54 kHz, the pipe about 27.8/3319 = 0.0084 M$\Omega$/m$^2$,
+a ratio of about 160. For the Booster replacement this means that any
+laminated element whose steel the beam sees (septa, Lambertsons, the present
+Booster gradient magnets) must be counted in the transverse budget even if it
+is short. MI 1994 does not discuss shielding the Lambertson laminations.
+
 Consequences drawn by the sources:
 
 - Eldred and Valishev: above PIP-II intensity a beam pipe in the dipoles
@@ -538,6 +695,85 @@ SNS impedance budget below 10 MHz, $f_{rev}$ = 1.058 MHz (Wei Table V)
   and RF cavities; transverse narrow-band sources are wall resistivity,
   kickers and cavities [jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 233].
 
+MI 1994 component impedances (3319.4 m ring, 316L elliptical chamber
+5.08 x 12.3 cm in the magnets)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116-130]:
+
+- BPMs (208): four striplines cut out of the elliptical pipe, two on top and
+  two on the bottom, 40 mm apart centre to centre, each about 1 cm wide,
+  40 cm long, 50 $\Omega$, downstream end shorted. Total, low-frequency
+  limit: $Z_\parallel/n = j0.095\ \Omega$, $Z_{\perp y} = j5.15$ k$\Omega$/m,
+  $Z_{\perp x} = j2.66$ k$\Omega$/m; small because the striplines are narrow
+  (p. 123-124).
+- Bellows (516): 10 to 17 convolutions over one inch, 1.28 cm deep, modelled
+  as a circular pipe of radius 2.67 cm (TBCI). Each bellows as two resonators
+  (Eq. 2.9-1)
+  $$Z_\parallel(\omega) = \frac{R_s}{1 + jQ(\omega/\omega_r - \omega_r/\omega)},$$
+  $R_s$ = 40 $\Omega$, $Q$ = 5.3, $\omega_r/2\pi$ = 4 GHz and $R_s$ = 120
+  $\Omega$, $Q$ = 4.3, $\omega_r/2\pi$ = 8.5 GHz. Ring total: $R_s/n$ = 0.47
+  $\Omega$ ($R_s/Q$ = 3.9 k$\Omega$) at 4 GHz and 0.658 $\Omega$ (14.4
+  k$\Omega$) at 8.5 GHz. Transverse (Eq. 2.9-2)
+  $Z_\perp(\omega) = (1/\omega)\,R_\perp\omega_r/(1 + jQ(\omega/\omega_r - \omega_r/\omega))$
+  (the "1 +" is not legible in the scan; form taken by analogy with Eq.
+  2.9-1), $R_\perp$ = 1.5 k$\Omega$/m, $Q$ = 5.3, 8 GHz; ring total
+  $R_\perp/n$ = 8.74 k$\Omega$/m, $R_\perp/Q$ = 146 k$\Omega$/m. The
+  resonances (widths 0.75 and 2.0 GHz) are wider than the bunch spectrum
+  (rms spread 0.13 GHz at 8.9 GeV, 0.23 GHz at 150 GeV), so the bellows are
+  treated as broadband. The bellows will be shielded (RF fingers), which
+  roughly halves their contribution (p. 124-125, 130). The shielded bellows
+  hardware (316L convolutes, 3 1/4 in long, sliding insert with stainless
+  spring fingers) is in [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257].
+- Vacuum valves (30), two shapes modelled with MAFIA, with and without
+  pillbox cavities beside the gate; pipe as a 5.12 x 12.3 cm ellipse,
+  74 µ$\Omega$ cm. Modes per valve (Table 2.9-7) (p. 125-127):
+
+| valve | plane | frequency (GHz) | impedance per valve | $Q$ |
+|---|---|---|---|---|
+| with pillbox | $Z_\parallel$ | 1.511 | 76 k$\Omega$ | 2090 |
+| with pillbox | $Z_\parallel$ | 2.460 | 117 k$\Omega$ | 3800 |
+| with pillbox | $Z_{\perp x}$ | 1.52 | 1.7 M$\Omega$/m | 3000 |
+| with pillbox | $Z_{\perp x}$ | 3.11 | 0.071 M$\Omega$/m | 4000 |
+| with pillbox | $Z_{\perp xy}$ (y in Table 2.9-8) | 1.928 | 0.47 M$\Omega$/m | 1980 |
+| with pillbox | $Z_{\perp xy}$ | 3.154 | 0.21 M$\Omega$/m | 3810 |
+| without pillbox | $Z_\parallel$ | 1.30 | 52 k$\Omega$ | 1600 |
+| without pillbox | $Z_\parallel$ | 2.85 | 13.4 k$\Omega$ | 2700 |
+| without pillbox | $Z_{\perp x}$ | 2.95 | 0.422 M$\Omega$/m | 2500 |
+| without pillbox | $Z_{\perp xy}$ | 3.10 | 0.032 M$\Omega$/m | 2500 |
+
+  Net for 30 valves (Table 2.9-8): with pillbox $|Z_\parallel/n|$ = 135 and
+  129 $\Omega$ at the two modes ($R_\parallel/Q$ = 1090 and 924 $\Omega$),
+  $|Z_{\perp x}/n|$ = 3.0 and 0.06 k$\Omega$/m ($R/Q$ = 17 and 0.53
+  "k$\Omega$" as printed), $|Z_{\perp y}/n|$ = 0.650 and 0.178 k$\Omega$/m
+  ($R/Q$ = 7.2 and 1.6); without pillbox 108 and 12.6 $\Omega$ ($R_\parallel/Q$
+  = 975 and 150 $\Omega$), x 0.387 k$\Omega$/m (5.04), y 0.028 k$\Omega$/m
+  (0.384). These are narrow resonances above the beam spectrum, so they are
+  compared with the narrowband limits ($R_\parallel/Q$, $R_\perp/Q$ of
+  Section 2.5) and pass. Coupled-bunch growth times from valve modes are all
+  above 100 ms except 62 ms for the quadrupole mode of the 2.46 GHz mode.
+  The page says $R_\parallel/Q \le 26.7\ \Omega$; Table 2.9-9 gives 26.7
+  k$\Omega$; the valve values of order 1 k$\Omega$ only pass against
+  k$\Omega$, so "$\Omega$" on p. 127 is likely a misprint (source page note).
+- Sector valves in the hardware chapter are RF-shielded gate valves with
+  round-to-elliptical transitions; pump ports have slotted screens that pass
+  the image current [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 250-251].
+- RF cavities: Section 4 (longitudinal HOMs) and Section 5.5 (transverse).
+- Lambertson septa: Section 1.4.
+
+MI 1994 impedance spectra against the microwave limit (Figs. 2.9-5, 2.9-6,
+read from figure, approx.) [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130-132]:
+
+| contribution | 8.9 GeV/c | 150 GeV |
+|---|---|---|
+| limit $|Z_\parallel/n|$ | about 37 $\Omega$ (flat) | about 6.6 $\Omega$ |
+| space charge | about 12 $\Omega$, flat; dominates | small |
+| resistive wall | about 3 $\Omega$ at 1 MHz falling to 0.02 $\Omega$ at 100 GHz | same shape, dominates below 0.3 GHz |
+| vacuum valves | about 0.1 $\Omega$ with resonances to 2 to 3 $\Omega$ at 1.5 and 2.5 GHz | largest contributor |
+| bellows (unshielded) | about 0.25 $\Omega$, peaks 0.4 $\Omega$ at 4 GHz and 0.5 $\Omega$ at 9 GHz | same |
+| total | about 10 to 13 $\Omega$ | about 3 $\Omega$ at 1 MHz, 0.25 $\Omega$ at 0.3 GHz, spikes to 3 $\Omega$ |
+
+Both totals are below the limits; the source concludes the impedance is
+within budget.
+
 Comparison of ring impedances:
 
 | machine | chamber in magnets | $Z_\parallel/n$ broadband | Re $Z_\perp$ (resistive, low frequency) | origin |
@@ -547,6 +783,7 @@ Comparison of ring impedances:
 | Nagaitsev RCS (2 to 8 GeV, 553.2 m, 10 Hz) | 316LN, 22 mm radius, 0.7 mm | not given | about 0.25 $\Omega$/cm$^2$ at 1 MHz (figure) | [nagaitsev_lebdev_rcs p. 9] |
 | SNS (1 GeV, 248 m, 60 Hz) | metal, ceramic kickers | about $j8\ \Omega$ without space charge and extraction kicker, about $j58\ \Omega$ with the kicker (sum of Table V, see note) | resistive wall 8.5 k$\Omega$/m, kicker 33 k$\Omega$/m | [wei_ring_design/02_p026-050 p. 31] |
 | MI (8 to 120 GeV, 3319.4 m) | stainless | $\lesssim 1\ \Omega$ | $-18.9$ M$\Omega$/m at $\nu^c\omega_0$ | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 150-151] |
+| MI 1994 (8 to 150 GeV, 3319.4 m) | 316L, 1.5 mm, 5.08 x 12.3 cm elliptical | about 10 to 13 $\Omega$ total at 8.9 GeV/c including space charge 12.3 $\Omega$; without space charge below about 3 $\Omega$ (figure) | -27.8 M$\Omega$/m (pipe) plus -35 M$\Omega$/m (Lambertsons) at 54 kHz | [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 122-123, 130-131] |
 
 Note (not in source): the SNS sum of the inductive entries of Table V other
 than space charge and the extraction kicker is
@@ -642,6 +879,112 @@ Just after transition space charge drives it until $|\eta|$ is large enough;
 the growth rate peaks at $n_{max} = n_{1/2}/\sqrt3$, 88.6 GHz for the MI.
 This does not occur in a ring that never crosses transition.
 
+### 2.5 MI 1994 microwave budget: broadband and narrowband, both planes
+
+Parameters (Table 2.9-1): 6e10 per bunch, 498 bunches, 3e13 total;
+longitudinal emittance 0.1 eVs at 8.9 GeV/c and 0.25 eVs at 150 GeV;
+transverse 20$\pi$ mm mrad (95% normalized); RF voltage 400 kV at both
+energies; rms bunch length 1.24 ns (8.9 GeV/c) and 0.69 ns (150 GeV); Main
+Ring comparison 3e10 x 1008 [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116, 124].
+
+Longitudinal broadband, Gaussian momentum distribution (Eq. 2.9-6)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130]:
+
+$$\left|\frac{Z_\parallel}{n}\right| = \frac{2\pi|\eta|(E/e)\beta^2}{I_p}\left(\frac{\sigma_p}{p}\right)^2,$$
+
+$E$ beam energy (total energy is not stated on the page; the Note below
+confirms it), $I_p$ peak bunch current, $\sigma_p/p$ rms momentum spread.
+Note (not in source): this is Tang's rms form (Section 2.1). It agrees with
+the FWHM form of Wei/PD2 within about 13%: with $(\Delta E/E)_{FWHM} = 2.355\beta^2\sigma_p/p$,
+the FWHM form gives $5.55|\eta|E\beta^2(\sigma_p/p)^2/(eI_p)$ against $2\pi = 6.28$ here.
+
+Longitudinal narrowband (resonance narrower than the bunch spectrum)
+(Eq. 2.9-7) [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130]:
+
+$$\frac{R_\parallel}{Q} \le \frac{4|\eta|\beta^2(E/e)}{I_b}\left(\frac{\sigma_p}{p}\right)^2,$$
+
+$R_\parallel$ shunt impedance of the high-$Q$ resonator, $I_b$ average bunch
+current (one bunch).
+
+Transverse broadband (Eq. 2.9-8) [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 133]:
+
+$$|Z_\perp| \le 4\sqrt{2\pi}\,\frac{E\,\nu_\beta\,\beta\gamma}{eRI_p}\left|(n - \nu_\beta)\eta - \xi\right|,$$
+
+$\nu_\beta$ betatron tune, $R$ mean radius, $\xi$ chromaticity, $n$ harmonic.
+The text says the formula is written in terms of $I_p$ and $\sigma_p/p$, but
+$\sigma_p/p$ does not appear in the printed equation. It applies only for
+$n > 2\pi/(\omega_0\sigma_\tau)$ ($\sigma_\tau$ rms bunch length); except near
+transition $|(n-\nu_\beta)\eta| > |\xi|$ and the chromaticity is neglected,
+so the budget is evaluated at $n = 2\pi/(\omega_0\sigma_\tau)$, i.e. at
+$f = 1/\sigma_\tau$. Unlike the longitudinal budget, the transverse budget
+stays finite at transition because of $\xi$; transverse microwave growth
+usually does not occur at transition.
+
+Transverse narrowband (Eq. 2.9-9):
+
+$$\frac{R_\perp}{Q} \le \frac{8\sqrt2\,\beta\gamma\,E\,\nu_\beta|\eta|}{e\pi RI_b}\left(\frac{\sigma_p}{p}\right).$$
+
+Budget (Table 2.9-9) [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 133]:
+
+| quantity | 8.9 GeV/c | 150 GeV |
+|---|---|---|
+| $|Z_\parallel/n|$ | 36.9 $\Omega$ | 6.6 $\Omega$ |
+| $R_\parallel/Q$ | 85.4 $\Omega$ (as printed) | 26.7 k$\Omega$ |
+| $|Z_\perp/n|$ | 0.055 M$\Omega$/m | 0.63 M$\Omega$/m |
+| $|Z_\perp|$ | 500 M$\Omega$/m | 10.1 G$\Omega$/m |
+| at frequency | 0.81 GHz | 1.44 GHz |
+| $R_\perp/Q$ | 71.6 M$\Omega$/m | 1450 M$\Omega$/m |
+
+The $|Z_\perp/n|$ budget applies only above the microwave frequency where
+the wavelength is below the rms bunch length, so $|Z_\perp|$ is the relevant
+number. The text says the longitudinal budgets are most restrictive at
+150 GeV (smallest $\sigma_p/p$), except near transition.
+
+Note (not in source): consistency checks at 8.9 GeV/c with
+$E = 8.938$ GeV, $\beta^2 = 0.989$, $\beta\gamma = 9.48$, $|\eta| = 0.0089$,
+$f_0 = 89.8$ kHz, $R = 528.3$ m, $\nu = 25.4$, Gaussian bunch of 6e10 with
+$\sigma_\tau$ = 1.24 ns:
+
+- $I_p = Ne/(\sqrt{2\pi}\sigma_\tau) = 9.61\times10^{-9}/3.11\times10^{-9} = 3.09$ A;
+  $I_b = Nef_0 = 8.63\times10^{-4}$ A.
+- Eq. 2.9-6 with 36.9 $\Omega$ requires $\sigma_p/p = 4.8\times10^{-4}$, i.e.
+  $\sigma_E = 4.2$ MeV; $6\pi\sigma_E\sigma_\tau = 0.099$ eVs, consistent with
+  the 0.1 eVs of Table 2.9-1. So $E$ is the total energy.
+- Eq. 2.9-7 with these numbers gives $R_\parallel/Q \le 84$ k$\Omega$, not
+  85.4 $\Omega$. The table entry is therefore probably 85.4 k$\Omega$; that
+  also makes 150 GeV (26.7 k$\Omega$) the more restrictive energy, as the text
+  says. The source page flags the 85.4 $\Omega$ entry as inconsistent with
+  the text.
+- Eq. 2.9-8 at $n = 1/(f_0\sigma_\tau) = 8981$: $(n-\nu)|\eta| = 79.9$;
+  $4\sqrt{2\pi}E\nu\beta\gamma/(eRI_p) = 1.32\times10^{10}\ \Omega$/m; the
+  product is $1.06\times10^{12}\ \Omega$/m, 2000 times the table. Multiplying
+  by $\sigma_p/p = 4.8\times10^{-4}$ gives 507 M$\Omega$/m, matching the table
+  (500 M$\Omega$/m; 500/8981 = 0.056 M$\Omega$/m per harmonic, matching 0.055).
+  So the printed Eq. 2.9-8 lacks a factor $\sigma_p/p$, as the text implies.
+  With that factor it differs from Wei's Eq. 39 / PD2 Eq. 4.7 (Section 5.1)
+  by about a factor $\gamma$: Wei/PD2 give
+  $4\times2.355\,\beta E\nu(\sigma_p/p)|S|/(eRI_p)$, MI 1994
+  $4\sqrt{2\pi}\,\beta\gamma E\nu(\sigma_p/p)|S|/(eRI_p)$. The sources do not
+  resolve this; the PD2/Wei form is the more conservative by $\gamma$
+  (9.5 at 8 GeV, 1.85 at 0.8 GeV).
+- Eq. 2.9-9 gives 72.8 M$\Omega$/m, matching the table (71.6).
+
+Note (not in source): scaling the MI 1994 8.9 GeV/c longitudinal limit to the
+Booster replacement at extraction. Eq. 2.9-6 scales as
+$|\eta|(\sigma_p/p)^2/I_p$. For the same bunch (6e10, 0.1 eVs, 1.24 ns) the
+only lattice-dependent factor is $|\eta|$: 36.9 $\Omega$ $\times$ 0.0058/0.0089
+= 24 $\Omega$ for $\gamma_t$ = 13.82, $\times$ 0.0028/0.0089 = 12 $\Omega$ for
+$\gamma_t$ = 11, $\times$ 0.0010/0.0089 = 4 $\Omega$ for $\gamma_t$ = 10, and
+46 $\Omega$ for $\alpha_c = 0$. A 474.2 m ring with 84 bunches at 6.5e12 has
+7.7e10 per bunch, close to the MI 1994 bunch, but the bunch length at
+extraction from the Booster is not set here (`rf_acceleration_and_ramp.md`).
+In $Z/n$, a ring 7 times smaller has $n$ 7 times smaller at the same
+frequency. A lumped component (a valve, a kicker) with the same $Z$ therefore
+gives a 7 times larger $Z/n$, while a distributed impedance proportional to
+length (resistive wall) gives about the same $Z/n$ because the ring is also
+7 times shorter; space-charge $Z/n$ (Section 1.2) does not depend on the ring
+length.
+
 ## 3. Negative-mass instability and transition
 
 ### 3.1 Mechanism
@@ -697,6 +1040,45 @@ be far brighter [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 155
   microwave or negative-mass instabilities [booster_rookie_book/02_p047-086 p. 47].
 - Tang: transition crossing causes loss; $\gamma_t$ should be significantly
   above extraction energy for longitudinal acceptance [tang_ring_design p. 6-7].
+- MI 1994 ($\gamma_t$ = 21.8, crossed early in the ramp)
+  [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 89-95, 113-114]:
+  - Main Ring experience: bunches above about 0.2 eVs are diluted and lose
+    some beam at transition, from the nonlinear longitudinal motion and the
+    large momentum spread during about 10 ms around transition.
+  - Simulation of a 0.2 eVs bunch: single particle, 0.206 eVs after
+    transition with the 280 GeV/c/s ramp and 0.23 eVs with the 240 GeV/c/s
+    ramp (about 167 GeV/c/s at transition); with 6e10 per bunch and a 5
+    $\Omega$ broadband $Z_\parallel/n$, 0.213 eVs (fast) and 0.221 eVs
+    (normal). The model is simple; the numbers are not quantitative
+    predictions, and real performance is likely worse.
+  - The dominant effect is not single-particle nonlinearity but the shape
+    mismatch from the discontinuity of longitudinal focusing: RF focusing
+    keeps its sign through transition, the space-charge term changes sign.
+    More RF voltage after transition cannot compensate at the intensities of
+    interest.
+  - For emittances below 0.2 eVs the intensity limit is most likely the
+    negative-mass instability just after transition; the emittance must be
+    raised reproducibly to about 0.2 eVs before transition (then 10 to 15%
+    dilution through transition). The Booster delivered about 0.06 eVs
+    (1994), its bucket area early in the cycle is limited to about 0.08 eVs,
+    and its fast cycle leaves little room for controlled blow-up after its
+    own transition. Best simple blow-up method found: inject with a phase
+    error about equal to the bunch half-width; filamentation of a
+    mismatched bunch hardly lowers the peak current; a second harmonic works
+    better but is expensive.
+  - Cures kept as options: a $\gamma_t$ jump of about one unit in about 1 ms
+    (one tenth of the nonlinear time), matched with groups of three focusing
+    quadrupoles 180 degrees apart in betatron phase, or unmatched "similar to
+    that in the Booster"; it does not fully remove the space-charge focusing
+    discontinuity. Or focus-free second-harmonic RF, which flattens the
+    waveform peak, makes the image-charge discontinuity symmetric about
+    transition, and suits large emittances.
+  - At transition the longitudinal microwave budget goes to zero (Section
+    2.5) while the transverse one stays finite through $\xi$.
+  - RF consequences in the hardware chapter: $\Delta p/p$ (95% half width)
+    grows from ±0.2% at injection to about ±0.8% near transition, a phase
+    jump is needed, and feedback may be needed to cross reliably
+    [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 312].
 
 Details of transition crossing belong to
 `transition_energy_and_momentum_compaction.md` and `transition_free_lattices.md`.
@@ -743,6 +1125,40 @@ Details of transition crossing belong to
   with $|\eta|$.
 - MI upgrade: HOM dampers at 128 and 225 MHz; Robinson output loads also
   damp modes [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 194-196].
+- MI 1994 (18 reused Main Ring 53 MHz cavities, h = 588): HOM impedances
+  measured by stretched wire. Growth times from standard perturbation
+  theory, no Landau damping, about half of the coupled-bunch modes unstable
+  for each HOM, all 18 cavities assumed to have identical HOM frequencies
+  (worst case). Longitudinal growth is fastest at 150 GeV: MI 498 bunches of
+  6e10; Main Ring 1008 of 3e10, 0.25 eVs (Table 2.9-4)
+  [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 119-120]:
+
+| mode frequency (MHz) | $Z_\parallel$ per cavity (k$\Omega$) | dipole, MI (ms) | dipole, MR (ms) | quadrupole, MI (ms) | quadrupole, MR (ms) |
+|---|---|---|---|---|---|
+| 71.0 | 10.0 | 20.2 | 50.9 | 293 | 483 |
+| 100.0 | 2.5 | 65.5 | 177 | 461 | 797 |
+| 128.0 | 6.3 | 24.2 | 71.6 | 98.7 | 182 |
+| 223.0 | 111.0 | 2.1 | 10.3 | 2.1 | 5.5 |
+| 600.0 | 277.0 | 9.1 | 32.7 | 3.5 | 20.8 |
+| 850.0 | 49.0 | 91.5 | 350 | 45 | 241 |
+
+  - The 128 MHz mode limited Main Ring performance; a passive damper cut
+    its shunt impedance by a factor of 25 to 6.3 k$\Omega$ (the text prints
+    "k$\Omega$/m"). A new passive damper lowers the 223 MHz mode to about 10
+    k$\Omega$ (growth rate about 10 times lower) and further damps 128 MHz.
+    The cavity drawing shows a 128 and 225 MHz mode damper at one end and a
+    128 MHz damper at the other [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 307].
+  - Short-batch coupled-bunch instability (seen in the Main Ring for about
+    11 consecutive bunches at 3e10, relevant to coalescing): it depends on
+    $R/Q$, not on $R$, so passive dampers do not help; at 6e10 there could
+    be substantial difficulty; active feedback is likely needed.
+  - Note (not in source): MI 1994 bunches are 6e10, close to the 7.7e10 per
+    bunch of a Booster replacement with 6.5e12 in 84 bunches, but the MI
+    growth times are for a 3319 m ring at 150 GeV and do not scale directly;
+    they show that one strong HOM (here 111 k$\Omega$ at 223 MHz) can give a
+    growth time of a few ms, shorter than a 25 ms ramp, while the other modes
+    give tens of ms. With the RCS frequency sweep (PD2 Eq. 4.10 above) such a
+    mode is crossed rather than sat on, except near the end of the ramp.
 - Booster: longitudinal coupled-bunch dampers on modes 1, 48, 49 and 50,
   driven through the RF cavities (low-Q power amplifiers); the mode
   frequencies are $f_X = f_{RF} + X f_s$ [booster_rookie_book/01_p001-046 p. 38-39].
@@ -789,6 +1205,13 @@ PD2 numbers [protondriver2_2002/02_ch04_beam_dynamics p. 48]:
 
 MI: except near transition the transverse limit is $\lesssim 6.5$ M$\Omega$/m;
 coasting-beam theory valid above 83 MHz [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 150-151].
+MI 1994 instead evaluates the transverse limit at $f = 1/\sigma_\tau$ (0.81
+GHz at 8.9 GeV/c) and finds 500 M$\Omega$/m (Section 2.5). Note (not in
+source): the two MI limits differ by about two orders of magnitude because they are evaluated at
+different frequencies with different formulas (PD2 at the lowest valid
+harmonic with Eq. 4.7, MI 1994 at the bunch-length frequency with Eq. 2.9-8,
+which also carries an extra factor of about $\gamma$, see the Note in
+Section 2.5).
 SNS Table VI: transverse microwave threshold about 60 k$\Omega$/m
 [wei_ring_design/02_p026-050 p. 33].
 
@@ -827,6 +1250,19 @@ beta raises it; $\propto |\eta|$ when $S$ is dominated by the slip term
   intensity needs about 1.5 times chromaticity); the sextupole polarity flips
   at transition [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 74, 80].
   A ring that stays below transition needs no polarity flip.
+- MI 1994 chromaticity, two statements in tension: the impedance section
+  treats a negative injection chromaticity as a cure (0 to -20 lengthens
+  the resistive-wall growth time from 0.35 to 2 ms; Main Ring stable with
+  $\xi$ = -30 to -40) [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123];
+  the magnet chapter requires a corrected chromaticity of +10 in each plane
+  through the entire ramp, with natural chromaticity -33.65 (H) and -32.87 (V)
+  and effective "natural" values of -77 (H, 150 GeV) and -55 (V, near 20 GeV)
+  once dipole saturation and beam-pipe eddy currents are included
+  [main_injector_1994/05_ch3.1b_magnets p. 200]. Note (not in source): the MI
+  is below transition at injection ($\eta < 0$), where by the rule above a
+  positive chromaticity drives the rigid head-tail mode; the source does not
+  reconcile the two sections. The sextupole system must in any case span the
+  whole range from natural to positive values.
 - Resistive-wall head-tail at ISIS is avoided by programming the tunes away
   from the integer [wei_ring_design/02_p026-050 p. 33], [tang_ring_design p. 11].
 
@@ -892,6 +1328,41 @@ $F_{SB} \le 0.1$ (saturating for $\chi \ge 1$); result 20 ms, $0.03\,\omega_s$.
   [nagaitsev_lebdev_rcs p. 6].
 - MI upgrade: the eddy sextupole scales with ramp rate
   [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 206].
+- MI 1994 measurement [main_injector_1994/04_ch3.1a_magnets p. 153, 157-158]:
+  eddy currents in the stainless dipole beam pipe give dipole, sextupole and
+  decapole terms (symmetry allows only these); the dipole term only needs
+  more current, the sextupole (as from infinite parallel plates) is
+  significant but correctable, decapole and higher are negligible.
+  Measured for three ramp rates and two alloys, agreeing with calculation
+  within 10%. At 15000 A/s (Fig. 3.1-10, read from figure, approx.) the
+  sextupole signal is about 0.024e-4 V s at the end of the ramp without a
+  pipe (geometric), plateaus at about 0.11e-4 to 0.13e-4 with 316L and
+  0.08e-4 to 0.09e-4 with 330 stainless; the extra signal is proportional to
+  $dB/dt$ and smaller for 330 because of its higher resistivity. 316L was
+  chosen anyway for cost, availability and compatibility with other vacuum
+  parts. The eddy sextupole dominates the dipole field harmonics at
+  transition and is corrected by the chromaticity sextupoles.
+  Note (not in source): the eddy part above the geometric line is about
+  0.10e-4 (316L) and 0.065e-4 (330), ratio 0.65; this is the same trade as in
+  Section 7, where higher resistivity lowers eddy effects but raises the
+  resistive-wall impedance as $\sqrt\rho$ (thick wall) or $\rho$ (thin wall).
+
+### 5.5 Transverse coupled-bunch modes from RF cavity HOMs
+
+MI 1994, 8.9 GeV/c, transverse cavity impedances from URMEL, same
+perturbation approach as Section 4 (Table 2.9-5)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 121]:
+
+| mode frequency (MHz) | $Z_\perp$ per cavity (M$\Omega$/m) | dipole, MI (ms) | dipole, MR (ms) | quadrupole, MI (ms) | quadrupole, MR (ms) |
+|---|---|---|---|---|---|
+| 398 | 3.3 | 4.0 | 6.8 | 4.2 | 6.6 |
+| 454 | 1.9 | 8.1 | 13 | 8.0 | 13.4 |
+| 566 | 0.75 | 25.0 | 42 | 26 | 42 |
+| 1270 | 1.7 | 25 | 41 | 25 | 48 |
+| 1290 | 2.4 | 18.0 | 30 | 18.1 | 29.9 |
+
+MI growth times are about half those of the Main Ring; the Main Ring showed
+no transverse coupled-bunch modes from cavity HOMs.
 
 ## 6. Resistive-wall coupled-bunch instability
 
@@ -926,6 +1397,7 @@ Numbers:
 | Nagaitsev RCS (2 to 8 GeV, 553.2 m, 10 Hz), 2.6e13 | 316LN, 22 mm, 0.7 mm | (Fig. 4) | about 150 turns at the lowest sideband | bunch-by-bunch damper; intra-bunch modes by chromaticity | [nagaitsev_lebdev_rcs p. 10] |
 | Booster (0.8 to 8 GeV, 474.2 m, 20 Hz) | laminations | 13 to 14.5 M$\Omega$/m | 80 µs (horizontal, no damper) | damper; growth rates reducible several times by bunch-by-bunch damper | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 79-80] |
 | MI (8 GeV, 3319.4 m), $\nu_y$ = 25.415 | stainless | -18.9 M$\Omega$/m at $\nu^c$ = -0.585 | 815 s$^{-1}$, 1.22 ms, 110 turns; 5 times faster at 5 times intensity | negative chromaticity below transition, positive above; octupoles; damper | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 151] |
+| MI 1994 (8.9 GeV/c, 3319.4 m), $\nu_y$ = 25.4, 498 x 6e10 | 316L, 1.5 mm, 4.78 x 12.0 cm rectangular model; plus 25.8 m of laminated Lambertsons | -27.8 M$\Omega$/m (pipe) and -35 M$\Omega$/m (Lambertsons) at $-0.6\,\omega_0$ (54 kHz), mode $s = -26$ | 0.35 ms at $\xi = 0$; 2 ms at $\xi = -20$ | no problem expected: damper (470 V/mm needed), negative chromaticity and octupoles all available; Main Ring stable at 1.5e13 with growth computed as 0.65 ms (-98 M$\Omega$/m) even with damper off, $\xi = 0$, no octupoles | [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 122-123], [main_injector_1994/09_ch3.6_instrumentation p. 360] |
 | Recycler (8 GeV, 3319.4 m), 972 x 8.2e10 | stainless | $Z_{CB}$ of Eq. 2.21 | $1.2\,\omega_s = 1.8\times10^3$ s$^{-1}$ | transverse damper needed; dampers did not work during slip-stacking, chromaticity raised from -6 to -18 at the cost of loss; a "frequency" damper on the sum mode allows low chromaticity with much lower loss | [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 89] |
 | SNS (1 GeV, 248 m) | metal | threshold 1.3 k$\Omega$/m at 200 kHz for $\xi = 0$; 100 k$\Omega$/m for $\xi = -3$ | rise time > 300 µs | Note (not in source): $\xi = -3$ raises the threshold by 100/1.3 = 77 times | [wei_ring_design/02_p026-050 p. 33] |
 | J-PARC MR (3 to 50 GeV) | metal | | exceeds tolerance | ordinary active feedback | [jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 233] |
@@ -943,6 +1415,29 @@ consistent with the 80 µs of the PIP-II CDR. Growth scales with $\bar\beta$ and
 $1/\nu$ at fixed $Z$; a higher tune with the same chamber lowers it. Both
 numbers are short compared with the 25 ms acceleration time at 20 Hz, so a
 transverse bunch-by-bunch damper is needed in any case.
+
+Note (not in source): MI 1994's 0.35 ms follows from PD2 Eq. 4.9 with $F = 1$:
+$I = 3\times10^{13}\times1.602\times10^{-19}\times89.8$ kHz $= 0.432$ A,
+$E_0 = 8.938$ GeV, $\nu = 25.4$, Re $Z_\perp$ = 27.8 + 35 = 62.8 M$\Omega$/m:
+rate $= 0.432\times3\times10^8/(4\pi\times25.4\times8.938\times10^9)\times62.8\times10^6 = 2850$ s$^{-1}$,
+0.351 ms. So the MI 1994 growth time includes the Lambertsons, which supply
+more than half of the impedance. MI 1994 states the frequency as
+$0.6\,\omega_0/2\pi = 54$ kHz, which uses $f_0 = 90.3$ kHz from the 150 GeV
+revolution period (89.8 kHz at 8.9 GeV/c).
+
+Note (not in source): the MI 1994 rectangular-pipe impedance transferred to
+the Booster replacement. Its entries are for 3319.4 m of 316L pipe, 4.78 cm
+full height, 1.5 mm wall, as functions of the MI harmonic $n$ ($f = n\times89.8$ kHz).
+At the lowest sideband of the Booster replacement at injection,
+$f = 0.66\times532$ kHz $= 351$ kHz, the skin depth in 316L is 0.73 mm,
+below the 1.5 mm wall, so the thick-wall column applies, at the MI-equivalent
+$n = 351/89.8 = 3.9$: Re $Z_{\perp y} = 17.3/\sqrt{3.9} = 8.75$ M$\Omega$/m
+for 3319.4 m. Scaled by length to 474.2 m: $8.75\times474.2/3319.4 = 1.25$
+M$\Omega$/m. With 881 s$^{-1}$ per M$\Omega$/m from the note above (6.5e12,
+0.8 GeV, $\nu = 7$), about 1100 s$^{-1}$, 0.9 ms, for a whole ring in this
+pipe, before any laminated septa, kickers or dampers. A 1.5 mm stainless wall
+at 20 Hz would heat about twice as much as Nagaitsev's 0.7 mm (Section 7,
+heating $\propto d$).
 
 ## 7. Chamber choice: impedance against eddy currents
 
@@ -1176,6 +1671,7 @@ $\Delta V \propto N\,dq\,R/Q$, so a low $R/Q$ cavity reduces it
 | J-PARC RCS (0.4 to 3 GeV, 348.3 m, 25 Hz) | 11 MA cavities, Q about 2, 450 kV, 1.4 k$\Omega$ per cavity, 14 to 15.4 k$\Omega$ per ring | $Y$ = 0.62 to 6.09 (maximum at extraction); fundamental beam current 11 to 21 A; implied total R about 17.6 k$\Omega$ | feedforward per harmonic | [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 167-170], [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 587-592], [jparc_tdr/13_ch10b_parameter_list p. 756-757] |
 | J-PARC MR (3 to 50 GeV) | MA cavities Q 10 to 20; 1.8 k$\Omega$ per cavity; 10.8 or 11 k$\Omega$ per ring | $Y = I_B/I_0 < 1$ | transient loading at H = 9, 10, 11; 20% more feedforward current | [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 278-279], [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 587], [jparc_tdr/13] |
 | MI (8 to 120 GeV, 3319.4 m) | beam RF current $i_b$ = 4.5 A | $\phi_s + \Theta$ = 80.3° | 0.826; 70 kW extra load; low R/Q option 25 $\Omega$ | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161-163, 171-172] |
+| MI 1994 (8 to 150 GeV, 3319.4 m) | 18 Main Ring 53 MHz cavities, h = 588; 150 kV per cavity at injection (tuner sparking limit), 240 kV at transition, 4.0 MV with one cavity off; 112 kW per cavity at 240 GeV/s | transient beam loading of 6e10 per bunch needs about 1.25 A at the gap, 15 A from the power amplifier through the 12:1 cavity step-up; new 200 kW amplifier gives about 21 A (40% margin for tube ageing) | transient compensation: beam signal with one-turn delay drives the amplifier (feedforward); no Robinson analysis | [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 306] |
 | BAR (0.8 GeV fixed, 485.49 m) | 4 cavities, 0.2 MV | 526 V per bunch, 43.18 kV per cavity, detuning 59° | blank in table; "Need beam loading compensation" | [bar_rf_booster_tunnel p. 16] |
 
 Notes: the J-PARC MR per-ring "Robinson impedance" of 10.8 k$\Omega$ does not
@@ -1197,6 +1693,9 @@ the J-PARC parameter list gives 14 k$\Omega$ (RCS table 10.2.7) and 15 k$\Omega$
   cavities need feedforward at many harmonics [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 589-592].
 - Tang: ferrite cavities with heavy beam loading (ISIS lowers the Q at
   injection); 6 to 7 low-level RF loops [tang_ring_design p. 21].
+- MI 1994 low-level RF: derivative phase feedback damps coherent synchrotron
+  oscillations; cavities split into two counter-phased groups (A and B) for
+  very low net voltage [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 312].
 - Booster today: PLL damps dipole synchrotron oscillations
   [booster_rookie_book/01_p001-046 p. 33]; beam loading requires paraphasing
   and strong feedback [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66-67].
@@ -1213,6 +1712,47 @@ Cavity counts, lengths and RF voltage for a 20 Hz ramp are in
   a quadrupole (bunch-length) damper is needed after transition
   [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 72-74]. The H and V transverse dampers occupy period 9/10
   [bar_rf_booster_tunnel p. 9].
+- Transverse damper sizing, MI 1994 [main_injector_1994/09_ch3.6_instrumentation p. 358-360]:
+  - 1/e damping time in turns (from Chao, Morton and Rees, PEP Note-281):
+    $$N_D \approx \frac{2}{G\sqrt{\beta_k\beta_d}\,\sin\Delta\psi},$$
+    $\beta_k, \beta_d$ beta functions at kicker and detector (m),
+    $\Delta\psi$ betatron phase advance from detector to kicker, $G = x'/x$
+    the kick angle per unit displacement (mrad/mm, i.e. rad/m).
+  - Example: 500 V per mm of beam position on 48 in (1.22 m) plates with a
+    2 in gap gives 24 turns at 8.9 GeV/c injection. Critical damping is out
+    of reach; since the oscillation is not always sampled at its peak,
+    better than 2 turns is hard; 2 turns would need 5 kV/mm and about 50 kV
+    peak deflection voltage.
+  - For injection errors it is enough to damp before the phase space
+    dilutes: $N \approx 1/\Delta\nu$, $\Delta\nu = \xi\,\Delta p/p$; 100
+    turns for $\xi = 10$, $\Delta p/p = 0.001$.
+  - Main Ring dampers: horizontal and vertical slow dampers of 2 MHz
+    bandwidth, a vertical bunch-by-bunch damper of 200 MHz bandwidth, gains
+    500 to 1000 V/mm. The MI impedance estimate needs 470 V/mm for the
+    resistive-wall instability.
+  - Electronics: the digital filter scheme designed for the Booster (8 bit
+    A/D, 8K dual-port memory, difference of two memory locations to a 10 bit
+    D/A: one zero in the z domain plus a variable delay). The one-turn
+    difference is a notch filter that removes all revolution harmonics (the
+    closed-orbit offset) and passes betatron lines at $nf_{rev} \pm m\nu$.
+    Two interleaved cards form a modal (not bunch-by-bunch) damper. Noise
+    and revolution harmonics limit the gain; gain must be limited to avoid
+    amplifier saturation.
+  - Note (not in source): the source's 24 turns imply
+    $\sqrt{\beta_k\beta_d}\sin\Delta\psi \approx 62$ m (electric kick
+    $500\times1.22/0.0508/8.9\times10^9 = 1.35\times10^{-6}$ rad/mm). The same
+    plates and gain in the Booster replacement: at 0.8 GeV ($pc$ = 1.463 GeV,
+    $\beta$ = 0.842) $G = 12\,008/(1.463\times10^9\times0.842) = 9.7\times10^{-3}$
+    rad/m, at 8 GeV $1.35\times10^{-3}$ rad/m. With
+    $\sqrt{\beta_k\beta_d}\sin\Delta\psi$ = 15 m, $N_D$ = 14 turns at
+    injection and 99 turns at extraction. The resistive-wall growth times
+    estimated in Section 6 (0.5 to 0.9 ms, about 280 to 500 turns at
+    injection) are slower than 14 turns, so such a damper has margin at
+    injection; at fixed voltage gain $N_D$ grows as $p$ during the ramp,
+    while the growth rate falls as $1/E$ (Eq. 4.9), so the margin stays of
+    the same order. Damping time scales as
+    $1/\sqrt{\beta_k\beta_d}$, a reason to place the damper where beta is
+    large even in a low-beta lattice.
 - Bunch-by-bunch damper with gain $g$ adds $\mathrm{Im}(\Delta\nu_{n\mu}) = -g|I_n(\chi)|^2$
   (PIP-II Eq. 2.15); it can reduce growth rates several times
   [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 80].
@@ -1244,6 +1784,58 @@ Cavity counts, lengths and RF voltage for a 20 Hz ramp are in
   - PD2: "attractive but less crucial"; capture simulated with space charge
     only [protondriver2_2002/02_ch04_beam_dynamics p. 50-51].
 
+## 11. Image-field tune shifts and slow emittance growth (MI 1994)
+
+Space charge in general (Laslett formulas, working points, values for the
+Booster) is in `space_charge_apertures_and_beam_parameters.md`. This section
+keeps only the MI 1994 breakdown into image terms, which depends on the
+chamber and the magnet laminations, and the slow growth mechanisms.
+
+Coherent and incoherent tune shifts at 8.9 GeV/c, design intensity (6e10
+per bunch, 498 bunches) and 20$\pi$ mm mrad, elliptical pipe (Table 2.9-3)
+[main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 117-119]:
+
+| contribution | vertical coherent | vertical incoherent | horizontal coherent | horizontal incoherent |
+|---|---|---|---|---|
+| electric field (images on the chamber) | -0.180 | -0.0595 | -0.0010 | +0.0572 |
+| DC magnetic field (images in the magnet laminations; DC beam current penetrates the chamber) | -0.0111 | -0.0111 | +0.0107 | +0.0107 |
+| longitudinal AC magnetic field (images in the chamber wall; bunched current does not penetrate) | +0.143 | +0.0474 | +0.0008 | -0.0045 |
+| betatron AC magnetic | +0.0231 | | +0.013 | |
+| direct space charge | | -0.0630 | | -0.0630 |
+| total | -0.0245 | -0.0862 | +0.0216 | -0.0407 |
+
+Coherent shifts below 0.025 in magnitude are judged harmless. The incoherent
+vertical shift -0.086 is large, but the Main Ring calculation gave -0.095
+(V) and 0.085 (H, printed positive), so it is not expected to be a problem.
+Note (not in source): in this flat chamber (5.08 cm high, 12.3 cm wide) the
+vertical incoherent electric image term (-0.0595) is about as large as the
+direct term (-0.0630) and has the same sign, while the horizontal one has the
+opposite sign; image terms are thus not a small correction for a flat
+chamber. A 474.2 m ring at 0.8 GeV has a much larger direct term; see the
+neighbour page.
+
+Slow emittance growth [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 113-115]:
+
+- Intrabeam scattering at MI injection (8.9 GeV/c, 6e10 per bunch, 0.15
+  eVs, 20$\pi$ mm mrad), growth time defined by
+  $1/\tau = (1/\sigma)(d\sigma/dt)$ with $\sigma$ the rms beam size in the
+  plane considered: longitudinal 45 s; transverse damped, with damping times
+  7800 s (H) and 6300 s (V).
+- Beam-gas scattering: an average pressure of about $1\times10^{-8}$ Torr
+  gives 1% emittance growth in 44 s for a 20$\pi$ mm mrad beam. (The vacuum
+  chapter specifies an MI average pressure below $2\times10^{-8}$ Torr
+  [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 258].)
+- Transfer dilution budget into the MI: 1$\pi$ mm mrad from lattice errors
+  plus 2$\pi$ mm mrad operational, for 20$\pi$ beams.
+- The smallest final emittance comes from programmed dilution to avoid
+  instabilities that have no other cure, not from removing all dilution;
+  instability problems are simpler with a larger longitudinal emittance.
+
+Note (not in source): the 20 Hz cycle has 25 ms of acceleration, 1800 times
+shorter than the 45 s MI longitudinal IBS time. The references give no IBS
+calculation at 0.8 GeV or for the bunch density of a 474.2 m ring, so this is
+an argument by margin only.
+
 ## Consequences for the Booster replacement
 
 Requirements from `master_prompt.txt`, with what this topic implies.
@@ -1266,19 +1858,36 @@ Requirements from `master_prompt.txt`, with what this topic implies.
    (Nagaitsev: $\xi$ = -10 to -20 from a natural -25
    [nagaitsev_lebdev_rcs p. 5]); do not plan to zero it at injection. Two or
    more sextupole families with enough strength to set any value between
-   natural and zero.
+   natural and zero. MI 1994 shows how large the effective natural
+   chromaticity can become once eddy-current and saturation sextupoles are
+   included (-33 natural, -55 to -77 effective)
+   [main_injector_1994/05_ch3.1b_magnets p. 200]; at 20 Hz the eddy sextupole
+   of a metal chamber, $\propto \dot B$, should be included in the
+   sextupole strength budget (Section 5.4).
 4. Minimum spacing between components. Leave space for: a transverse
    bunch-by-bunch damper kicker and pickup (needed in all studies, Section 6),
    RF-shielded bellows and ports, smooth tapers between chamber shapes, and
    for the longitudinal damper (in the Booster done through the RF cavities)
    [nagaitsev_lebdev_rcs p. 8], [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 604],
-   [booster_rookie_book/01_p001-046 p. 37-39]. The sources do not give
-   lengths for these.
+   [booster_rookie_book/01_p001-046 p. 37-39]. Lengths from MI 1994: damper
+   kicker plates 48 in (1.22 m) [main_injector_1994/09_ch3.6_instrumentation p. 359];
+   stripline BPMs 40 cm, which can sit inside the quadrupole bore so they
+   need no separate slot [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123],
+   [main_injector_1994/09_ch3.6_instrumentation p. 342]; shielded bellows
+   3 1/4 in convolute [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 257].
+   MI 1994 also counted 516 bellows and 30 valves in 3319 m (Note (not in
+   source): about one bellows per 6.4 m) and found them minor in the
+   impedance budget once shielded. Other damper and taper lengths are not
+   given.
 5. 0.8 to 8 GeV. At injection $|\eta| \approx 0.29$ for any lattice; the
    transverse microwave and resistive-wall modes are worst there; chromaticity
    gives only a small head-tail phase ($\chi \approx 0.5$ in PD2), so a damper
    is needed. At 8 GeV $|\eta|$ depends on $\gamma_t$ (Conventions table);
-   longitudinal thresholds scale with it.
+   longitudinal thresholds scale with it. The MI 1994 8.9 GeV/c budget
+   (36.9 $\Omega$ at $\eta = -0.0089$ with 6e10 bunches of 0.1 eVs,
+   Section 2.5) is the closest Fermilab reference for the extraction end;
+   scaled by $|\eta|$ it becomes about 4 $\Omega$ for $\gamma_t$ = 10 and
+   46 $\Omega$ for $\alpha_c = 0$ (Note (not in source), Section 2.5).
 6. No transition crossing. Avoids the negative-mass instability above
    transition, microwave growth after transition, the 250 kV induced voltage
    and the doubling of longitudinal emittance seen in the Booster, the
@@ -1302,7 +1911,11 @@ Requirements from `master_prompt.txt`, with what this topic implies.
    feedforward are needed; cavity HOMs must be damped (two-gap mode); at
    20 Hz the HOM sweep time is shortest early in the cycle and longest near
    extraction, so late-cycle coupled-bunch modes need damping
-   (Section 4 note). Keep RF cavities in dispersion-free straights
+   (Section 4 note). MI 1994 HOM data: one strong cavity mode (223 MHz,
+   111 k$\Omega$ per cavity, 18 cavities) gave a 2.1 ms growth time before a
+   passive damper; transverse HOMs gave 4 to 25 ms (Sections 4, 5.5).
+   Transient beam loading for 6e10 per bunch needed about 1.25 A at each
+   gap and a one-turn-delay feedforward (Section 9.2). Keep RF cavities in dispersion-free straights
    (PD2 optics choice, see `rf_acceleration_and_ramp.md`).
 8. Injection straight at least 8 m. The foil and stripped electrons are the
    main electron source in an accumulator (stripped electrons carry twice the
@@ -1311,7 +1924,10 @@ Requirements from `master_prompt.txt`, with what this topic implies.
    secondary electrons away from the beam [nagaitsev_lebdev_rcs p. 18], and
    coats the chamber with TiN [nagaitsev_lebdev_rcs p. 8]. Injection kickers and their terminations add
    transverse impedance (SNS: kickers dominate the budget); use low-impedance
-   terminations [wei_ring_design/02_p026-050 p. 32].
+   terminations [wei_ring_design/02_p026-050 p. 32]. Septa: if the
+   injection or extraction septa are laminated and seen by the beam, MI 1994
+   shows that 25.8 m of Lambertsons can exceed the transverse resistive-wall
+   impedance of the whole ring (Section 1.4).
 9. Fits the 10 ft tunnel with aisle space. A beam pipe in the dipoles
    (recommended by Eldred and Valishev above PIP-II intensity) and the damper
    and RF hardware need space; magnets in vacuum (present Booster) are compact
@@ -1325,7 +1941,10 @@ Requirements from `master_prompt.txt`, with what this topic implies.
     Valishev's figure of merit $\max\beta/\rho^2 \le 0.012$ m$^{-1}$ ties peak
     beta to eddy heating [eldred_valishev_rcs p. 16-17]. Nagaitsev: large
     arc betas would grow the pipe and the heating, and would move transition
-    into range [nagaitsev_lebdev_rcs p. 3].
+    into range [nagaitsev_lebdev_rcs p. 3]. The exception is the damper:
+    its damping time scales as $1/\sqrt{\beta_k\beta_d}$ (MI 1994,
+    Section 10), so the kicker and pickup want locally large beta and about
+    90 degrees of phase between them.
 
 Chamber decision, summarised (Note (not in source), drawn from Sections 1.4,
 6 and 7): at 20 Hz a thin stainless or Inconel chamber in the dipoles has a
@@ -1344,8 +1963,11 @@ Nagaitsev argues against a ceramic with a thin internal layer.
   20 Hz ring with 6.5e12 or more protons. PD2 (15 Hz, 0.6 GeV, 2.5e13) is the
   closest; its numbers need scaling.
 - No source gives a complete impedance budget (kickers, BPMs, bellows,
-  collimators, RF cavities) for a Fermilab RCS; the only full budget is SNS
-  (an accumulator) [wei_ring_design/02_p026-050 p. 31].
+  collimators, RF cavities) for a Fermilab RCS. Full budgets exist for SNS
+  (an accumulator) [wei_ring_design/02_p026-050 p. 31] and for the Main
+  Injector at 8.9 GeV/c (MI 1994: space charge, resistive wall, BPMs,
+  bellows, valves, Lambertsons, RF cavities; no kickers or collimators)
+  [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116-133].
 - Effect of a very small $|\eta|$ at 8 GeV (real $\gamma_t$ just above 9.53)
   on longitudinal stability, bunch rotation and Recycler transfer is not
   studied for a Fermilab ring; only the J-PARC MR (imaginary $\gamma_t$, 50 GeV)
@@ -1360,15 +1982,21 @@ Nagaitsev argues against a ceramic with a thin internal layer.
   $\mu$ = 500, which he says is not justified above 10 MHz [nagaitsev_lebdev_rcs p. 9].
 - Electron cloud: no build-up simulation for a Fermilab RCS; the J-PARC $U$
   table and PSR data are the only quantitative guides.
-- Damper specifications (bandwidth, kick strength, length) for a new ring are
-  not given; the Booster damper is described only operationally.
+- Damper specifications for a new RCS are not given. MI 1994 gives a sizing
+  formula, a required gain (470 V/mm for the MI), plate length (48 in) and
+  Main Ring bandwidths (2 MHz slow, 200 MHz bunch-by-bunch); the Booster
+  damper is described only operationally.
 - Robinson analysis for a 20 Hz ring with modern cavities is not given; PD2
   (15 Hz) and the BAR deck are the nearest.
 - Transverse mode coupling (TMCI) is mentioned only as a threshold below
   which single-bunch growth is negligible [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 80]; no threshold
   number is given.
 - Intrabeam scattering is negligible for SNS [wei_ring_design/02_p026-050 p. 40];
-  no source treats it for an RCS.
+  MI 1994 gives 45 s (longitudinal) at 8.9 GeV/c
+  [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 114];
+  no source treats it at 0.8 GeV or for an RCS.
+- Electron cloud, Robinson stability, kicker impedance and collimator
+  impedance are not treated in MI 1994.
 - Discrepancies found in the sources:
   - Keil-Schnell written with average current and $B_f$ (Wei), peak current
     (PD2, MI) and rms spread with a $2\pi$ factor (Tang); numerical factors differ.
@@ -1386,4 +2014,30 @@ Nagaitsev argues against a ceramic with a thin internal layer.
     tables.
   - J-PARC RCS Robinson condition printed with ambiguous subscripts.
   - MI vertical tune printed 24.415 in the coupled-bunch calculation, 25.415
-    elsewhere.
+    elsewhere (PD2); MI 1994 uses 25.4.
+  - MI $\gamma_t$: 21.8 in MI 1994, 21.6 in PD2 Chapter 14; the MI 1994
+    coalescing simulation header uses $\eta = 2.3643\times10^{-3}$ at 150
+    GeV, implying $\gamma_t \approx 20.4$.
+  - MI stainless resistivity: 74 µ$\Omega$ cm (MI 1994) versus
+    $7.4\times10^{-6}\ \Omega$m (PD2 Chapter 14), a factor 10.
+  - MI space-charge $Z_\parallel/n$ at injection: 12.3 $\Omega$ (MI 1994)
+    versus about 7 $\Omega$ (PD2 Chapter 14 figure); microwave limit at
+    injection 36.9 $\Omega$ (MI 1994) versus about 45 $\Omega$ (PD2 figure),
+    for different bunch parameters.
+  - MI 1994 Table 2.9-9 $R_\parallel/Q$ = 85.4 $\Omega$ at 8.9 GeV/c;
+    Eq. 2.9-7 gives about 84 k$\Omega$ (Section 2.5), so k$\Omega$ is
+    probably meant; p. 127 gives the 150 GeV limit as 26.7 $\Omega$, the table
+    as 26.7 k$\Omega$.
+  - MI 1994 Eq. 2.9-8 (transverse broadband) lacks the factor $\sigma_p/p$
+    the text mentions; with it the table is reproduced, and the formula then
+    carries a factor of about $\gamma$ more than Wei/PD2.
+  - MI 1994 Lambertson Eqs. 2.9-3 ($1/n$) and 2.9-5 ($1/\sqrt n$) are
+    inconsistent with Eq. 2.9-4; Eq. 2.9-2 (bellows, transverse) is partly
+    illegible.
+  - MI 1994 resistive-wall text says "proportional to $\sqrt\omega$ ...
+    peaked at the origin"; the table and physics give $1/\sqrt\omega$.
+  - MI 1994 chromaticity: impedance section relies on negative injection
+    chromaticity (-20, Main Ring -30 to -40); magnet chapter requires +10
+    through the whole ramp.
+  - MI 1994 vacuum pressure: about $10^{-8}$ Torr (beam-gas estimate) versus
+    below $2\times10^{-8}$ Torr (vacuum chapter).

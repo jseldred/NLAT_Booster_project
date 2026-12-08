@@ -47,3 +47,15 @@
 - 2026-12-08 | `MADX_Users_Guide.pdf` p. 114-115, 119-142 -> `sources/madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss.md` (extraction by Sonnet)
 - 2026-12-08 | `MADX_Users_Guide.pdf` p. 143-156, 159-171 -> `sources/madx_users_guide/05_ch21_ch23_match_aperture.md` (extraction by Sonnet)
 - 2026-12-08 | `MADX_Users_Guide.pdf` p. 172-190, 268-273 -> `sources/madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls.md` (extraction by Sonnet)
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 1-46 -> `sources/main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 47-88 -> `sources/main_injector_1994/02_sec2.4_beamlines_transfers.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 89-135 -> `sources/main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 136-175 -> `sources/main_injector_1994/04_ch3.1a_magnets.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 176-211, 227 -> `sources/main_injector_1994/05_ch3.1b_magnets.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 212-247 -> `sources/main_injector_1994/06_ch3.1c_magnets.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 248-302 -> `sources/main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 303-341 -> `sources/main_injector_1994/08_ch3.4-3.5_rf_extraction.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 342-371 -> `sources/main_injector_1994/09_ch3.6_instrumentation.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 403-430 -> `sources/main_injector_1994/10_ch3.9_utilities_abort.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 445-481, 546-623 -> `sources/main_injector_1994/11_ch4_civil_enclosure_drawings.md`
+- 2026-12-08 | `Main_Injector_1994.pdf` p. 506-545 -> `sources/main_injector_1994/12_appendix_lattice_files.md`

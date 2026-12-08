@@ -26,8 +26,3 @@ MAD-X binaries in the repository root: `madx-macosx64-gnu` (macOS),
 `references_llm_wiki/madx_reference.md`. `references/booster_simplified.madx`
 is a driver script without a lattice; see
 `references_llm_wiki/sources/booster_simplified_madx.md`.
-
-## State of the work
-
-`.claude/handoff.md`: current state, open decisions, next steps. Each user
-keeps their own copy; it is not in git (see `.gitignore`) and may be absent.

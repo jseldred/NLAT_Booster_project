@@ -1,7 +1,7 @@
 ---
 topic: reference_lattices
 scope: Element-by-element descriptions (where the sources allow) of the ring lattices in the references that are candidates or models for the Booster replacement, with optics results and the requirements each one fails.
-sources: [protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, chou_rcs, nagaitsev_lebdev_rcs, eldred_valishev_rcs, padidar_lattice_optimization, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, tang_ring_design, wei_ring_design/01_p001-028, alpha_c_tutorial, gupta_transition_design, teng_transition_design]
+sources: [protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, chou_rcs, nagaitsev_lebdev_rcs, eldred_valishev_rcs, padidar_lattice_optimization, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, tang_ring_design, wei_ring_design/01_p001-028, alpha_c_tutorial, gupta_transition_design, teng_transition_design, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/02_sec2.4_beamlines_transfers, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/10_ch3.9_utilities_abort, main_injector_1994/11_ch4_civil_enclosure_drawings, main_injector_1994/12_appendix_lattice_files]
 updated: 2026-12-08
 ---
 
@@ -11,7 +11,7 @@ updated: 2026-12-08
 
 Ring lattices from the references that a designer of the 474.2 m, 0.8 to 8 GeV, 20 Hz Booster replacement can copy, scale or learn from. One section per lattice. Each section gives the ring layout and symmetry, the cell or module element by element (name, type, length, strength or bend angle, with units), drifts, magnet counts, the optics results (tunes, phase advances, beta and dispersion extremes, gamma_t, chromaticity), the straight sections and their use, a block of MAD-X-ready numbers where the source allows, and a list of where the lattice fails the requirements of `master_prompt.txt` and what would have to change.
 
-Lattices treated in full: Proton Driver Study II (PD2, 474.2 m, 8 GeV) and its two rejected alternatives; Chou's 505 m triangular missing-dipole doublet ring; the Nagaitsev-Lebedev 553.2 m FODO RCS; the Eldred-Lebedev-Valishev 600 m 8-fold RCS; the Eldred-Padidar (Eldred, Larson, Padidar, Stern, Wild) optimized 12-cell DBA RCS; the J-PARC 3 GeV RCS; the J-PARC 50 GeV main ring (missing-bend imaginary-gamma_t module). Short entries: the present Fermilab Booster, and other rings that appear in the references only as parameter rows (SNS, CSNS and others).
+Lattices treated in full: Proton Driver Study II (PD2, 474.2 m, 8 GeV) and its two rejected alternatives; Chou's 505 m triangular missing-dipole doublet ring; the Nagaitsev-Lebedev 553.2 m FODO RCS; the Eldred-Lebedev-Valishev 600 m 8-fold RCS; the Eldred-Padidar (Eldred, Larson, Padidar, Stern, Wild) optimized 12-cell DBA RCS; the J-PARC 3 GeV RCS; the J-PARC 50 GeV main ring (missing-bend imaginary-gamma_t module); the Fermilab Main Injector (90 deg FODO with dispersion suppressors and missing-dipole straights, printed MAD solution; it crosses transition and is 7 times the Booster, so it is a model for cell, suppressor and straight construction, not a candidate). Short entries: the present Fermilab Booster, and other rings that appear in the references only as parameter rows (SNS, CSNS and others).
 
 Neighbouring pages (file names):
 - `existing_booster_lattice_and_magnets.md`: the present Booster lattice in full (this page has only a short entry).
@@ -21,6 +21,7 @@ Neighbouring pages (file names):
 - `lattice_optimization_and_madx_validation.md`: the Eldred-Padidar optimization procedure in full and MAD-X benchmark cases (including the PD2 cell and the Nagaitsev-Lebedev cell).
 - `magnets_rapid_cycling.md`, `rf_acceleration_and_ramp.md`, `injection_straight_and_h_minus_injection.md`, `extraction_and_downstream_requirements.md`, `collimation_and_beam_loss.md`, `booster_tunnel_and_footprint.md`, `vacuum_chambers_and_component_spacing.md`, `space_charge_apertures_and_beam_parameters.md`: hardware and beam details for these lattices.
 - `machine_parameter_survey.md`: one-row-per-machine parameter tables.
+- `extraction_and_downstream_requirements.md`: the Main Injector as the receiving machine (7:1 circumference, h = 588, 8 GeV line optics). This page has only the MI ring lattice.
 
 ## Conventions and notation
 
@@ -30,7 +31,7 @@ Neighbouring pages (file names):
 - Lengths are magnetic (effective) lengths unless "core" or "physical" is stated.
 - Emittances: the sources mix normalized and un-normalized, 95 % and 100 %, with and without $\pi$. Each value is quoted with the source's own label.
 - Rigidities used for all "Note (not in source)" arithmetic on this page: 0.8 GeV: $p = 1.4633$ GeV/c, $B\rho = 4.881$ T m, $\gamma = 1.8526$, $\beta = 0.8418$, $\beta\gamma = 1.5596$. 8 GeV: $p = 8.8889$ GeV/c, $B\rho = 29.650$ T m, $\gamma = 9.5263$, $\beta = 0.99447$, $\beta\gamma = 9.4737$.
-- Origins: `[slug p. N]` with N the PDF page given in the source page. Three kinds of numbers are kept apart: values printed in the source (plain citation); values read from a figure (marked "read from figure, approx."); element sequences reconstructed by the extraction agent from counts, lengths and figures (marked "reconstructed by the extraction agent" and cited to the source page that contains the reconstruction). My own arithmetic is in lines starting "Note (not in source):". Inside a lattice section a bare `[p. N]` refers to that section's main source: PD2 `protondriver2_2002/01_ch01-03_layout_optics`; Chou `chou_rcs`; Nagaitsev-Lebedev `nagaitsev_lebdev_rcs`; Eldred-Valishev `eldred_valishev_rcs`; Eldred-Padidar `padidar_lattice_optimization`; J-PARC RCS `jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction`; J-PARC MR `jparc_tdr/05_sec2.3.1-2.3.2_mr_optics`; the SNS notes under "Other rings" `wei_ring_design/01_p001-028`.
+- Origins: `[slug p. N]` with N the PDF page given in the source page. Three kinds of numbers are kept apart: values printed in the source (plain citation); values read from a figure (marked "read from figure, approx."); element sequences reconstructed by the extraction agent from counts, lengths and figures (marked "reconstructed by the extraction agent" and cited to the source page that contains the reconstruction). My own arithmetic is in lines starting "Note (not in source):". Inside a lattice section a bare `[p. N]` refers to that section's main source: PD2 `protondriver2_2002/01_ch01-03_layout_optics`; Chou `chou_rcs`; Nagaitsev-Lebedev `nagaitsev_lebdev_rcs`; Eldred-Valishev `eldred_valishev_rcs`; Eldred-Padidar `padidar_lattice_optimization`; J-PARC RCS `jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction`; J-PARC MR `jparc_tdr/05_sec2.3.1-2.3.2_mr_optics`; Main Injector `main_injector_1994/12_appendix_lattice_files`; the SNS notes under "Other rings" `wei_ring_design/01_p001-028`.
 - Bends: a dipole with parallel end faces (rectangular magnet) is modelled on this page as a sector bend with entrance and exit edge angles $e_1 = e_2 = \theta/2$. Note (not in source): this is the standard equivalence; writing the bend as SBEND with E1 = E2 = ANGLE/2 avoids any ambiguity about how a program interprets the length of an RBEND.
 
 Requirement numbers used everywhere below (Note (not in source), from `master_prompt.txt` and the kinematics above):
@@ -53,7 +54,8 @@ Requirement numbers used everywhere below (Note (not in source), from `master_pr
 13. Eldred-Padidar's half-cell bends $\pi/12$ over $C/24$; Note (not in source): at 474.2 m, $C/24 = 19.758$ m, which equals the present Booster period length (19.758 m) and bend per period (15 deg). Its unchanged element list needs at least about 20.2 m per half-cell (arithmetic in its section), so it would have to be compressed.
 14. J-PARC RCS (3-cell FODO module with a missing-bend centre cell, $\gamma_t = 9.14$) would cross transition at $(9.14 - 1) \times 0.938272 = 7.64$ GeV kinetic if taken to 8 GeV (Note (not in source)); scaled to 474.2 m its dipoles reach 1.73 T. It is a model for the injection straight (four bump dipoles in a 6.9 m quadrupole-free drift, 9.4 m after scaling), not for the arc [jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction p. 122, 142; jparc_tdr/12_ch10a_parameter_list p. 742].
 15. The J-PARC MR arc module (1/2D)BFBDOFODBFB(1/2D), 50.8 m, 4 dipoles of 5.85 m, 270 deg per module in both planes, gives $\alpha_c = -0.001$ with $\beta_{max}$ 35 to 36 m and $D$ from about -0.56 to +2.5 m in the module [jparc_tdr/13_ch10b_parameter_list p. 769, 771, 778; jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 236-237]. Note (not in source): it bends 15 deg per module, the Booster's bend per period; 24 modules scaled to 19.758 m would give $\alpha_c \approx -0.0013$, $\nu_x = 18$, $\beta_{max} \approx 14$ m, 0.85 T dipoles, but no straight longer than about 1.5 m.
-16. Rings in the references that cross transition or are not candidates: present Booster ($\gamma_t = 5.45$) [booster_1973/01_p001-053 p. 11], PIP-II Booster (transition 4.2 GeV) [eldred_valishev_rcs p. 7]. J-PARC RCS stays below transition only because it stops at 3 GeV.
+16. The Fermilab Main Injector (3319.4 m = 7 x Booster, 8.9 to 150 GeV/c) is the only reference with a full printed MAD ring solution (MAD 8.17, Sept. 1994): 90 deg FODO, half cell 17.2886 m with two 6.096 m dipoles; dispersion suppressors of 4 half cells of 12.9664 m (3/4 length) with two 4.064 m dipoles (2/3 bend); straights of 3, 4 and 8 half cells made by omitting dipoles at the same quad spacing (about 135, 180, 360 deg); every quadrupole on one of two buses, gradient steps made by length (2.1336 / 2.5433 / 2.9530 m); $Q$ = 26.425/25.415, $\gamma_t$ = 21.60 (21.8 in Table 1-1), $\beta_{max}$ 60.0/63.1 m, $D_{max}$ 1.97 m, $|D| \le 0.1$ m in straights [main_injector_1994/12_appendix_lattice_files p. 507-534; main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14, 18; main_injector_1994/05_ch3.1b_magnets p. 187-188]. It crosses transition (about 20.4 GeV/c) and is not a candidate. Note (not in source): for a ring of $N$ identical 90 deg FODO cells, $\gamma_t \approx N/(\pi\sqrt2) = 0.90\,Q_x$, so a Booster-size ring of this type needs more than about 43 to 46 cells (half cell at most about 5 m) to stay below transition, and its MI-type straights then give only about 4 m of free drift.
+17. Rings in the references that cross transition or are not candidates: present Booster ($\gamma_t = 5.45$) [booster_1973/01_p001-053 p. 11], PIP-II Booster (transition 4.2 GeV) [eldred_valishev_rcs p. 7], Main Injector ($\gamma_t$ 21.6 to 21.8) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]. J-PARC RCS stays below transition only because it stops at 3 GeV.
 
 ## Geometric test: does a lattice fit the existing tunnel?
 
@@ -586,6 +588,231 @@ Quadrupole centres (m, from the arc end): F 2.5; long drift about 11 m (septa); 
 - R9: a 24-module ring follows the Booster geometry (15 deg per 19.758 m).
 - R10: 35 to 36 m at MR size, about 14 m scaled.
 
+## Fermilab Main Injector (MI): 90 deg FODO with dispersion suppressors and missing-dipole straights, 8.9 to 150 GeV/c, 3319.4 m (Technical Design Handbook, 1994-1995)
+
+Sources: the handbook's lattice overview [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 13-18], the MAD 8.17 Twiss and survey printout of the ring (beam line MI_19, run 9 September 1994) [main_injector_1994/12_appendix_lattice_files p. 507-534], the magnet chapter [main_injector_1994/04_ch3.1a_magnets p. 138-142; main_injector_1994/05_ch3.1b_magnets p. 185-211] and the slow-extraction section [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 105-108]. Inside this section a bare `[p. N]` refers to `main_injector_1994/12_appendix_lattice_files`.
+
+What the MI is and is not for this design. The MI is a 150 GeV ring of exactly 7 times the Booster circumference that receives the Booster beam at 8.9 GeV/c [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8, 9]. Its $\gamma_t$ is 21.8 (Table 1-1) or 21.60 (MAD printout), so it crosses transition on every cycle at about 20.4 GeV/c [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; p. 529]. It is not a candidate for the replacement ring. It is in this page as the one fully printed MAD solution in the references of (a) a 90 deg separated-function FODO arc with two dipoles per half cell, (b) a dispersion suppressor made of shorter half cells with shorter dipoles, and (c) dispersion-free straights made by leaving dipoles out while keeping the quadrupole spacing, with all quadrupoles on two buses. These construction rules transfer; the cell dimensions do not (see "Where the MI fails" below). General rules for FODO cells, suppressors and straights are in `lattice_design_principles.md`; the MI as the downstream machine (7:1 ratio, h = 588, 8 GeV line, Booster-end optics) is in `extraction_and_downstream_requirements.md`; its dipoles in `magnets_rapid_cycling.md`; its enclosure in `booster_tunnel_and_footprint.md`.
+
+### Machine parameters
+
+| parameter | value | origin |
+|---|---|---|
+| circumference | 3319.419 m (Table 1-1); 3319.390644 m (MAD Twiss total length); 3319.418686 m (MAD survey arc length) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; p. 529, 534] |
+| ratio to Booster | 7 x 474.203 m | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8, 9] |
+| momentum, cycle | 8.9 GeV/c injection, 120 or 150 GeV/c top; cycle 1.467 s (120 GeV antiproton production) to 4 s; ramp rate 240 to 270 GeV/c/s | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 13, 21] |
+| layout | superperiodicity 2 (two-fold rotational symmetry), 8 straight sections | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 18; p. 507-528] |
+| cells | 72 standard FODO cells of 34.5772 m (54 in arcs, 18 in straights) and 32 dispersion-suppressor (DS) cells of 25.9330 m; 208 quadrupoles | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14] |
+| half cell (quadrupole centre to centre) | standard 17.2886 m; DS 12.9665 m (p. 14) or 12.9664 m (survey) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14; p. 507, 530] |
+| phase advance per cell | 90 deg nominal; MAD arc average 0.2546 / 0.2439 x 2$\pi$ (91.7 / 87.8 deg) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; p. 511, 514] |
+| tunes $Q_x/Q_y$ | 26.425 / 25.415 | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; p. 529] |
+| natural chromaticity | -33.6 / -33.9 (Table 1-1); -33.680 / -32.869 (MAD); -33.65 / -32.87 (magnet chapter) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; p. 529; main_injector_1994/05_ch3.1b_magnets p. 200] |
+| $\alpha_c$, $\gamma_t$ | 0.214335e-2, 21.599969 (MAD); $\gamma_t$ = 21.8 (Table 1-1) | [p. 529; main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] |
+| $\beta_{max}$ | 57 m (Table 1-1), 58 m (text); MAD 60.005 m (x, at M_216) and 63.078 m (y, at M_113) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14; p. 512, 517, 529] |
+| $\beta_{min}$ (printed rows) | about 10 m at arc quadrupoles; 5.62 m (x) and 5.75 m (y) in suppressors | [p. 508, 509, 517] |
+| $D_x$ | max 1.9 m (handbook), 1.972 m (MAD); arc about 0.88 m at D quads to 1.85 to 1.97 m at F quads; straights $\lvert D_x\rvert \le 0.098$ m; r.m.s. 1.204 m; $D_y = 0$ (flat ring, no overpasses) | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14; p. 509, 529] |
+| dipoles | 216 x 6.096 m (IDA/IDB) + 128 x 4.064 m (IDC/IDD), magnetic lengths at 120 GeV; curved (sagitta 16 mm and 7 mm); 1.72 T at 150 GeV, 0.10 T at 8.9 GeV/c; gap 50.8 mm | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14, 26; main_injector_1994/04_ch3.1a_magnets p. 138, 142] |
+| quadrupoles | 128 BQB (recycled Main Ring, 84 in, 2.134 m), 32 IQC (2.539 m), 48 IQD (2.945 m); 19.6 T/m peak (20 T/m at 150 GeV in Table 1-1); pole radius 41.74 mm; two buses (F and D) | [main_injector_1994/05_ch3.1b_magnets p. 187; main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 18] |
+| sextupoles | 108 chromaticity sextupoles, 0.457 m steel (21 in physical), 120 T/m$^2$ at 300 A, integrated 55 T m/m$^2$, set for chromaticity +10 through the ramp | [main_injector_1994/05_ch3.1b_magnets p. 200, 205] |
+| other multipoles | 16 trim quadrupoles, 16 skew quadrupoles, 62 octupoles (54 at the focusing sextupoles plus 8 correctors) | [main_injector_1994/05_ch3.1b_magnets p. 207-208; main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 30; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 106] |
+| orbit correctors | one trim dipole at every quadrupole, 12 in steel, 17 in long, 0.060 T m (H) / 0.030 T m (V) | [main_injector_1994/05_ch3.1b_magnets p. 209] |
+| RF | 18 cavities (53 MHz, h = 588), 4 MV, in one dispersion-free straight at 2.8225 m pitch | [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 13; p. 507, 528-529] |
+
+Note (not in source): checks. $72 \times 34.5772 + 32 \times 25.9330 = 3319.42$ m, so the 72 and 32 are full cells; the handbook text calls the 17.2886 m unit a "cell" (it is the half cell) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14, note on source page]. Bend per dipole from the survey: arc half cell 0.041703 rad for two dipoles, DS half cell 0.027802 rad for two, so 0.0208515 rad per 6.096 m dipole and 0.013901 rad per 4.064 m dipole; $216 \times 0.0208515 + 128 \times 0.013901 = 6.2832$ rad [p. 530-531, arithmetic on source page]. $\rho = 6.096/0.0208515 = 292.35$ m for both lengths (equal field; the magnet chapter requires the 6 m to 4 m integrated-strength ratio to be 3:2 to $5\times10^{-4}$ [main_injector_1994/04_ch3.1a_magnets p. 159, 165]). $B\rho$ at 150 GeV/c is 500.3 T m, so $B = 1.711$ T; at 8.9 GeV/c $B\rho = 29.69$ T m, $B = 0.1015$ T. The difference 0.028 m between survey arc length and Twiss total length equals the sum of (arc length minus chord) over the 344 dipoles, $216 \times 6.096 \times 0.0208515^2/24 + 128 \times 4.064 \times 0.013901^2/24 = 0.0239 + 0.0042 = 0.028$ m; this suggests the MAD 8 input described the dipoles as rectangular bends with chord lengths, but the input is not printed and the handbook says only that the magnets are built curved.
+
+Note (not in source): transition. $\gamma_t = 21.6$ to 21.8 is $p = 0.938272\sqrt{\gamma_t^2 - 1} = 20.2$ to 20.4 GeV/c (kinetic 19.3 to 19.5 GeV); injection at $\gamma = 9.53$ is below it, top energy ($\gamma = 160$) above. The handbook adds a $\gamma_t$ jump (pulsed quadrupoles, about 1 unit in about 1 ms, groups of three focusing quadrupoles 180 deg apart) and focus-free second-harmonic RF as options [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 94-95]. Ratio $\gamma_t/Q_x = 21.6/26.425 = 0.817$.
+
+### Design rules printed by the handbook
+
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 13-18]
+1. The site sets the maximum ring size, which sets the minimum dipole field; the roles of the ring set the number and position of straights.
+2. Small $\beta$ comes from a short quadrupole spacing: the standard cell is a Main Ring FODO cell with two dipoles per half cell instead of four, with the Main Ring inter-element spacings, so the half cell is about half the Main Ring's.
+3. Small dispersion comes from matching dispersion to zero around every straight, so that nowhere is $D$ larger than in the standard cell; no vertical bends, so $D_y = 0$.
+4. 90 deg per cell gives $\beta_{max} = 58$ m and $D_{max} = 1.9$ m (Main Ring: 110 m and 6.6 m); the beam size from emittance is 70 % of the Main Ring's, from momentum spread a factor 3 smaller.
+5. Two cell types: standard (half cell 17.2886 m) and DS (half cell 12.9665 m) with shorter dipoles that bring $D_x$ to zero in the straights.
+6. All straights are made by omitting dipoles at the regular 17.29 m quadrupole spacing; all are dispersion matched; each has at least 135 deg of phase advance, so a kicker and its septum fit in one straight.
+7. $\beta$ in the straights and in the dipoles next to them is equal to or below the standard-cell value.
+8. Three quadrupole lengths (2.13 m standard, 2.95 m DS, 2.54 m at the boundary between the two) so that all quadrupoles run on the two main buses; gradient differences are made by length, not by separate supplies. New quadrupoles carry a 16-turn trim coil for $\pm$1 % of full gradient to fine-tune the arc-to-straight matching [main_injector_1994/05_ch3.1b_magnets p. 185, 187].
+9. Dipoles built curved because the 16 mm sagitta of a 6 m dipole is a significant part of the aperture [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14; main_injector_1994/04_ch3.1a_magnets p. 138].
+
+Thin-lens check printed on the source page (Note (not in source)): half cell $L = 17.2886$ m, $\mu = 90$ deg: $\beta_{max} = 2L(1+\sin(\mu/2))/\sin\mu = 59.0$ m, $\beta_{min} = 10.1$ m; with bend per half cell $\theta = 0.0417$ rad, $D_{max} = L\theta(1+\tfrac12\sin(\mu/2))/\sin^2(\mu/2) = 1.95$ m [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14, note on source page]. Both match the MAD values within 2 to 7 %.
+
+### Ring layout (one half; the other half is identical)
+
+Derived by the extraction agent from the survey of the 208 quadrupole-centre markers M_nnn and the Twiss table [p. 507-534, layout on source page]. The ring starts at M_605, a vertically focusing quadrupole in the middle of the RF straight; M_305 is at $C/2 = 1659.695$ m and every marker of the first half has a counterpart 1659.695 m downstream with identical Twiss values. Marker numbering: first digit = sector 1 to 6, last two digits count half cells.
+
+| # | from (s, m) | to (s, m) | type | half cells | length (m) |
+|---|---|---|---|---|---|
+| 1 | M_605 (0.000) | M_609 (69.155) | straight (RF, second half of the 8-half-cell MI-60 straight) | 4 | 69.155 |
+| 2 | M_609 | M_613 (121.020) | DS | 4 | 51.866 |
+| 3 | M_613 | M_615 (155.597) | arc | 2 | 34.577 |
+| 4 | M_615 | M_619 (207.463) | DS | 4 | 51.866 |
+| 5 | M_619 | M_622 (259.329) | straight | 3 | 51.866 |
+| 6 | M_622 | M_626 (311.194) | DS | 4 | 51.866 |
+| 7 | M_626 | M_638 (518.655) | arc | 12 | 207.461 |
+| 8 | M_638 | M_100 (570.521) | DS | 4 | 51.866 |
+| 9 | M_100 | M_104 (639.676) | straight | 4 | 69.155 |
+| 10 | M_104 | M_108 (691.541) | DS | 4 | 51.866 |
+| 11 | M_108 | M_216 (1348.501) | arc | 38 | 656.960 |
+| 12 | M_216 | M_220 (1400.367) | DS | 4 | 51.866 |
+| 13 | M_220 | M_223 (1452.233) | straight | 3 | 51.866 |
+| 14 | M_223 | M_227 (1504.098) | DS | 4 | 51.866 |
+| 15 | M_227 | M_229 (1538.675) | arc | 2 | 34.577 |
+| 16 | M_229 | M_301 (1590.541) | DS | 4 | 51.866 |
+| 17 | M_301 | M_305 (1659.695) | straight (first half of the 8-half-cell MI-30 straight) | 4 | 69.155 |
+
+Per half ring: 54 arc half cells (933.58 m), 32 DS half cells (414.92 m), 18 straight half cells (311.19 m); bend $54 \times 0.041703 + 32 \times 0.027802 = 3.1416$ rad [p. 530-534, sums on source page]. Every straight has 4 DS half cells on each side; the sequence is not mirror symmetric about the middle of the half ring (arcs of 2, 12, 38, 2 half cells).
+
+Straights of the full ring [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18; p. 530-534]:
+
+| straight | length (quad centre to quad centre) | half cells | use |
+|---|---|---|---|
+| MI-60 | 138 m (138.309 m) | 8 | RF (18 cavities) |
+| MI-30 | 138 m | 8 | unused |
+| MI-10 | 69 m (69.155 m) | 4 | 8 GeV proton injection from the Booster |
+| MI-40 | 69 m | 4 | proton abort |
+| MI-52 | 52 m (51.866 m) | 3 | 150/120 GeV proton extraction, 8 GeV antiproton injection |
+| MI-62 | 52 m | 3 | 150 GeV antiproton extraction |
+| MI-22, MI-32 | 52 m | 3 | unused (added for symmetry) |
+
+The handbook gives MI-60 as 136 m on p. 14 and 138 m on p. 18. Note (not in source): the source page does not tie the marker numbers to the MI-xx names; by length and order, M_601 to M_609 is the RF straight MI-60 and M_301 to M_309 is MI-30; M_100 to M_104 and M_400 to M_404 are the 69 m straights; M_619 to M_622, M_220 to M_223, M_319 to M_322, M_520 to M_523 are the 52 m straights (the electrostatic septa of MI-52 sit between Q520 and Q521 [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 336], and the injection end of the 8 GeV line is quadrupole Q101 [main_injector_1994/02_sec2.4_beamlines_transfers p. 51]).
+
+Phase advance per straight (Note (not in source), from printed $\mu$): 4 half cells M_605 to M_609: 0.509 / 0.489 x 2$\pi$ (183 / 176 deg); 3 half cells M_619 to M_622: 0.384 / 0.361 (138 / 130 deg) [p. 507-508]. So about 45 deg per half cell in the straights, and 135, 180 and 360 deg for the 3, 4 and 8 half-cell straights.
+
+### Standard arc cell, element by element
+
+Printed Twiss values at element exits, cell M_628 (F quad centre) to M_630 [p. 509]. $D_x$ is printed negative in all arcs (sign of the bend angles in the unprinted input); magnitudes below.
+
+| element | s (m) | $\beta_x$ (m) | $\alpha_x$ | $\mu_x$ (2$\pi$) | $\lvert D_x\rvert$ (m) | $\beta_y$ (m) | $\alpha_y$ | $\mu_y$ (2$\pi$) |
+|---|---|---|---|---|---|---|---|---|
+| M_628 (F quad centre) | 345.771 | 58.329 | 0.014 | 2.922 | 1.850 | 10.403 | -0.022 | 2.811 |
+| S628 (sextupole) exit | 347.439 | 52.804 | 2.356 | 2.927 | 1.758 | 11.802 | -0.665 | 2.835 |
+| O628 (octupole) exit | 347.681 | 51.671 | 2.326 | 2.927 | 1.738 | 12.131 | -0.694 | 2.838 |
+| DIPOLE_A exit | 354.236 | 26.509 | 1.513 | 2.956 | 1.275 | 26.475 | -1.493 | 2.898 |
+| DIPOLE_B exit | 360.691 | 12.147 | 0.712 | 3.014 | 0.954 | 50.824 | -2.278 | 2.926 |
+| VC629 (vertical corrector) exit | 361.828 | 10.689 | 0.571 | 3.030 | 0.910 | 56.158 | -2.416 | 2.929 |
+| M_629 (D quad centre) | 363.060 | 9.916 | 0.008 | 3.050 | 0.883 | 59.616 | -0.017 | 2.933 |
+| S629 exit | 364.727 | 11.151 | -0.606 | 3.075 | 0.923 | 54.184 | 2.333 | 2.937 |
+| DIPOLE_A exit | 371.524 | 25.048 | -1.439 | 3.142 | 1.233 | 27.945 | 1.527 | 2.965 |
+| DIPOLE_B exit | 377.979 | 48.734 | -2.230 | 3.171 | 1.665 | 13.193 | 0.758 | 3.020 |
+| QC630 (trim quad) exit | 378.700 | 52.013 | -2.319 | 3.174 | 1.721 | 12.162 | 0.672 | 3.029 |
+| HC630 (horizontal corrector) exit | 379.116 | 53.963 | -2.370 | 3.175 | 1.754 | 11.624 | 0.622 | 3.034 |
+| M_630 (F quad centre) | 380.348 | 57.353 | -0.014 | 3.178 | 1.809 | 10.767 | 0.021 | 3.052 |
+
+Cell phase advance 0.256 / 0.241 x 2$\pi$. The arc optics is not exactly periodic: $\beta_y$ at D quads falls from 63.078 m (M_113) to 60.674 m (M_215) along the 38-half-cell arc, and $\beta_x$ at F quads lies between 55.86 and 60.00 m [p. 511-517]. The element names are the extraction agent's reading (not defined in the appendix): S sextupole, O octupole, QC trim quadrupole, HC/VC horizontal/vertical trim dipole [p. 507, note on source page].
+
+Element positions in one arc cell, from the F quad centre (Note (not in source)): positions of element exits are the printed values above; element lengths are from the magnet chapter (dipoles 6.096 m [main_injector_1994/04_ch3.1a_magnets p. 142]; quadrupole 2.1336 m lattice length [main_injector_1994/05_ch3.1b_magnets p. 188]; sextupole 0.457 m steel [main_injector_1994/05_ch3.1b_magnets p. 205]; trim dipole 0.305 m steel [main_injector_1994/05_ch3.1b_magnets p. 209]); octupole and trim-quad lengths are not printed and are taken as thin here. The dipole pair is centred in each half cell (2.369 m from each quad centre to the nearest dipole end).
+
+| from (m) | to (m) | element | length (m) |
+|---|---|---|---|
+| 0.000 | 1.067 | QF (second half) | 1.0668 |
+| 1.067 | 1.211 | drift | 0.144 |
+| 1.211 | 1.668 | sextupole SF | 0.457 |
+| 1.668 | 1.910 | drift (octupole at 1.910, thin) | 0.242 |
+| 1.910 | 2.369 | drift | 0.459 |
+| 2.369 | 8.465 | dipole A | 6.096 |
+| 8.465 | 8.824 | drift | 0.359 |
+| 8.824 | 14.920 | dipole B | 6.096 |
+| 14.920 | 15.752 | drift | 0.832 |
+| 15.752 | 16.057 | vertical trim dipole | 0.305 |
+| 16.057 | 16.222 | drift | 0.165 |
+| 16.222 | 18.356 | QD | 2.1336 |
+| 18.356 | 18.499 | drift | 0.143 |
+| 18.499 | 18.956 | sextupole SD | 0.457 |
+| 18.956 | 19.657 | drift | 0.701 |
+| 19.657 | 25.753 | dipole A | 6.096 |
+| 25.753 | 26.112 | drift | 0.359 |
+| 26.112 | 32.208 | dipole B | 6.096 |
+| 32.208 | 32.929 | drift (trim quad QC exit at 32.929, thin; present in some half cells only) | 0.721 |
+| 32.929 | 33.040 | drift | 0.111 |
+| 33.040 | 33.345 | horizontal trim dipole | 0.305 |
+| 33.345 | 33.510 | drift | 0.165 |
+| 33.510 | 34.577 | QF (first half) | 1.0668 |
+
+Spacing figures this gives (Note (not in source)): dipole to dipole 0.359 m (the magnet drawing shows 14.000 in = 0.356 m "at center" between the two dipoles of a half cell and 1.195 in between magnet ends, and the magnet chapter gives 0.355 m between dipole centre lines at the non-lead ends [main_injector_1994/04_ch3.1a_magnets p. 139, 160]); quadrupole to sextupole about 0.14 m; trim dipole to quadrupole 0.165 m; dipole to quadrupole at least 1.30 m on the side without sextupole and corrector packages. These are Main Ring inter-element spacings [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14]. 108 sextupoles = one per arc half cell (54 per half ring); there are none in the suppressors and straights (none in the printed DS and straight rows).
+
+### Dispersion suppressor, element by element
+
+Four DS half cells between a straight and an arc; DS half cell 12.9664 m, 0.75 of the arc half cell, bending 0.027802 rad, 2/3 of the arc half cell, with two 4.064 m dipoles (C and D) [p. 507, 530]. Printed values, DS M_609 (end of the RF straight) to M_613 (start of a 2-half-cell arc) [p. 507]:
+
+| element | s (m) | $\beta_x$ (m) | $\alpha_x$ | $\mu_x$ | $\lvert D_x\rvert$ (m) | $D'_x$ | $\beta_y$ (m) | $\alpha_y$ | $\mu_y$ |
+|---|---|---|---|---|---|---|---|---|---|
+| M_609 | 69.155 | 9.756 | 0.023 | 0.509 | 0.054 | 0.000 | 62.618 | 0.034 | 0.489 |
+| DIPOLE_C 1 exit | 75.458 | 21.197 | -1.424 | 0.584 | 0.097 | -0.017 | 29.253 | 2.364 | 0.512 |
+| DIPOLE_D 1 exit | 79.881 | 36.588 | -2.056 | 0.609 | 0.199 | -0.031 | 12.744 | 1.368 | 0.549 |
+| HC610 exit | 80.528 | 39.304 | -2.148 | 0.612 | 0.219 | -0.031 | 11.069 | 1.223 | 0.557 |
+| M_610 | 82.121 | 42.741 | 0.243 | 0.618 | 0.257 | -0.016 | 8.524 | 0.379 | 0.584 |
+| DIPOLE_C 2 exit | 88.424 | 18.269 | 1.615 | 0.653 | 0.299 | -0.014 | 14.332 | -0.925 | 0.685 |
+| DIPOLE_D 2 exit | 92.848 | 7.848 | 0.741 | 0.713 | 0.391 | -0.028 | 25.050 | -1.497 | 0.722 |
+| VC611 exit | 93.494 | 6.972 | 0.614 | 0.727 | 0.409 | -0.028 | 27.040 | -1.581 | 0.726 |
+| M_611 | 95.087 | 6.033 | -0.035 | 0.767 | 0.472 | -0.054 | 29.844 | 0.000 | 0.735 |
+| DIPOLE_C 3 exit | 101.391 | 18.348 | -1.668 | 0.874 | 1.007 | -0.098 | 15.021 | 0.972 | 0.781 |
+| DIPOLE_D 3 exit | 105.814 | 37.132 | -2.579 | 0.901 | 1.468 | -0.112 | 8.955 | 0.400 | 0.844 |
+| HC612 exit | 106.461 | 40.552 | -2.712 | 0.904 | 1.540 | -0.112 | 8.493 | 0.316 | 0.855 |
+| M_612 | 108.054 | 45.728 | -0.241 | 0.909 | 1.648 | -0.016 | 8.531 | -0.379 | 0.886 |
+| DIPOLE_C 4 exit | 114.357 | 23.518 | 1.603 | 0.939 | 1.232 | 0.068 | 27.592 | -2.283 | 0.956 |
+| DIPOLE_D 4 exit | 118.781 | 12.305 | 0.932 | 0.981 | 0.960 | 0.054 | 52.184 | -3.276 | 0.975 |
+| VC613 exit | 119.427 | 11.165 | 0.834 | 0.990 | 0.925 | 0.054 | 56.513 | -3.421 | 0.976 |
+| M_613 | 121.020 | 9.732 | 0.047 | 1.014 | 0.877 | 0.002 | 62.621 | -0.033 | 0.981 |
+
+$D'_x$ is printed with the same sign flip as $D_x$ (signs as printed, multiplied by -1). Phase advance over the four DS half cells: 0.505 / 0.492 x 2$\pi$ (182 / 177 deg). $D_x$ goes from 0.054 m to 0.877 m, the arc value at a D quad (0.883 m at M_629). Other suppressors have different optics: $\beta_x$ reaches 5.623 m at M_617 and $\beta_y$ 5.754 m at M_218 [p. 508, 517].
+
+DS half-cell layout (Note (not in source), from the exit positions and the 4.064 m dipole length): quad centre, 2.239 m, dipole C 4.064 m, 0.359 m, dipole D 4.064 m, 0.647 m to the trim-dipole exit (0.342 m gap before a 0.305 m trim dipole), 1.593 m to the next quad centre; sum 12.966 m. The pair is centred in the half cell (2.239 m and 2.240 m from the quad centres). The gap from a DS dipole to the nearest quad face is $2.239 - 2.9530/2 = 0.763$ m next to an interior (IQD) quad and $2.239 - 2.5433/2 = 0.967$ m next to an end (IQC) quad.
+
+Quadrupole assignment (Note (not in source), from the counts; the handbook says only "2.95 m in DS cells, 2.54 m at the boundary between the two" [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18]): the full ring has 16 suppressors of 4 half cells, never adjacent to each other. Each has 3 interior quadrupoles ($16 \times 3 = 48$ IQD, 2.945 m) and 2 end quadrupoles ($16 \times 2 = 32$ IQC, 2.539 m; one end faces the arc, the other the straight). The remaining $208 - 80 = 128$ positions (arcs and straight interiors) are BQB, 2.134 m. All three counts match Table 3.1-8 [main_injector_1994/05_ch3.1b_magnets p. 187].
+
+Why those lengths (Note (not in source)): with the same gradient on a bus, integrated strength scales with length; the lattice ratio is 2.1336 : 2.5433 : 2.9530 m [main_injector_1994/05_ch3.1b_magnets p. 188], i.e. DS interior quads 1.384 and boundary quads 1.192 times the arc quad. A thin-lens FODO with the same phase advance per half cell and a half cell 0.75 as long needs a focal length 0.75 as long, i.e. 1.333 times the integrated strength; the boundary quads sit between the two cell types. The extraction agent read the non-zero $\alpha$ at DS quads as "individually matched quads" [p. 507, note on source page]; the handbook instead puts every quadrupole on the F or D bus and does the matching by length, with $\pm$1 % trim coils [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18; main_injector_1994/05_ch3.1b_magnets p. 185, 187]. Non-zero $\alpha$ at a quad centre is expected in a non-periodic section.
+
+Figure 2.1-2 (read from figure, approx.) over normal cell, 2 DS cells, 3 straight half cells, 2 DS cells, normal cell: $D_x$ peak 1.65 m in the first DS cell, 0.1 m by about 75 m, zero in the straight (bump of order 0.05 m); on the far side of the straight 0.9 m and 0.75 m peaks before 1.9 m in the normal cell (not mirror symmetric; unexplained in the source). $\sqrt\beta$ in the DS peaks at about 6.6 and 5.6 (44 m, 31 m), minimum about 2.5 (6 m) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 16].
+
+### Straight sections
+
+RF straight, second half (M_605 at s = 0 to M_609) [p. 507]: $\beta_x/\beta_y$ = 9.78 / 62.33 m at M_605 (D quad), 56.34 / 10.25 m at M_606 (F quad), 10.36 / 54.74 m at M_607, 59.29 / 10.99 m at M_608, 9.76 / 62.62 m at M_609; $|D_x| \le 0.098$ m. Cavities CAV 1 to 5 at s = 3.728 to 15.018 m and CAV 6 to 9 at 23.486 to 31.954 m, pitch 2.8225 m; CAV 10 to 18 in the first half (M_603 to M_605). 18 cavities fill the four half cells M_603 to M_607 (69.2 m) in groups of 4 or 5 per 17.29 m half cell [p. 507, 528-529]. The cavity is about 71.25 in (1.81 m, unit not printed) long; the 2.8226 m pitch is $\lambda/2$ at 53.1 MHz and adjacent groups are phased by $3\lambda/2$ across a quadrupole [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305, 307].
+
+Short straight M_619 to M_622 [p. 508]: $\beta_x/\beta_y$ = 10.46 / 54.65 m, 58.70 / 10.65 m, 9.66 / 62.51 m, 57.16 / 10.68 m at the four quad centres; $|D_x| \le 0.082$ m.
+
+Note (not in source): the straights keep the arc quadrupoles and their spacing, so $\beta$ follows the arc FODO pattern (about 10 and 60 m) and the free drift per straight half cell is $17.2886 - 2.1336 = 15.16$ m less corrector and instrumentation space. At the injection quad Q101 next to the Lambertson, the quadrupole is rolled 90 deg to give vertical aperture for the injected beam [main_injector_1994/05_ch3.1b_magnets p. 187].
+
+### Correction elements and harmonic correction
+
+- Chromaticity: two sextupole circuits (F and D loops) at the arc quadrupoles; natural chromaticity -33.65 / -32.87, raised by dipole saturation and eddy currents to effective -77 (H, 150 GeV) and -55 (V, near 20 GeV); target +10 throughout the ramp; 55 T m/m$^2$ integrated per sextupole [main_injector_1994/05_ch3.1b_magnets p. 200, 205].
+- Half-integer stop band and slow extraction (section 2.7): two orthogonal families (cosine and sine) of 8 Main Ring trim quadrupoles each excite the 53rd harmonic ($2Q_x \approx 53$). Rules printed: equal numbers of F and D quads in each family cancel the 0th harmonic; opposite-polarity quads separated by odd multiples of 90 deg in betatron phase keep the 53rd harmonic. About 15 kG m/m in total at $\beta_x \approx 50$ m moves the fractional tune from 0.485 to 0.500 at 120 GeV/c. The intrinsic stop band is measured by ramping the two families through resonance (the four resonant currents lie on a circle whose centre gives the correction). In simulation the correction reduces the maximum $\Delta\beta/\beta$ from 76 % to 6 % and the r.m.s. from 41 % to 3 % [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 105-108].
+- Octupoles: 54, one at each focusing sextupole, same polarity, on the 0th harmonic; at injection they cancel the octupole detuning from the main quadrupoles [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 106].
+- Quadrupole sorting: recycled quads split into stronger-than-mean (F bus) and weaker-than-mean (D bus), random strength error 24 to 7 units, pairs of strong or weak quads one FODO cell apart [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 30-31].
+- Tracking: dynamic aperture 30.6 mm at $\beta = 70$ m at 8.9 GeV (127 $\pi$ mm mrad normalized, about three times the 40 $\pi$ admittance) with 0.25 mm r.m.s. misalignments and 0.5 mrad dipole roll; error-driven beta beat about 7 % [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 27-29].
+
+### MAD-X model of the MI (Note (not in source))
+
+Everything below is my assembly of the printed numbers. It reproduces the published geometry exactly; quadrupole strengths are not printed anywhere in the references and must be fitted.
+
+- Half ring = S4h, DS, A2, DS, S3, DS, A12, DS, S4, DS, A38, DS, S3, DS, A2, DS, S4h (layout table above), where A$n$ = $n$ arc half cells, S$n$ = $n$ straight half cells, DS = 4 DS half cells, S4h = 4 half cells of an 8-half-cell straight. Ring = 2 half rings.
+- Arc half cell: element list above, starting and ending at quad centres; dipoles SBEND L = 6.096 m, ANGLE = 0.0208515 rad (E1 = E2 = 0 if modelled as curved sector magnets; E1 = E2 = 0.0104258 rad if modelled as parallel-face magnets, which the 0.028 m length check suggests MAD 8 used). DS half cell: quad centre, drift 2.239 m (including the quad half), SBEND L = 4.064 m, ANGLE = 0.0139010 rad, drift 0.359 m, second SBEND, drift 2.240 m (including the next quad half and a 0.305 m trim dipole). Straight half cell: quad half, drift, quad half (17.2886 m).
+- Quadrupoles: L = 2.1336 m (arc and straight), 2.5433 m (DS ends), 2.9530 m (DS interior), with one $k_1$ for all F quads and one for all D quads (two-bus constraint). Starting value from thin-lens 90 deg: $f = 34.5772/(4 \sin 45^\circ) = 12.226$ m, $|k_1| = 1/(f \times 2.1336) = 0.0383$ m$^{-2}$; at 150 GeV/c this is $0.0383 \times 500.3 = 19.2$ T/m, consistent with the printed 19.6 to 20 T/m. Fit the two $k_1$ to $Q_x/Q_y$ = 26.425 / 25.415; then check $\gamma_t = 21.60$, $\beta_{max}$ 60.0 / 63.1 m and $D_{max} = 1.97$ m against the printout. Agreement is expected only to the level allowed by the unknown lengths of the trim quads, octupoles and the exact DS quad polarity sequence.
+- Sextupoles: 0.457 m at 0.144 m from each arc quad face, two families; strengths fitted to the desired chromaticity.
+- Total length with sector-bend arc lengths: $72 \times 17.2886 + 32 \times 12.9664 = 1659.70$ m per half, 3319.41 m per ring (survey value 3319.419 m).
+
+### Scaled to the Booster circumference (Note (not in source))
+
+Two ways of carrying the MI cell over to 474.2 m, with numbers, to show what transfers.
+
+1. Uniform scaling by 1/7 (all lengths, same angles and phase advances): half cell 2.4698 m, DS half cell 1.8523 m, dipoles 0.871 m and 0.581 m, quads 0.305 m, dipole-to-dipole gap 0.051 m, straights 7.41 / 9.88 / 19.76 m quad centre to quad centre. Tunes and $\gamma_t = 21.6$ unchanged (transition-free), $\beta_{max} = 63.08/7 = 9.0$ m, $D_{max} = 0.28$ m, $\rho = 292.35/7 = 41.76$ m, $B = 29.650/41.76 = 0.71$ T at 8 GeV. But $k_1$ rises by 49 to about 1.88 m$^{-2}$, i.e. 56 T/m at 8 GeV (above the 35.6 T/m Eldred-Padidar bound), the inter-element gaps fall below 0.2 m, and the longest free drift is about 2.1 m. Not buildable; it shows only that the MI's high $\gamma_t$ comes from its large number of cells (104 cells, $Q_x = 26$).
+2. Keep the 90 deg FODO type and choose the number of cells for $\gamma_t$. Smooth thin-lens estimate for a ring of $N$ identical 90 deg FODO cells with bending in every half cell: $\langle D \rangle = 2L\theta$ (mean of $D_{max}$ and $D_{min}$), $L\theta = \pi C/(2N^2)$, so $\alpha_c = 2\pi\langle D\rangle/C = 2\pi^2/N^2$ and $\gamma_t = N/(\pi\sqrt2) = 0.900\,Q_x$ with $Q_x = N/4$. Check on the MI: $N = 104$ gives 23.4; the MI has 21.6 because its suppressor dipoles sit at low dispersion (ratio 0.92). For $\gamma_t > 9.53$: $N > 42.3$ uniform cells, or about 46 cells with an MI-like fraction of straights and suppressors. The tunnel-compatible choice $N = 48$ (two cells per 19.758 m Booster period, half cell $L = 4.940$ m, $\theta = 2\pi/96 = 0.06545$ rad) gives $\gamma_t = 10.8$ uniform (about 9.9 with MI-like insertions, marginal), $\beta_{max} = 3.414L = 16.9$ m, $\beta_{min} = 0.586L = 2.9$ m, $D_{max} = 0.875$ m, $D_{min} = 0.42$ m, quadrupole $|k_1| = 1/(f\,l)$ with $f = 9.879/(4\sin45^\circ) = 3.49$ m, i.e. 0.57 m$^{-2}$ (17.0 T/m at 8 GeV) for 0.5 m quads. $\eta = \alpha_c - 1/\gamma^2$ at 8 GeV is then $0.00857 - 0.01102 = -0.0025$, a small margin (compare PD2 -0.0058). With MI-type straights the free drift per half cell is at most about $4.94 - 0.5 - 0.4 \approx 4.0$ m (quad and a corrector), so R8 (8 m) needs a different insertion (for example the doublet insertion of Nagaitsev-Lebedev above). Raising the phase advance per cell above 90 deg (Nagaitsev-Lebedev use 102 deg) raises $\gamma_t$ for the same $N$; the general relations are in `transition_energy_and_momentum_compaction.md` and `lattice_design_principles.md`.
+
+With the MI cell dimensions unchanged, a 474.2 m ring holds only 27.4 half cells (about 13.7 cells, $Q_x \approx 3.4$ at 90 deg), so $\gamma_t \approx 0.9 \times 3.4 \approx 3$. The extraction note on the appendix source page makes a related estimate ($Q_x$ around 7 gives $\gamma_t$ near 6) [p. 529, note on source page]. Either way, the MI cell at its own size crosses transition far below 8 GeV in a Booster-size ring.
+
+### Where the MI fails the requirements, and what transfers
+
+- R1: 3319.4 m, 7 x 474.2 m. Only the construction rules transfer (two-bus FODO, 3/4-length 2/3-bend suppressor, missing-dipole straights, quadrupole length steps).
+- R2: 1.72 T at 150 GeV with a 50.8 mm gap [main_injector_1994/04_ch3.1a_magnets p. 142]; 0.10 T at 8.9 GeV/c. Not applicable as built; at Booster scale the field follows from the dipole length chosen (option 2 above: 133.07 m of dipole in 96 half cells is 1.39 m per half cell at 1.4 T).
+- R3: a closed, stable MAD solution is printed (tunes, $\gamma_t$, maxima) [p. 529]; geometry rebuildable exactly, quadrupole strengths need a two-parameter fit.
+- R4: Main Ring inter-element spacings: 0.36 m between dipoles, about 0.14 m quad to sextupole, 0.165 m trim dipole to quad, 0.76 to 0.97 m DS dipole to quad face (derived above). Magnet outline 32 in high x 22 in wide (0.81 x 0.56 m) for the dipole [main_injector_1994/04_ch3.1a_magnets p. 139].
+- R5: 8.9 to 150 GeV/c; at 8.9 GeV/c the ring receives the Booster beam. Booster-end optics of the 8 GeV line and the 7:1 harmonic relation (h = 588 = 7 x 84) are in `extraction_and_downstream_requirements.md`.
+- R6: fails. $\gamma_t$ = 21.6 to 21.8, crossed at about 20.4 GeV/c. The MI was designed for transition crossing (jump and focus-free RF options) [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 89-95].
+- R7: dispersion-free RF straight with 18 cavities on 2.82 m pitch, 4 to 5 per 17.29 m half cell; 53 MHz, 4 MV, slow ramp (240 to 270 GeV/c/s, about 3 T/s). Does not inform a 20 Hz ramp; see `rf_acceleration_and_ramp.md`.
+- R8: met at MI scale (51.9 to 138.3 m straights with about 15 m free between quads, at least 135 deg per straight so kicker and septum share one straight). Not met if the cell is scaled to Booster size (2.1 m or about 4 m free drift, options 1 and 2 above).
+- R9: the MI enclosure is 10 ft wide by 8 ft high, the same width as the Booster tunnel; magnet centre line 2 ft 3 in from the outer wall, beam 26.8 in above the floor, utilities on the outer wall, aisle on the inside [main_injector_1994/10_ch3.9_utilities_abort p. 404; main_injector_1994/11_ch4_civil_enclosure_drawings p. 451, 560]; full treatment in `booster_tunnel_and_footprint.md`. The two-fold oval with arcs of 2 to 38 half cells is not a 24-fold geometry.
+- R10: 60.0 / 63.1 m at MI scale; $\beta_{max}/L_{half}$ = 3.47 (x) and 3.65 (y), against 3.41 for a thin-lens 90 deg FODO. Straights and suppressors stay at or below the arc peak (rule 7). At Booster scale this ratio gives about 17 m for a 4.94 m half cell.
+
 ## Other rings in the references (no full element list)
 
 These appear only through figures, layout drawings or parameter rows. They show cell types, not ready lattices.
@@ -625,6 +852,7 @@ Values printed unless marked "fig" (read from figure, approx.) or "N" (Note (not
 | Eldred-Padidar $x_b$ | to 8 | 637.05 | not given | 12 | DBA, triplet in arc | not printed | 17.80 | 0.37 fig | about 40 fig | 1.32 N | about 24 N | about 7.4 fig |
 | J-PARC RCS | 0.4 to 3 | 348.333 | 25 | triangle, 3 | FODO, missing-bend module | 6.68/6.27 | 26.3 (28.6 to 30 fig) | 5.555 | 9.14 (9.17, 8.95) | 1.1 | 4.21 (4.6) | about 6.9 fig |
 | J-PARC MR | 3 to 50 | 1567.5 | 0.3 | triangle, 3 | FODO, missing-bend module, 270 deg | 22.25/22.23 | 35.0/35.7 | 3.0 | 31.6 $i$ ($\alpha_c$ -0.001) | 1.9 | 18 | about 11 fig |
+| Main Injector | 8 to 150 (8.9 to 150 GeV/c) | 3319.4 | cycle 1.47 to 4 s | oval, 2 | FODO 90 deg, DS of 3/4-length half cells, missing-dipole straights | 26.425/25.415 | 60.0/63.1 (57 to 58 in text) | 1.97 | 21.60 (21.8) | 1.72 | 19.6 to 20 | about 15 N (in a 17.29 m straight half cell) |
 | SNS ring | 1.0 | 248 | 60 | 4 | FODO arcs, doublet straights | 6.23/6.20 | about 28 fig | about 3.9 fig | not given | not given | not given | 12.5 |
 
 ### Requirement summary
@@ -640,6 +868,7 @@ Values printed unless marked "fig" (read from figure, approx.) or "N" (Note (not
 | Eldred-Valishev | scaled (x0.790) | yes | n/a | yes (1 to 11) | yes | 15 Hz, about 2 MV | no (6.5 m) | marginal (26 m straights, 1.1 m sagitta) | 13 / 30 m |
 | Eldred-Padidar | needs compression (20.15 m > 19.758 m per half cell) | yes | 0.2 m | design to 8 GeV | yes | 7.4 m RF straights | no (7.4 m) | close (12-fold, 15 deg per half cell) | 17.8 m |
 | J-PARC RCS | scaled (x1.361) | no (1.73 T scaled) | n/a | inj. 0.4, top 3 GeV | no at 8 GeV (crosses at 7.64 GeV) | 25 Hz design | yes after scaling (9.4 m) | no (triangle) | 35.8 m scaled |
+| Main Injector | no (7 x 474.2 m); x1/7 not buildable | 0.10 T at 8.9 GeV/c, 1.72 T top | Main Ring spacings, 0.14 to 0.36 m minimum gaps | 8.9 to 150 GeV/c | no ($\gamma_t$ 21.6) | 4 MV, 53 MHz, slow ramp | yes at MI scale (about 15 m); no at Booster scale | 10 ft enclosure, but 2-fold oval | 63.1 m (about 17 m at a 4.94 m half cell, N) |
 | J-PARC MR module | 24 modules at x0.389 | yes (0.85 T) | marginal when scaled | 3 to 50 GeV design | yes (imaginary) | no straight | no | yes (24 x 15 deg) | about 14 m scaled |
 
 ## Consequences for the Booster replacement
@@ -653,13 +882,14 @@ Values printed unless marked "fig" (read from figure, approx.) or "N" (Note (not
 - R7 (RF at 20 Hz): Note (not in source): a sinusoidal 0.8 to 8 GeV ramp at 20 Hz in 474.2 m needs a peak energy gain of 0.738 MeV per turn before bucket-area margin. PD2 put about 1 MV in 20 cavities in 10 straight cells at 15 Hz [protondriver2_2002/03_ch05_technical_systems p. 55-57]; Eldred-Valishev state that a 20 Hz Booster needs at least 1.2 MV and that four perpendicular-biased cavities fit a 6 m insertion [eldred_valishev_rcs p. 17-18]. The lattice must give dispersion-free space for this; see `rf_acceleration_and_ramp.md`.
 - R8 (8 m injection straight): among the references only Nagaitsev-Lebedev (10.43 m, by replacing six FODO quadrupoles with two doublets) meets it as published; the J-PARC RCS insertion meets it after scaling (9.4 m). PD2 needs one straight cell 0.86 m longer; Eldred-Padidar needs its RF insert bound raised from 3.75 to 4 m per half cell. The SNS (12.5 m) and J-PARC MR (about 11 m) straights show doublet and matching-section solutions.
 - R9 (10 ft tunnel): no reference lattice except the present Booster was designed for the tunnel. Note (not in source): long straights do not fit: sagitta $L^2/(8 \times 75.47)$ is 0.11 m for 8 m, 0.66 m for 20 m, 2.9 m for 42 m. A tunnel-compatible ring has 24 (or 12, 48) equal bending sections with straights at the existing Booster straight positions. The Eldred-Padidar half cell (15 deg per 19.758 m at 474.2 m) and a J-PARC-MR-type module of 19.758 m are the reference structures with this geometry; neither has an 8 m straight as published.
+- Construction of suppressors and straights (from the Main Injector, the only fully printed MAD ring): keep one quadrupole spacing around the ring, make straights by leaving dipoles out, and match dispersion with 4 half cells of reduced length (3/4) and reduced bend (2/3) on each side; keep all quadrupoles on two buses by stepping their lengths (ratio 1 : 1.192 : 1.384) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14, 18; main_injector_1994/05_ch3.1b_magnets p. 188]. Note (not in source): at Booster scale this works for R6 only with about 46 or more 90 deg cells, and it leaves straights of about 4 m free length, so the 8 m injection straight (R8) needs a separate insertion.
 - R10 (low peak $\beta$): regular cells of 8 to 11 m with 90 to 102 deg phase advance give 13 to 16 m (Chou, Nagaitsev-Lebedev, Eldred-Valishev arc); the straights or insertions set the peak (PD2 20.3 m from edge-focusing beta wave; Eldred-Valishev 30 m in triplets; J-PARC RCS 26 to 30 m in the insertion; Nagaitsev-Lebedev 40 m at the foil by choice). Eldred-Padidar is the only reference that minimized peak $\beta$ explicitly (29.91 to 17.80 m).
 
 ## Open points and gaps in the references
 
 - No reference lattice meets R1, R2, R6, R8 and R9 at once. PD2 is closest on R1/R6 but fails R2, R8 and R9; the Eldred-Padidar half cell is closest in geometry but fails R8 and needs compression.
-- None of the references gives a lattice in the Booster tunnel geometry other than the present Booster. The 24-module scaled J-PARC MR ring on this page is my estimate, not a source design.
-- Element-by-element positions are printed only for Nagaitsev-Lebedev (Table II). PD2 and Chou cells are reconstructions; Eldred-Valishev, Eldred-Padidar, J-PARC RCS and J-PARC MR positions are read from figures (about $\pm$0.1 to 0.3 m). Quadrupole gradients are not printed for Eldred-Valishev and the J-PARC MR (only the MR range 1.35 to 18 T/m); Eldred-Padidar strengths are read from a bar chart.
+- None of the references gives a lattice in the Booster tunnel geometry other than the present Booster. The 48-cell 90 deg FODO estimate in the Main Injector section is my arithmetic, not a source design. The 24-module scaled J-PARC MR ring on this page is my estimate, not a source design.
+- Element-by-element positions are printed only for Nagaitsev-Lebedev (Table II) and, as Twiss exit positions without element lengths, for the Main Injector. PD2 and Chou cells are reconstructions; Eldred-Valishev, Eldred-Padidar, J-PARC RCS and J-PARC MR positions are read from figures (about $\pm$0.1 to 0.3 m). Quadrupole gradients are not printed for Eldred-Valishev and the J-PARC MR (only the MR range 1.35 to 18 T/m); Eldred-Padidar strengths are read from a bar chart.
 - Conflicts between sources or within a source:
   - PD2: bending radius 19.77 m (Table 2.2) vs 19.863 m from the dipole lengths; 1.5 T vs 1.49 T; QF 1.261 vs 1.262 m; $\gamma_t$ 13.758 vs 13.82 (Ch. 5); the MM text ($D$ 3 m, $\beta$ 26/30 m) vs the MM table (4.334 m, 19.2/20.7 m).
   - Chou: whether 2 to 8 GeV is kinetic is not stated; F/D order not stated; sextupole strengths not given.
@@ -668,5 +898,6 @@ Values printed unless marked "fig" (read from figure, approx.) or "N" (Note (not
   - Eldred-Padidar: no tunes, chromaticity or $\gamma_t$ printed; $\gamma_t$ about 40 is read from a log-scale constraint plot.
   - J-PARC RCS: $\gamma_t$ 9.14 (p. 122, 740) vs 9.17 (p. 49) vs 8.95 with $\alpha_c$ 0.0125 (p. 778); bending radius 12.578 m (p. 742) vs 11.65 m (p. 778), the printed 1.1 T fits 11.65 m; $\beta_{max}$ 26.3 m (table) vs 28.6 to 30 m (figures); working point (6.68, 6.27) vs (6.72, 6.35); RF 450 kV, 1.23 to 1.67 MHz vs 467 kV, 1.36 to 1.86 MHz; max quadrupole gradient 4.21 T/m (table) vs 4.6 T/m (overview); SDA 3 GeV sextupole gradient -0.9 T/m$^2$, probably -10.9.
   - J-PARC MR: six (p. 233) vs eight (p. 237, 244, 769) modules per arc; tunes (22.25, 22.23) vs (22.33, 22.28) vs (22.40, 22.28); sextupoles 3 families of 24 in the parameter list vs 2 families at the module centre in the optics section; the arc $D_{max}$ 3.0 m (table) vs +2.5 m in the periodic module figure.
+  - Main Injector: circumference 3319.419 m (Table 1-1) vs 3319.390644 m (MAD Twiss, apparently chord lengths) vs 3319.418686 m (survey); $\gamma_t$ 21.8 (Table 1-1) vs 21.599969 (MAD) vs about 20.4 implied by the slip factor in a coalescing simulation header [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, note on source page]; $\beta_{max}$ 57 m (Table 1-1) vs 58 m (text) vs 60.0/63.1 m (MAD); $D_{max}$ 1.9 vs 1.972 m; natural chromaticity -33.6/-33.9 (Table 1-1) vs -33.68/-32.87 (MAD); DS half cell 12.9665 vs 12.9664 m; RF straight 136 m (p. 14) vs 138 m (p. 18); IQC/IQD effective lengths 2.5313/2.9390 m do not follow from the printed ratio (2.5195/2.9253 m) [main_injector_1994/05_ch3.1b_magnets p. 188, 191]. No quadrupole strengths, element lengths or bend angles are printed in the MAD output; angles come from the survey and lengths from the magnet chapter. The handbook does not say whether the dipoles are modelled as sector or parallel-face bends.
   - SNS: working point (6.23, 6.20) [wei_ring_design/01_p001-028 p. 10; tang_ring_design p. 6] vs (6.40, 6.30) on a lecture slide [alpha_c_tutorial p. 15].
 - Not covered by any reference: a lattice designed for 20 Hz; chromaticity correction schemes with sextupole strengths for most lattices (only PD2 and Nagaitsev-Lebedev print them); dynamic aperture at 0.8 GeV injection for any 8 GeV design; magnet-to-magnet spacing rules tied to the Booster tunnel cross section.

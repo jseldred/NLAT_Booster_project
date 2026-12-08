@@ -1,7 +1,7 @@
 ---
 topic: machine_parameter_survey
 scope: Side-by-side parameter tables (general, lattice, magnets, RF, beam) for every machine and design in the references, one row per machine, same units per column, origin of every cell; plus full copies of the survey tables printed in the review papers and design reports.
-sources: [tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, eldred_valishev_rcs, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/04_sec2.2.5b-2.2.7_rcs_space_charge_transport, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies, jparc_tdr/08_sec3.2.2_rcs_injection_collimation_extraction_hardware, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, booster_1973/02_p054-097, booster_1973/03_p098-122, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_simplified_madx, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, nagaitsev_lebdev_rcs, padidar_lattice_optimization, chou_rcs, teng_transition_design, trbojevic_transition_design, gupta_transition_design, alpha_c_tutorial]
+sources: [tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, eldred_valishev_rcs, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/04_sec2.2.5b-2.2.7_rcs_space_charge_transport, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies, jparc_tdr/08_sec3.2.2_rcs_injection_collimation_extraction_hardware, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, booster_1973/02_p054-097, booster_1973/03_p098-122, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_simplified_madx, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, nagaitsev_lebdev_rcs, padidar_lattice_optimization, chou_rcs, teng_transition_design, trbojevic_transition_design, gupta_transition_design, alpha_c_tutorial, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/12_appendix_lattice_files]
 updated: 2026-12-08
 ---
 
@@ -23,7 +23,9 @@ design reports print (Tang Table 1 and Table 3; Wei Tables I, II, III, IV, V,
 VI, IX; Eldred-Valishev Tables 1, 2, 3, 5, 6, 7; Proton Driver II Tables 1.1,
 2.1, 2.2, 3.2.1, 3.4.2, 3.4.3; J-PARC Tables 1.1, 1.3, 1.4, 1.5 and a summary
 of Table 14; Nagaitsev-Lebedev Tables I and III; PIP-II Tables 2.13, 2.20;
-the BAR tables; Booster Tables A-1, H-I and the Rookie Book parameter list).
+the BAR tables; Booster Tables A-1, H-I and the Rookie Book parameter list;
+Main Injector Technical Design Handbook Tables 1-1 and 1-2, the straight
+section list and the MAD 8 ring summary of its lattice appendix).
 The J-PARC chapter 10 parameter lists are long; their main values are in
 Tables 1 to 5 here, and the hardware detail belongs to
 `reference_lattices.md`, `magnets_rapid_cycling.md` and
@@ -50,7 +52,12 @@ only tabulates:
   or total; the dipole field check in the source page shows kinetic
   [chou_rcs p. 1-2]. Eldred-Valishev and Nagaitsev-Lebedev give a
   "transition energy" in GeV; Nagaitsev-Lebedev says kinetic
-  [nagaitsev_lebdev_rcs p. 3], Eldred-Valishev does not say.
+  [nagaitsev_lebdev_rcs p. 3], Eldred-Valishev does not say. The Main
+  Injector handbook (row MI-94) gives momenta: injection 8.9 GeV/c, peak
+  150 GeV/c [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking
+  p. 9]; it writes "8.9 GeV" and "120 GeV" loosely for these momenta. The
+  tables copy the momentum and give the kinetic energy in a Note
+  (8.9 GeV/c = 8.011 GeV kinetic; 150 GeV/c = 149.06 GeV kinetic).
 - **Momentum compaction and transition.** $\alpha_c = (\Delta C/C)/(\Delta p/p)$
   and $\gamma_t = 1/\sqrt{\alpha_c}$ for $\alpha_c > 0$. A negative
   $\alpha_c$ is written as an imaginary $\gamma_t = i/\sqrt{|\alpha_c|}$. Some
@@ -61,8 +68,13 @@ only tabulates:
   copied as printed and marked "(imaginary)". The slip factor sign differs
   between sources (BAR uses $\eta = 1/\gamma_t^2 - 1/\gamma^2$, negative below
   transition [bar_rf_booster_tunnel p. 11]; Proton Driver II writes
-  $\alpha - 1/\gamma^2$ [protondriver2_2002/01_ch01-03_layout_optics p. 42]);
-  slip factors are copied with the source sign and the convention noted.
+  $\alpha - 1/\gamma^2$ [protondriver2_2002/01_ch01-03_layout_optics p. 42];
+  the Main Injector handbook uses $\eta = \gamma_t^{-2} - \gamma^{-2}$,
+  positive above transition
+  [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities
+  p. 130]); slip factors are copied with the source sign and the convention
+  noted. MAD 8 prints the momentum compaction as "alfa" and the transition
+  gamma as "gamma(tr)" [main_injector_1994/12_appendix_lattice_files p. 529].
 - **Emittance.** Values are copied in the unit printed; "π mm mrad" and
   "mm mrad" are kept as printed. In the beam table every emittance carries a
   tag: (n) normalized, (u) unnormalized (geometric), (?) the source does not
@@ -90,8 +102,13 @@ only tabulates:
   marked "per cavity"), cavity length in m.
 - **Origin** of each value: `[<source slug> p. N]` with N the PDF page
   given on the source page. For `booster_simplified_madx` the "page" is a file
-  line number. "not given" means none of the 40 source pages prints the value
-  for that machine.
+  line number. "not given" means none of the source pages listed in the
+  front matter prints the value for that machine.
+- **Main Injector source slugs.** The Main Injector handbook (row MI-94) is
+  split into several source pages; cells cite them with the full slug, e.g.
+  `[main_injector_1994/12_appendix_lattice_files p. 529]`. All its
+  emittances are 95 % normalized
+  [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 7].
 - **Conflicts**: when two sources, or two places in one source, give
   different values, the cell lists all of them, each with its origin.
 - `Note (not in source):` lines hold my own arithmetic (unit conversions,
@@ -187,7 +204,9 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
     [tang_ring_design p. 7]; Wei 2 to 4 [wei_ring_design/01_p001-028 p. 6].
     Values in the references: Booster 24, PD2 2, Nagaitsev-Lebedev 2
     (racetrack), Chou 3, J-PARC RCS and MR 3, SNS and CSNS 4,
-    Eldred-Valishev 8, Eldred-Padidar 12.
+    Eldred-Valishev 8, Eldred-Padidar 12, Main Injector (MI-94) 2 with 8
+    straights [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking
+    p. 9].
 12. Acceptance chains: J-PARC RCS painted 216, collimator 324, physical
     > 486 π mm mrad (u, 0.4 GeV), ratio 1.5 at each step
     [jparc_tdr/12_ch10a_parameter_list p. 741]. PD2: circulating 40π mm mrad
@@ -215,12 +234,36 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
     [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]; MI
     harmonic 588 = 7 x 84 [booster_rookie_book/01_p001-046 p. 3, 26]; the
     MI accepts Booster beam with 95 % normalized emittance up to about
-    18 mm mrad [eldred_valishev_rcs p. 14].
+    18 mm mrad [eldred_valishev_rcs p. 14]. The 1994-95 MI design (MI-94)
+    specifies transverse admittance > 40π mm mrad (n) in both planes at
+    8.9 GeV/c and longitudinal admittance > 0.5 eV s, needs a bucket of at
+    least 0.2 eV s to accept Booster beam, and expected Booster batches of
+    5 to 7e12, 20 to 30π mm mrad (n, 95 %), about 0.2 eV s
+    [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8, 9;
+    main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; its circumference
+    3319.419 m is 7 x 474.203 m and $h$ = 588 = 7 x 84
+    [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8, 9].
 15. Several survey values disagree with the detailed design reports (for
     example the J-PARC RCS RF frequency 1.36 to 1.86 MHz in the TDR overview
     against 1.23 to 1.67 MHz in the RF chapter; the Booster average current
     in Tang Table 1). The conflicts are listed in the cells and in the last
     section.
+16. A plain 90 deg FODO ring for comparison: the 1994-95 Main Injector
+    (MI-94), 3319.4 m, 8.9 to 150 GeV/c, superperiodicity 2, half-cell
+    17.2886 m with two dipoles, dispersion suppressors of 3/4-length
+    half-cells, 8 dispersion-free straights. Its printed lattice values come
+    in two versions: Table 1-1 gives $\beta_{max}$ = 57 m (58 m in the text),
+    $D_{max}$ = 1.9 m, $\gamma_t$ = 21.8, $\xi$ = -33.6 / -33.9
+    [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14];
+    the MAD 8 output of the lattice appendix gives $\beta_{x,max}$ = 60.00 m,
+    $\beta_{y,max}$ = 63.08 m, $D_{x,max}$ = 1.972 m, $\gamma_t$ = 21.60,
+    $\alpha_c$ = 2.143e-3, $\xi$ = -33.68 / -32.87
+    [main_injector_1994/12_appendix_lattice_files p. 529]. The MI crosses
+    transition. Note (not in source): $\beta_{max}/L_{half}$ = 57/17.29 to
+    63.08/17.29 = 3.3 to 3.6, and $\gamma_t/\nu_x$ = 21.6/26.4 = 0.82; a
+    Booster-size FODO ring with $\nu_x$ near 7 would have $\gamma_t$ near 6,
+    so plain FODO cannot meet the no-transition requirement at 474.2 m (the
+    lattice appendix source page makes the same remark).
 
 ## Table 0. Target ring (master_prompt.txt)
 
@@ -310,7 +353,8 @@ Note (not in source): further derived numbers for the target ring.
 | ESS | ESS accumulator rings (2002 design) | AR, 1.334 GeV | proposed | tang_ring_design, wei_ring_design |
 | PSR | LANSCE Proton Storage Ring | AR, 0.8 GeV | operating | tang_ring_design, wei_ring_design |
 | AGSB, AGS | BNL AGS Booster and AGS | RCS / synchrotron | operating | tang_ring_design, wei_ring_design |
-| MI, RR | Fermilab Main Injector and Recycler | synchrotron / storage ring, 8 GeV injection | operating | protondriver2_2002/05-06, pip2_cdr/03, eldred_valishev_rcs, tang_ring_design, wei_ring_design |
+| MI, RR | Fermilab Main Injector and Recycler, as operated or upgraded (values quoted by PD2, PIP-II, the reviews) | synchrotron / storage ring, 8 GeV injection | operating | protondriver2_2002/05-06, pip2_cdr/03, eldred_valishev_rcs, tang_ring_design, wei_ring_design |
+| MI-94 | Fermilab Main Injector, Technical Design Handbook (1994-95 design) | synchrotron, 8.9 to 150 GeV/c, 3319.419 m, crosses transition | design report (chapter 1 dated November 1995, chapter 2 August 1994; MAD 8.17 ring output run 9 September 1994) | main_injector_1994/01, 03, 04, 05, 07, 08, 12 |
 | TENG | Teng infinite-$\gamma_t$ example (NAL main ring) | example lattice, 400 GeV | paper example | teng_transition_design |
 | TRB | Trbojevic transition-free example | example lattice, 150 GeV | paper example | trbojevic_transition_design |
 | GUP | Gupta KAON Factory modulated-drift example | example lattice, 30 GeV | paper example | gupta_transition_design |
@@ -346,6 +390,7 @@ no source page prints the value.
 | PSR (AR) | 0.8 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | 0.8 | not given | 20 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | 3.1e13 [tang_ring_design p. 3]; 2.5e13 [wei_ring_design/02_p026-050 p. 41]; 5e13 [wei_ring_design/01_p001-028 p. 10] | 80 [tang_ring_design p. 3]; 64 [wei_ring_design/02_p026-050 p. 41] |
 | AGSB | 0.2 [tang_ring_design p. 3] | 1.5 [tang_ring_design p. 3] | not given | 7.5 [tang_ring_design p. 3] | 1.5e13 [tang_ring_design p. 3]; 2.3e13 [wei_ring_design/01_p001-028 p. 10] | 27 [tang_ring_design p. 3] |
 | MI | 8 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] | 120 (60 to 120 under PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81] | 3319.419 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159] | cycle 1.33 s (NOvA) reducible to 1.2 s [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]; 1.867 s present, 1.533 s PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 144-145] | 7.7e13 injected, 7.45e13 extracted (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; 3e13 present, 1.5e14 PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] | 1000-1200 (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; 300 present, 1900 PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] |
+| MI-94 | 8.9 GeV/c [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] (Note: 8.011 GeV kinetic) | 150 GeV/c peak [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] (Note: 149.06 GeV kinetic); 120 GeV cycles for antiproton production and slow or fast spill [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 10, 21] | 3319.419 = 7 x Booster [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8, 9]; MAD total length 3319.390644, survey arc length 3319.418686 [main_injector_1994/12_appendix_lattice_files p. 529, 534] | slow ramp, not RCS: minimum cycle < 1.5 s at 120 GeV, 2.4 s at 150 GeV [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; cycles 1.467 s (antiproton), 1.867 / 2.867 s (fast / slow spill), 2.4 s (Tevatron fixed target), 4.0 s (collider) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 21]; filled by 6 Booster batches at 15 Hz in 0.4 s [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 11] | 3e13 in 498 bunches of 6e10 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 5e12 for the single-batch antiproton cycle [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 10] | not printed (Note: 309 kW on the 1.867 s, 120 GeV fast-spill cycle) |
 | RR (Recycler, AR) | 8 | 8 | not given | 0.83 | 16e13 | 267 (all [tang_ring_design p. 3]) |
 | TENG | 400 (example) [teng_transition_design p. 11] | 400 | 6207.83 (Note in source page: 6 x 1034.63862) [teng_transition_design p. 14] | not given | not given | not given |
 | TRB | 150 (example) [trbojevic_transition_design p. 1] | 150 | 3071 [trbojevic_transition_design p. 3] | not given | not given | not given |
@@ -372,6 +417,17 @@ Note (not in source): checks and conversions for Table 1.
   x 4 = about 228 m. SNS: superperiod about 62 m (fig.) x 4 = 248 m, matching
   the printed 248 m.
 - GUP: 2π x 131.6 = 826.9 m.
+- MI-94: kinetic energy from momentum, $T = \sqrt{p^2 + m^2} - m$:
+  8.9 GeV/c gives $\sqrt{79.21 + 0.8804} - 0.9383$ = 8.011 GeV ($\gamma$ =
+  9.538); 150 GeV/c gives 149.06 GeV. So the MI injection energy equals the
+  8 GeV kinetic extraction energy of the target ring. 3319.419/7 =
+  474.203 m. Repetition: 1/1.467 s = 0.68 Hz to 1/4.0 s = 0.25 Hz. Beam power
+  on the fast-spill cycle: 3e13 x 120 GeV x 1.602e-10 J/GeV / 1.867 s =
+  309 kW (this matches the "300 kW present" MI value quoted by PD2 in row
+  MI); on the antiproton cycle 5e12 x 120 x 1.602e-10 / 1.467 = 66 kW. The
+  1.467 s, 2.867 s and 1.400 s cycles are 22, 43 and 21 Booster 15 Hz
+  periods (the source page prints the period as "0.667 s", a misprint
+  of 0.0667 s).
 
 ## Table 2. Lattice parameters
 
@@ -402,6 +458,7 @@ dimensionless (natural unless stated); straight lengths in m.
 | ESS (AR) | triplet [wei_ring_design/01_p001-028 p. 8; tang_ring_design p. 5] | 3 [wei_ring_design/01_p001-028 p. 8, 10; tang_ring_design p. 7] | superperiod 73.3 m [wei_ring_design/01_p001-028 p. 8] | not given | not given |
 | AGS, AGSB, PSB, PS, SPS, IPNS, KEK PSB/PS, PSR, U1.5, U70 | not given | 12, 6, 16, 10, 6, 6, 8 / 4, 10, 12, 12 [wei_ring_design/01_p001-028 p. 10] | not given | not given | not given |
 | MI | not given | 2 [wei_ring_design/01_p001-028 p. 10] | not given | not given | not given |
+| MI-94 | separated-function FODO, 90 deg per cell, two dipoles per half-cell (Main Ring has four); dispersion-suppressor cells with shorter dipoles match $D_x$ to zero in the straights; straights made by omitting dipoles at the regular 17.29 m quadrupole spacing; no vertical dispersion [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14, 18] | 2 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; two-fold symmetric in the MAD output, second half repeats the first [main_injector_1994/12_appendix_lattice_files p. 507-529] | 72 normal cells of 34.5772 m (54 in arcs, 18 in straights) and 32 dispersion-suppressor cells of 25.9330 m [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14] (the text calls the 17.2886 m and 12.9665 m half-cells "cells", see note); MAD survey: half-cells 17.2886 m (arc and straight) and 12.9664 m (suppressor), arc cell phase advance 0.2546 / 0.2439 x 2π (Note on source page) [main_injector_1994/12_appendix_lattice_files p. 511, 530-531] | 8 dispersion-free straights: MI-30, MI-60 138 m (4 cells), MI-10, MI-40 69 m (2 cells), MI-22, MI-32, MI-52, MI-62 52 m (1.5 cells); MI-60 holds the RF, MI-10 the 8 GeV injection [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18]; quad centre to quad centre 138.309, 69.155, 51.866 m (Note on source page) [main_injector_1994/12_appendix_lattice_files p. 530-534]; at least 135 deg phase advance per straight [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18] | interelement spacings as in the Main Ring [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14]; arc half-cell element exits (Note on source page): quad centre to sextupole exit 1.668 m, dipole exit to dipole exit 6.455 m (Note: 0.36 m between 6.096 m dipoles), corrector exit to quad centre 1.232 m [main_injector_1994/12_appendix_lattice_files p. 509]; "magnet centres only 0.355 m apart" at the dipole non-lead ends, as printed [main_injector_1994/04_ch3.1a_magnets p. 160] |
 | TENG | FODO with π-insertions (missing-dipole cells) [teng_transition_design p. 11-14] | 6 [teng_transition_design p. 11, 14] | 6 x (15 normal cells of 59.4868 m + one 142.33662 m π-insertion) [teng_transition_design p. 13, 14] | π-insertion 142.33662 m [teng_transition_design p. 14] | not given |
 | TRB | FODO, repetitive unit of 2 regular cells (55 deg) + 1 low-beta cell [trbojevic_transition_design p. 1, 2] | not given | regular cell about 44 m (fig.) [trbojevic_transition_design p. 3] | dispersion in straight below 2 m [trbojevic_transition_design p. 3] | not given |
 | GUP | combined-function (CERN ISR magnets), modulated drift lengths [gupta_transition_design p. 2] | 12 [gupta_transition_design p. 2] | 48 [gupta_transition_design p. 2] | long drifts 5.63 and 4.64 m (24 in the ring) [gupta_transition_design p. 2, 3] | short drifts 2.34 and 1.55 m [gupta_transition_design p. 3] |
@@ -431,6 +488,7 @@ dimensionless (natural unless stated); straight lengths in m.
 | ESS (AR) | 4.19 / 4.31 [wei_ring_design/01_p001-028 p. 10] | not given | not given | $\beta_H$ about 19, $\beta_V$ about 24.5 (fig.) [wei_ring_design/01_p001-028 p. 8] | about 6.2 (fig.) [wei_ring_design/01_p001-028 p. 8] | not given |
 | AGS, AGSB, PSB, PS, SPS, IPNS, KEK PSB, KEK PS, PSR, U1.5, U70 | see Wei Table I (reproduced below) | not given | not given | not given | not given | not given |
 | MI | 26.425 / 25.415 [wei_ring_design/01_p001-028 p. 10; protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 149] | 21.6 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 174; pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88] | Note: 0.00214 | not given | not given | not given |
+| MI-94 | 26.425 / 25.415 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; MAD 26.425002 / 25.414999 [main_injector_1994/12_appendix_lattice_files p. 529] | 21.8 (Table 1-1) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130]; 21.599969 (MAD) [main_injector_1994/12_appendix_lattice_files p. 529]; real, crossed on every cycle (Note: at about 19.5 GeV kinetic) | MAD "alfa" 0.214335E-02 [main_injector_1994/12_appendix_lattice_files p. 529]; Note: 2.10e-3 from $\gamma_t$ = 21.8 | 57 (Table 1-1, single value, plane not stated) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 58 in the cells (text) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14]; MAD 60.00 / 63.08 (60.004873 / 63.077526) [main_injector_1994/12_appendix_lattice_files p. 529]; < 65 with errors, 70 assumed for aperture studies [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 29]; minima 5.62 / 5.75 in the suppressors [main_injector_1994/12_appendix_lattice_files p. 508, 517] | 1.9 in the normal cells [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14]; MAD 1.972 (r.m.s. 1.204), $D_y$ = 0, $\lvert D_x\rvert \le$ 0.098 in the straights [main_injector_1994/12_appendix_lattice_files p. 507, 529] | -33.6 / -33.9 (Table 1-1) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; MAD -33.68 / -32.87 [main_injector_1994/12_appendix_lattice_files p. 529]; -33.65 / -32.87 [main_injector_1994/05_ch3.1b_magnets p. 200]; effective -77 (H, 150 GeV) / -55 (V, near 20 GeV) with saturation and eddy currents [main_injector_1994/05_ch3.1b_magnets p. 200] |
 | TENG | 17.772 / 17.818 [teng_transition_design p. 12, 14] | $\gamma_t^2$ = -1811 (mid-D insertion), -4778 (mid-F) [teng_transition_design p. 12, 14, 16]; normal-cell ring $\gamma_t^2$ = 204.27 [teng_transition_design p. 13, 15] | Note: -5.52e-4, -2.09e-4 | 179.86 / 281.45 (mid-D); 282.08 / 179.88 (mid-F) [teng_transition_design p. 14, 16] | 44.53 (mid-D), 45.62 (mid-F) [teng_transition_design p. 14, 16] | not given |
 | TRB | "slightly higher than 18" [trbojevic_transition_design p. 3] | 18.27 i [trbojevic_transition_design p. 3] | Note: about -3.0e-3 | 75 / 78 [trbojevic_transition_design p. 3] | -2.7 to +2.7 [trbojevic_transition_design p. 3] | -35.5 / -26.8 [trbojevic_transition_design p. 3] |
 | GUP | regular lattice $\nu_x$ about 11.25 (fig.) [gupta_transition_design p. 3] | regular lattice about 10.4 (fig.); optimized lattice not stated [gupta_transition_design p. 3] | not given | regular about 26 / 27.5; optimized about 30 / 37.5 (fig.) [gupta_transition_design p. 3] | regular about 1.6; optimized -4.3 to +7.3 (fig.) [gupta_transition_design p. 3] | not given |
@@ -445,6 +503,22 @@ values are total energies, 12.5 GeV → 13.32 and 13 GeV → 13.86. Teng:
 $\gamma_t = i\sqrt{1811} = 42.6\,i$ and $i\sqrt{4778} = 69.1\,i$; normal
 ring $\gamma_t = \sqrt{204.27} = 14.29$. J-PARC MR: $i/\sqrt{0.001} = 31.6\,i$.
 Target ring: $\gamma$ at 8 GeV is 9.526, so $\alpha_c < 1/9.526^2 = 0.01102$.
+
+Note (not in source): the two MI-94 lattice versions. Table 1-1 (chapter 1,
+dated November 1995) prints $\beta_{max}$ = 57 m and $\gamma_t$ = 21.8; the
+text of section 2.1 (August 1994) gives 58 m in the cells; the MAD 8 run of
+9 September 1994 (beam line MI_19, file suffix 425_415) gives 60.00 m
+horizontal and 63.08 m vertical, $\gamma_t$ = 21.60 and $\alpha_c$ =
+2.143e-3 ($1/21.599969^2$ = 2.1434e-3, equal to the printed alfa). The
+21.6 of the MAD run is also the value PD2 and PIP-II quote for the
+operating MI (row MI). Thin-lens FODO check done on the source page: half-cell
+17.2886 m at 90 deg gives $\beta_{max}$ = 59.0 m, $\beta_{min}$ = 10.1 m,
+$\eta_{max}$ = 1.95 m, between the two printed versions. Transition at
+$\gamma_t$ = 21.8: total energy 21.8 x 0.93827 = 20.45 GeV, kinetic
+19.52 GeV, $p$ = 20.43 GeV/c. The MAD $\beta_{y,max}$ = 63.08 m sits at the
+D quads M_113 and M_413 of the long arc, where $\beta_y$ drifts from 63.08 to
+60.67 m along the arc; the arc optics is not exactly periodic
+[main_injector_1994/12_appendix_lattice_files p. 511-517].
 
 Note (not in source): reading of the J-PARC RCS peak beta. The parameter list
 prints 26.3 m in both arc and insertion; the review figures (Wei Fig. 8, Tang
@@ -478,6 +552,7 @@ parentheses.
 | JP-MR | 96 x 5.85 [jparc_tdr/13_ch10b_parameter_list p. 771] | 0.143 / 1.9 [jparc_tdr/13_ch10b_parameter_list p. 771] | 89.381 [jparc_tdr/13_ch10b_parameter_list p. 771] | 106 [jparc_tdr/13_ch10b_parameter_list p. 771] | 0.3 Hz slow ramp |
 | SNS RCS version | not given | not given | not given | pole gap 198; ceramic chamber 314 x 168 inside [wei_ring_design/01_p001-028 p. 11] | |
 | MI | not given | not given | not given | pole gap 53.1 (printed 5.31 cm) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 148] | elliptical chamber 50.8 x 123 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 148] |
+| MI-94 | 216 x 6.096 (IDA/IDB) + 128 x 4.064 (IDC/IDD), magnetic lengths at 120 GeV [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 26; main_injector_1994/04_ch3.1a_magnets p. 142]; printed 6.1 / 4.1 in Table 1-1 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; built curved, sagitta 16 / 7 mm [main_injector_1994/04_ch3.1a_magnets p. 138, 142] | 0.10 at 8.9 GeV/c / 1.72 at 150 GeV/c (printed 1.0 / 17.2 kG) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 1.72 at 9375 A [main_injector_1994/04_ch3.1a_magnets p. 142] | Note: 292.4 (1836.9 m / 2π, Note on source page) | 50.8 [main_injector_1994/04_ch3.1a_magnets p. 142]; beam tube 16 gauge 316L ellipse, outer about 4.835 x 2.105 in (122.8 x 53.5 mm) [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 260]; beampipe 5.08 x 12.3 cm full height x width [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 117] | good field ($10^{-4}$, half-width) ±44 mm at injection, ±43 at transition, ±37 at 120 GeV, ±25 at 150 GeV (sextupole subtracted), against ±17 mm needed for 40π, 0.4 eV s at injection [main_injector_1994/04_ch3.1a_magnets p. 146, 149]; 4 turns per pole, 1.52 mm laminations [main_injector_1994/04_ch3.1a_magnets p. 138]; slow ramp, 4.5 T/s assumed for eddy currents [main_injector_1994/04_ch3.1a_magnets p. 159]; one bus of 344 dipoles, 0.67 H, 12 supplies in series, about 12 kV peak [main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 278, 284] |
 | TENG | not given x 6.0706 [teng_transition_design p. 13] | 1.9225 peak (printed 19.225 kG) [teng_transition_design p. 12, 13] | not given | not given | 400 GeV slow ring |
 | GUP | ISR combined-function, two 2.5 m blocks per magnet [gupta_transition_design p. 2] | not given | not given | not given | field indices -229.4 and +218.7 [gupta_transition_design p. 2] |
 
@@ -509,12 +584,26 @@ ramp).
 | JP-RCS | 60 [jparc_tdr/12_ch10a_parameter_list p. 743]; 4 types, counts 33 / 3 / 12 / 12, cores 0.7 / 0.9 / 0.5 / 0.9 [jparc_tdr/12_ch10a_parameter_list p. 743] | 4.21 (QDN, 3 GeV) [jparc_tdr/12_ch10a_parameter_list p. 743]; 4.6 [jparc_tdr/01_ch1_overview_and_contents p. 49]; 4.63 (type A) [jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies p. 428] | 290 / 330 / 330 / 410 by type [jparc_tdr/12_ch10a_parameter_list p. 743]; 290, 330, and 410 at injection and extraction [jparc_tdr/01_ch1_overview_and_contents p. 50] | 7 [jparc_tdr/12_ch10a_parameter_list p. 743; jparc_tdr/01_ch1_overview_and_contents p. 50] | 18 in 3 families, bore 290 / 330 [jparc_tdr/12_ch10a_parameter_list p. 744; jparc_tdr/01_ch1_overview_and_contents p. 50] |
 | JP-MR | 216, lengths 0.86 to 1.86 [jparc_tdr/01_ch1_overview_and_contents p. 52; jparc_tdr/13_ch10b_parameter_list p. 771] | 18 (range 1.35 to 18) [jparc_tdr/13_ch10b_parameter_list p. 771] | 130 [jparc_tdr/13_ch10b_parameter_list p. 771] | 11 | 72 (3 families x 24), 0.7 m, 230 T/m² max, bore 136 [jparc_tdr/13_ch10b_parameter_list p. 771] |
 | MI | regular quad bore 83.48; large-aperture quad 102.24, 2.134 m, 19.6 T/m [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 190] | 19.6 (LAQ) | see left | not given | not given |
+| MI-94 | 208: 128 recycled Main Ring BQB x 2.134 (84"), 32 new IQC x 2.539 (100"), 48 new IQD x 2.945 (116") [main_injector_1994/05_ch3.1b_magnets p. 187]; Table 1-1: 128 / 32 / 48 of 2.13 / 2.54 / 2.95 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 2.13 m in normal cells, 2.95 m in suppressors, 2.54 m at the boundary [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18] | 20 at 150 GeV (printed 200 kG/m) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 19.6 at 3630 A [main_injector_1994/05_ch3.1b_magnets p. 187] | pole radius 41.74 (printed 1.643 in) [main_injector_1994/05_ch3.1b_magnets p. 187] (Note: 83.48 diameter, as in row MI) | 2 busses (F and D); gradient differences between cell types made by quadrupole length [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 18] | 108 chromaticity sextupoles, 0.457 m steel, 120 T/m² at 300 A, 55 T m/m² integrated, two loops of 54 [main_injector_1994/05_ch3.1b_magnets p. 200, 205; main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies p. 288]; also 16 trim quads, 16 skew quads, octupoles 62 [main_injector_1994/05_ch3.1b_magnets p. 207-208] or 66 [main_injector_1994/04_ch3.1a_magnets p. 141] |
 | TENG | 2.1336 per normal-cell quad [teng_transition_design p. 13] | ±21.3 (printed ±213.0 kG/m) [teng_transition_design p. 12, 13] | not given | not given | not given |
 
 Note (not in source): pole-tip fields: PD2 10.02 x 0.088 = 0.88 T (source
 prints 0.84 T at 9.5626 T/m: 9.5626 x 0.088 = 0.84 T); NL 17.43 x 0.025 =
 0.44 T; Chou bore not given; J-PARC RCS type A 4.63 x 0.145 = 0.67 T. EP
-$K_1$ bound at 8 GeV: 1.2 m$^{-2}$ x 29.65 T m = 35.6 T/m.
+$K_1$ bound at 8 GeV: 1.2 m$^{-2}$ x 29.65 T m = 35.6 T/m. MI-94: 19.6 x
+0.04174 = 0.82 T pole tip at 150 GeV/c; at 8.9 GeV/c the gradient scales
+with $B\rho$ (29.69 / 500.3 T m), 20 x 0.0593 = 1.19 T/m.
+
+Note (not in source): MI-94 dipole checks. $B\rho$ = 29.69 T m at
+8.9 GeV/c and 500.3 T m at 150 GeV/c; total magnetic dipole length
+216 x 6.096 + 128 x 4.064 = 1836.9 m (55.3 % of C), $\rho$ = 292.4 m,
+$B$ = 0.1015 T and 1.711 T, consistent with the printed 1.0 kG and 17.2 kG
+(the source page does this check). The MI dipole at 1.72 T is above the
+1.4 T limit of the target ring and ramps at about 3 to 4.5 T/s (270 GeV/c/s
+x 3.3356 / 292.4 = 3.1 T/s on the linear ramp; 4.5 T/s assumed for eddy
+currents), against 73.5 T/s for the target ring at 1.4 T and 20 Hz. The
+50.8 mm MI dipole gap here differs from the 53.1 mm pole gap quoted for the
+operating MI in row MI.
 
 ## Table 4. RF
 
@@ -540,6 +629,7 @@ cavity"); cavity length in m.
 | CSNS | not given | not given | not given | 9 [tang_ring_design p. 5] | not given | not given |
 | ISIS upgrade | 2 and 4 | not given | not given | six h = 2 plus four h = 4 [tang_ring_design p. 16] | not given | not given |
 | MI | 588 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 152, 159] | 52.813 to 53.104 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159] | 4400, 18 stations at up to 240 kV (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]; 4700 with 20 cavities (PD2 upgrade) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159, 161] | 18 (PIP-II) / 20 (PD2 upgrade), origins as left | up to 240 per station [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84] | not given |
+| MI-94 | 588 = 7 x 84 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303] | 52.8 to 53.1 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] | 4000 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 4.0 MV at the transition frequency with one cavity off [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; 400 kV assumed in the instability calculations [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116]; tracking used 18 x 21.8 kV at 8.9 GeV and 18 x 55.5 kV at 120 GeV [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 27]; acceleration 240 GeV/s [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 13] | 18 recycled Main Ring 53 MHz cavities, all in straight MI-60 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 13; main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303] | at most 150 at injection (tuner sparking), at most 240 at the transition frequency [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; 112 kW RF power per cavity at 240 GeV/s [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 306] | overall cavity length printed 71 1/4, unit not printed [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 307] (Note: 1.810 m if inches); centre spacing 2.823 m = $\lambda_{RF}/2$ [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305]; MAD cavity pitch 2.8225 m, 18 cavities in 69 m [main_injector_1994/12_appendix_lattice_files p. 507, 528-529]; bore not given |
 
 Review guidance on cavity gradient (not a machine row): ferrite cavities
 about 10 kV/m, 1 to 20 MHz; magnetic-alloy prototypes 50 kV/m
@@ -557,6 +647,11 @@ Note (not in source): checks for Table 4.
   [eldred_valishev_rcs p. 17], 1.2 MV needs 20 cavities, 45 m.
 - J-PARC RCS: 11 x 1.966 m = 21.6 m for 450 to 495 kV; the per-length
   gradient 45/1.966 = 22.9 kV/m.
+- MI-94: energy gain per turn at 240 GeV/s is 240e9 x 3319.4 / 2.998e8 =
+  2.66 MeV, $\sin\phi_s$ = 0.66 at 4 MV (the source page does this check);
+  4.0 MV / 18 = 222 kV per cavity; 18 x 2.8225 m = 50.8 m of cavity pitch.
+  The target ring needs at least 738 kV per turn at 20 Hz, about 28 % of
+  the MI's per-turn gain, from a ring 7 times shorter.
 - The J-PARC MR cavity count is 6 in the parameter list and the overview, 7
   in the RF chapter; the RF chapter also states that the RCS cavity band
   1.23 to 3.34 MHz covers both $h$ = 2 and $h$ = 4
@@ -590,6 +685,7 @@ p/p$.
 | ESS (AR, 2002) | not given | 480π [tang_ring_design p. 8] | 270π [tang_ring_design p. 8] | -0.07 at 2.5 MW [tang_ring_design p. 9] | not given | not given |
 | AGSB | not given | 250π (H) / 125π (printed "H", probably V) [tang_ring_design p. 8] | 185π (H) / 90π (V) [tang_ring_design p. 8] | not given | not given | not given |
 | MI | PIP-II requirement 20 mm mrad (n, 95 %) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; accepts Booster beam up to about 18 mm mrad (n, 95 %) [eldred_valishev_rcs p. 14] | 40π mm mrad (n) at 8 GeV [protondriver2_2002/01_ch01-03_layout_optics p. 11]; at least 40 mm mrad (n) total [eldred_valishev_rcs p. 14] | not given | -0.06 at injection (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; -0.054 (x, printed sign) / -0.178 (y) for the PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 148] | longitudinal acceptance 0.5 spec, about 0.4 with nonlinearities [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 154]; bucket at least 2.0 above transition [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84] | not given |
+| MI-94 | 12π mm mrad (n, 95 %) (Table 1-1) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 7, 9]; Booster batch expected 20 to 30π (n, 95 %) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8]; 20π (n, 95 %) in the instability calculations [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116] | transverse admittance > 40π mm mrad (n) at 8.9 GeV/c, both planes [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; dynamic aperture 127 ± 4π (n) (30.6 mm at $\beta$ = 70 m) with errors [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 29] | not given | incoherent -0.0862 (V) / -0.0407 (H), coherent -0.0245 / +0.0216, at 8.9 GeV with 6e10 per bunch [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 118] | 0.2 (Table 1-1) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; longitudinal admittance > 0.5 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; bucket of at least 0.2 needed to accept Booster beam, 1.0 possible at injection [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; Booster delivers 0.06 to 0.1, blown up to about 0.2 before MI transition [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 113-114] | $\Delta p/p$ (95 % half width) ±0.2 % at injection, ±0.8 % near transition, ±0.1 % at extraction [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; $\delta_{max}$ = 2.0e-3 at 8.9 GeV in the aperture tracking [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 29] |
 | RR | 2.5 mm mrad (n, rms) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88] | not given | not given | about 0.1 at injection [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88] | 3.6 meV s rms [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88]; slip-stacking needs 97 % of each Booster bunch inside 0.10 [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84] | not given |
 
 Note (not in source): conversions for Table 5.
@@ -608,6 +704,14 @@ Note (not in source): conversions for Table 5.
 - PIP-II Laslett -0.17 at 6.7e12 and 0.8 GeV; with the factor
   $1/(\beta\gamma^2)$ at fixed normalized emittance, the same beam at
   0.4 GeV would give -0.17 x 2.889/1.451 = -0.34.
+- MI-94 dynamic aperture: $\epsilon_N = \beta\gamma A^2/\beta$ = 9.49 x
+  (30.6 mm)² / 70 m = 127π mm mrad (the source page does this check), about
+  3 times the 40π admittance. At 8 GeV kinetic, 40π (n) is 4.22π mm mrad (u);
+  with the MI convention $\epsilon = A^2/\beta$ and $\beta$ = 20 m, the
+  beam half-size for 40π (n) at 8 GeV is $\sqrt{4.22e-6 \times 20}$ =
+  9.2 mm. The MI's -0.086 incoherent tune shift at 8.9 GeV/c is not
+  transferable: the target ring injects at 0.8 GeV, where $\beta^2\gamma^3$
+  is 4.506 against 858 at 8.011 GeV.
 
 ## Reproduced survey tables
 
@@ -1335,6 +1439,120 @@ Note (not in source, from the source page check): tune 6.7 over 24 cells
 is 100.5 deg per cell, not 96 deg; 96 deg per cell gives a tune of 6.4.
 "12π mm rad" is presumably 12π mm mrad.
 
+### Main Injector Table 1-1 (1995, p. 9): Main Injector parameter list
+
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]
+(transcribed on the source page from the page image; the OCR layer is
+scrambled)
+
+| Parameter | Value | Units |
+|---|---|---|
+| Circumference | 3319.419 | m |
+| Injection Momentum | 8.9 | GeV/c |
+| Peak Momentum | 150 | GeV/c |
+| Minimum Cycle Time (@120 GeV) | < 1.5 | s |
+| Minimum Cycle Time (@150 GeV) | 2.4 | s |
+| Number of Protons | 3 x 10^13 | |
+| Number of Bunches | 498 | |
+| Protons/Bunch | 6 x 10^10 | |
+| Max. Courant-Snyder Amplitude Function ($\beta_{max}$) | 57 | m |
+| Maximum Dispersion Function | 1.9 | m |
+| Phase Advance per Cell | 90 | degrees |
+| Nominal Horizontal Tune | 26.425 | |
+| Nominal Vertical Tune | 25.415 | |
+| Natural Chromaticity (H) | -33.6 | |
+| Natural Chromaticity (V) | -33.9 | |
+| Transverse Admittance (@8.9 GeV) | > 40π | mm-mr |
+| Longitudinal Admittance | > 0.5 | eVs |
+| Transverse Emittance (Normalized) | 12π | mm-mr |
+| Longitudinal Emittance | 0.2 | eVs |
+| Harmonic Number (@53 MHz) | 588 | |
+| RF Frequency (Injection) | 52.8 | MHz |
+| RF Frequency (Extraction) | 53.1 | MHz |
+| RF Voltage | 4 | MV |
+| Transition Gamma | 21.8 | |
+| Superperiodicity | 2 | |
+| Number of Straight Sections | 8 | |
+| Length of Standard Cell | 34.5772 | m |
+| Length of Dispersion-Suppresser Cell | 25.9330 | m |
+| Number of Dipoles | 216/128 | |
+| Dipole Lengths | 6.1/4.1 | m |
+| Dipole Field (@150 GeV) | 17.2 | kG |
+| Dipole Field (@8.9 GeV) | 1.0 | kG |
+| Number of Quadrupoles | 128/32/48 | |
+| Quadrupole Lengths | 2.13/2.54/2.95 | m |
+| Quadrupole Gradient at 150 GeV | 200 | kG/m |
+| Number of Quadrupole Busses | 2 | |
+
+Note (not in source, from the source page checks): 72 x 34.5772 +
+32 x 25.9330 = 3319.42 m, so the counts are full cells; 588 x 0.99447 x
+299.792458e6 / 3319.419 = 52.81 MHz at 8.9 GeV/c and 53.10 MHz at
+150 GeV/c; 498 bunches = 6 x 83 (six Booster batches of 83 bunches);
+3e13 / 6e10 = 500.
+
+### Main Injector MAD 8 ring summary (1994, p. 529)
+
+[main_injector_1994/12_appendix_lattice_files p. 529]; MAD 8.17, beam line
+MI_19, run 9 September 1994, file mi19_mad.twiss_425_415_elements.out.
+
+| quantity | value |
+|---|---|
+| total length | 3319.390644 m |
+| delta(s) | 0.000000 mm |
+| alfa | 0.214335E-02 |
+| gamma(tr) | 21.599969 |
+| Qx | 26.425002 |
+| Qy | 25.414999 |
+| Qx' | -33.680129 |
+| Qy' | -32.868866 |
+| betax(max) | 60.004873 m |
+| betay(max) | 63.077526 m |
+| Dx(max) | 1.972394 m |
+| Dx(r.m.s.) | 1.203958 m |
+| Dy(max), Dy(r.m.s.) | 0.000000 m |
+| xco, yco (max, r.m.s.) | 0.000000 |
+
+The survey of the same lattice gives arc length 3319.418686 m and closes in
+angle to 2π within 2.2e-8 rad [main_injector_1994/12_appendix_lattice_files
+p. 534]. The printout does not show whether sextupoles were on; it prints no
+element lengths, gradients or bend angles.
+
+### Main Injector straight sections (1994, p. 18)
+
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18]
+
+| Straight | Function | Length |
+|---|---|---|
+| MI-10 | 8 GeV proton injection | 69 m (two cells) |
+| MI-22 | unused | 52 m (1.5 cells) |
+| MI-30 | unused | 138 m (four cells) |
+| MI-32 | unused | 52 m |
+| MI-40 | proton abort | 69 m |
+| MI-52 | 150/120 GeV proton extraction; 8 GeV antiproton injection | 52 m |
+| MI-60 | FMI RF section | 138 m |
+| MI-62 | 150 GeV antiproton extraction | 52 m |
+
+Section 2.1 gives 136 m for the RF straight, this table 138 m
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14, 18].
+Each straight has at least 135 deg of phase advance, for kickers and septa.
+
+### Main Injector Table 1-2 (1995, p. 10): operational modes
+
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 10]
+
+| Operational mode | Energy (GeV) | Cycle (s) | Flattop (s) | Protons |
+|---|---|---|---|---|
+| 1) Antiproton Production | 120 | 1.5 | 0.04 | 5 x 10^12 |
+| 2) Fixed Target Injection | 150 | 2.4 | 0.25 | 3 x 10^12 (as printed) |
+| 3) Collider Injection | 150 | 4.0 | 1.45 | 5 x 10^12 |
+| 4a) High Intensity Slow Spill | 120 | 2.9 | 1.0 | 3 x 10^13 |
+| 4b) High Intensity Fast Spill | 120 | 1.9 | 0.04 | 3 x 10^13 |
+
+The source page reads the mode 2 "3 x 10^12" as a misprint of 3 x 10^13
+(six batches of 5e12 in the text). Section 2.2 gives the cycle times more
+exactly as 1.467, 2.867, 1.867, 2.4 and 4.0 s
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 21].
+
 ### PIP-II Table 2.13 (p. 52): performance requirements for the Booster
 
 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]
@@ -1430,7 +1648,10 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    588 = 7 x 84 matches $h$ = 84 in the Booster. Eldred-Valishev Table 2
    gives 21e12 per pulse at 474 m and 15 Hz with a 0.20 MI tune shift and
    prefers 600 to 660 m for MI space charge [eldred_valishev_rcs p. 11]; this
-   is a downstream argument, not a lattice limit.
+   is a downstream argument, not a lattice limit. The MI design fixes the
+   ratio: 3319.419 m = 7 x 474.203 m and $h$ = 588 = 7 x 84; six Booster
+   batches fill the MI [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking
+   p. 8, 9].
 2. **Peak dipole below 1.4 T.** At 8 GeV, $\rho \ge$ 21.18 m and total bend
    length $\ge$ 133.1 m (28.1 % of C) (Note above). For comparison: PD2 uses
    124.8 m at 1.49 to 1.5 T [protondriver2_2002/01_ch01-03_layout_optics
@@ -1443,7 +1664,12 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    that Wei gives as a typical RCS limit [wei_ring_design/01_p001-028 p. 21].
    Quadrupoles: 10 T/m with 88 mm pole radius (PD2), 10.26 T/m (Chou), up to
    17.7 T/m with 25 mm pole radius (NL) are the conventional values in the
-   references.
+   references. The MI-94 magnets (1.72 T dipoles with 50.8 mm gap, 19.6 to
+   20 T/m quadrupoles with 41.74 mm pole radius) are conventional but slow
+   ramped (about 3 to 4.5 T/s)
+   [main_injector_1994/04_ch3.1a_magnets p. 142, 159;
+   main_injector_1994/05_ch3.1b_magnets p. 187]; they do not show what is
+   possible at 20 Hz.
 3. **Stable Twiss in MAD-X.** The references give complete cell data for PD2
    (Table 3.2.1 plus the 10.777 m cell), NL (Table II cell), Chou (cell and
    drift list), J-PARC RCS (element positions from figures); see
@@ -1463,7 +1689,14 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    0.0066, against 0.0337 for the present Booster. J-PARC RCS has
    $\gamma_t$ = 9.14, which would not be enough here ($\gamma$ = 9.53 at
    8 GeV). Imaginary-$\gamma_t$ examples (J-PARC MR, PD2-IG, Teng,
-   Trbojevic) have peak beta 35 to 280 m. Details in
+   Trbojevic) have peak beta 35 to 280 m. The MI-94 90 deg FODO lattice
+   has $\gamma_t$ = 21.8 (Table 1-1) or 21.60 (MAD) at $\nu_x$ = 26.425
+   [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9;
+   main_injector_1994/12_appendix_lattice_files p. 529]; Note (not in
+   source): with $\gamma_t \approx 0.82\,\nu_x$ a FODO ring needs
+   $\nu_x$ above about 11.6 for $\gamma_t > 9.53$, which at 474.2 m means
+   cells far shorter than the MI's or a lattice that is not plain FODO.
+   Details in
    `transition_free_lattices.md` and
    `transition_energy_and_momentum_compaction.md`.
 7. **RF space for at least 20 Hz.** Required energy gain at 20 Hz is
@@ -1474,7 +1707,11 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    cavities per straight cell [protondriver2_2002/01_ch01-03_layout_optics
    p. 24]. NL places 16 + 10 cavities in one 7-cell straight
    [nagaitsev_lebdev_rcs p. 13]. Eldred-Valishev allows up to 2 MV at 15 Hz
-   with 11 GeV [eldred_valishev_rcs p. 17].
+   with 11 GeV [eldred_valishev_rcs p. 17]. The MI-94 puts all 18 of its
+   53 MHz cavities (4 MV) in one dispersion-free straight, at 2.8225 m
+   ($\lambda_{RF}/2$) pitch over 69 m
+   [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 305;
+   main_injector_1994/12_appendix_lattice_files p. 507].
 8. **Injection straight at least 8 m.** Values in the references: NL
    10.43 m [nagaitsev_lebdev_rcs p. 16]; SNS 12.5 m
    [wei_ring_design/01_p001-028 p. 6]; J-PARC about 6.9 m between
@@ -1485,7 +1722,10 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    [chou_rcs p. 2]; present Booster 5.68 m flange to flange
    [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 54]; EV 6.5 m
    [eldred_valishev_rcs p. 19]. Only NL and SNS meet 8 m directly in a
-   single drift. See `injection_straight_and_h_minus_injection.md`.
+   single drift. (The MI injects into a 69 m, 2-cell straight, MI-10, with
+   17.29 m quadrupole spacing
+   [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18]; at
+   3.3 km this scale does not transfer.) See `injection_straight_and_h_minus_injection.md`.
 9. **Fit in the 10 ft tunnel.** The surveyed magnets range from the
    Booster's 13 x 18 in cross section [booster_rookie_book/01_p001-046 p. 20]
    to PD2's 1270 x 830 mm dipole laminations
@@ -1500,14 +1740,25 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
     15 to 20 m (Chou 16.2, PD2 20.33, NL about 15 regular, EP 17.80); the
     present Booster has 33.7 m. Peak beta near 20 m was a PD2 design
     criterion ($\beta \le$ 20 m, $D \le$ 2.5 m)
-    [protondriver2_2002/01_ch01-03_layout_optics p. 23].
+    [protondriver2_2002/01_ch01-03_layout_optics p. 23]. For a FODO
+    reference: MI-94 reaches 57 m (Table 1-1) or 60.00 / 63.08 m (MAD) with
+    a 17.29 m half-cell
+    [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9;
+    main_injector_1994/12_appendix_lattice_files p. 529]; Note (not in
+    source): $\beta_{max}$ is about 3.3 to 3.6 times the half-cell length at
+    90 deg, so peak beta below 20 m in a FODO arc needs half-cells shorter
+    than about 6 m.
 
 Beam parameters that the target ring must deliver but master_prompt.txt does
 not set: 6.5e12 at 20 Hz, 16 mm mrad (n, 95 %), 0.1 eV s (97 %), Laslett
 -0.17 (PIP-II Booster) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications
 p. 52]; MI acceptance 40π (n) [protondriver2_2002/01_ch01-03_layout_optics
 p. 11] and PIP-II MI requirement 20 mm mrad (n, 95 %)
-[pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81].
+[pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; MI-94
+design admittance > 40π mm mrad (n) and > 0.5 eV s, bucket at least 0.2 eV s
+for the Booster beam
+[main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9;
+main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303].
 
 ## Open points and gaps in the references
 
@@ -1527,6 +1778,11 @@ Not covered by any source page:
   "transition energy" is kinetic or total.
 - No reference gives a complete ring at 474.2 m, 0.8 to 8 GeV, 20 Hz,
   below 1.4 T and without transition.
+- MI-94: beam power not printed; collimator acceptance not given; RF cavity
+  bore not given and the cavity length printed without unit; the MAD
+  appendix prints no element lengths, gradients or bend angles, so
+  quadrupole strengths per cell type cannot be recovered; the plane of the
+  Table 1-1 $\beta_{max}$ = 57 m is not stated.
 
 Conflicts between and within sources (both values are in the tables):
 - J-PARC RCS: $\gamma_t$ 9.14 / 9.17 / 8.95; $\alpha_c$ 0.012 / 0.0125;
@@ -1564,6 +1820,21 @@ Conflicts between and within sources (both values are in the tables):
   intensity 26e12 / 25e12; MI cycle 1.867 / 1.800 s; MI-ramp scenario
   3.4 / 3.5 MW; "available RCS power" 80 kW for PIP-II against 166 kW
   delivered by the PIP-II Booster (different quantities).
+- Main Injector 1994-95 design (MI-94), within the handbook: $\beta_{max}$
+  57 m (Table 1-1) / 58 m (text p. 14) / 60.00 m H and 63.08 m V (MAD);
+  $\gamma_t$ 21.8 (Table 1-1, section 2.9) / 21.599969 (MAD); natural
+  chromaticity -33.6 / -33.9 (Table 1-1) vs -33.68 / -32.87 (MAD) and
+  -33.65 / -32.87 (sextupole section); $D_{max}$ 1.9 / 1.972 m;
+  circumference 3319.419 (Table 1-1, survey) / 3319.390644 m (MAD total
+  length); RF straight 136 / 138 m; transverse emittance 12π (Table 1-1) /
+  20 to 30π (expected Booster beam) / 20π (instability calculations); RF
+  voltage 4 MV (Table 1-1) / 400 kV (instability calculations); octupole
+  count 54 + 8 = 62 / 66 (Table 3.1-3); trim quads 16 / 24 (corrector
+  supplies); fixed-target protons 3e12 (Table 1-2, misprint) / 3e13
+  (origins in the MI-94 rows and the source pages
+  main_injector_1994/01, 04, 05, 07, 12). Against the operating MI quoted by
+  PD2 (row MI): dipole gap 50.8 mm (MI-94) / pole gap 53.1 mm (PD2);
+  $\gamma_t$ 21.6 of PD2 and PIP-II equals the MAD value, not Table 1-1.
 - SNS tunes (6.23, 6.20) / (6.40, 6.30); SNS intensity 14e13 / 14.6e13 /
   2e14; ISIS 2.5e13 / 3.75e13 and 0.16 / 0.24 MW; PSR 2.5e13 / 3.1e13 /
   5e13.

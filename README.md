@@ -27,7 +27,7 @@ The full task is in `master_prompt.txt`. In short, the ring must:
 |---|---|
 | `master_prompt.txt` | The design goal and the 10 requirements. |
 | `CLAUDE.md`, `AGENTS.md` | Instructions for the agent (the two files are the same). |
-| `references/` | About 1,900 pages of source documents: Booster design reports, PIP-II and Proton Driver studies, the J-PARC TDR, papers on rapid-cycling synchrotrons and transition-free lattices, and the MAD-X manuals. |
+| `references/` | About 2,500 pages of source documents: Booster design reports, the Main Injector Technical Design Handbook, PIP-II and Proton Driver studies, the J-PARC TDR, papers on rapid-cycling synchrotrons and transition-free lattices, and the MAD-X manuals. |
 | `references_llm_wiki/` | A wiki the agent built from `references/`, so it can work without rereading the PDFs. |
 | `references/booster_simplified.madx` | A MAD-X driver script with no lattice in it. |
 | `madx-*` | MAD-X binaries for Windows, Linux and macOS. |
