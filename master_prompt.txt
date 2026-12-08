@@ -1,0 +1,15 @@
+The goal is to make a self-consistent replacement scenario for the Fermilab Booster, using the existing Booster tunnel footprint will all new components.
+
+Generate a MADX lattice, and run it to verify it meets basic requirements.
+
+It should meet the following requirements.
+1) The ring circumference should be 474.2m
+2) The dipole and quadrupole magnetic fields should be realistic for conventional magnets, with peak dipole field less than 1.4 T.
+3) It should a stable TWISS solution in MAD-X.
+4) There should have reasonable minimum spacing between components, to allow for flanges etc.
+5) It should transport protons from 0.8 GeV to 8 GeV.
+6) It should not cross transition-energy.
+7) It should adequate real-estate for RF to reach a ramp rate of at least 20 Hz.
+8) It should contain at least one straight section for injection of at least 8m.
+9) The machine should fit within the 10' wide Booster tunnel, and the installed components should leave aisle space to bring in/out components.
+10) All else being equal, it should minimize the peak beta functions.

@@ -1,0 +1,185 @@
+
+kinetic = 8.;
+
+etotal    = pmass + kinetic ;
+momentum  = sqrt( etotal^2-pmass^2 ) ;
+beta      = momentum/etotal ;
+betagamma = momentum/pmass ;
+
+value, kinetic ;
+value, etotal, momentum, beta, betagamma ;
+
+Beam, particle = proton, energy = etotal ;
+
+! Define dispersion correctly:
+etax  :=beta*table(twiss,dx); 
+detax :=beta*table(twiss,dpx); 
+
+! unperturbed "base" lattice functions
+use, sequence = booster;
+select, flag=twiss, clear;
+select, flag=twiss, column=name,s,betx,alfx,mux,etax,detax,bety,alfy,muy;
+twiss , table=TWISS, file='booster.outx';
+
+! adjusting tunes & chromaticity to some desired values
+use, sequence = booster ;
+match, sequence = booster ;
+vary, name = k1Lfs, step = 1.e-4 ;
+vary, name = k11dl, step = 1.e-4 ;
+vary, name = k2lfs, step = 1.e-4 ;
+vary, name = k2ldl, step = 1.e-4 ;
+global, sequence = booster, q1 = 6.785, q2 = 6.810, dq1 = 0., dq2 = 0. ;
+lmdif, tolerance = 1.e-12 ;
+endmatch ;
+
+! twiss functions after adjusting tunes & chromaticity
+select, flag=twiss, clear;
+select, flag=twiss, column=name,s,betx,alfx,mux,etax,detax,bety,alfy,muy;
+twiss , table=TWISS, file='match.outx';
+
+! plot a picture of the lattice functions
+plot, haxis=s, hmin=0, hmax=475, vaxis1=rbetx, rbety, vaxis2=etax, vmin=0,-3.5, vmax=8, 0, noline=false, colour=100, 
+style=1,interpolate=true,file="booster_twiss",title = "Booster Twiss",noversion=true;
+
+
+!stop ;
+****************************
+
+! This next bit is selecting the line and turning it into thin elements for tracking
+
+!select, flag = makethin, class = sbend, slice = 11 ;
+!select, flag = makethin, class = quadrupole, slice = 3;
+!select, flag = makethin, class = sbend, thick=true;
+!select, flag = makethin, class = quadrupole, thick=true ;
+makethin,  sequence = booster,style = teapot;
+use, sequence = booster ; 
+
+! lattice functions of the thin element lattice description
+select, flag = twiss, clear ;
+select, flag = twiss, column = name, s, betx,alfx, mux, etax, detax, bety, alfy, muy;
+twiss, sequence=booster, table = twiss, file= 'booster_thin.tfs';
+
+
+! These are just example values -- no true significance
+e95n   : = 16.e-6 ;   !! 95% normalized emittance
+e95    : = e95n * pmass/momentum ;  !! 95% geometric emittance
+sigmap  : = 0.100/100 ;
+
+! values of betas & alphas at start of line:
+!bx0  : = 6.138 ;
+!ax0  : = 0.000 ;
+!by0  : = 20.082 ;
+!ay0  : = 0.000 ;
+bx0 : = table(twiss, BOOSTER$START, betx );
+ax0 : = tab;e(twiss, BOOSTER$START, alfx );
+by0 : = table(twiss, BOOSTER$START, bety );
+ay0 : = tab;e(twiss, BOOSTER$START, alfy );
+value, bx0, ax0, by0, ay0 ;
+
+! sigma beam sizes in x & y
+sigmax : = sqrt( bx0*e95/6. ) ;
+sigmay : = sqrt( by0*e95/6. ) ;
+
+value, sigmax, sigmay ;
+
+!****************************************************************
+! Invoking the tracking module
+track, update  = true, onetable = true,  dump = true,  file = track, 
+       recloss = true, onepass  = true , aperture = true ; 
+
+
+!*******************************************************************
+! this tr$macro module is very useful -- it's a way to change parameters as functions
+! of the turn #  "tr$turni". (Don't know if we'll have any use for it in your case, though)
+
+tr$macro(tr$turni) : macro = {
+
+};
+
+!end of macro definition
+
+!********************************************************
+! # of protons to track plus the total number of turns
+nprotons : =10 ;
+nturns   = 10 ;
+
+!******************************************************
+! this bit generates random Gaussian phase space distributions to launch
+! truncate at 99% emittance
+
+! choosing some seed for the random number generator -- pick your favorite number here.
+
+eoption, seed = 32754 ; 
+
+! going to truncate the transverse distributions at the 99% value of Gaussian
+! distributions
+
+sigx_max := 3.035 * sigmax ;
+sigy_max := 3.035 * sigmay ;
+value, sigx_max, sigy_max ;
+
+n = 1 ;
+while(n <= nprotons ) {
+
+
+! these next bits generate Gaussian-distributed phase-space points in the transverse 
+! horizontal x-x' & vertical y-y' planes:
+
+! x-x'
+ 
+radiusx   = sigmax * sqrt(-2*log(ranf())) ; 
+anglex    = twopi * ranf() ;
+xs      : = radiusx * cos(anglex) ;
+pxs     : = radiusx * sin(anglex) ;
+pxs       = (pxs - ax0*xs)/bx0 ;
+xs        = xs + x0 ;
+pxs       = pxs + px0 ;
+
+! y-y'
+
+if(radiusx <= sigx_max) {
+radiusy   = sigmay * sqrt(-2*log(ranf())) ; 
+angley    = twopi * ranf() ;
+ys      : = radiusy * cos(angley) ;
+pys     : = radiusy * sin(angley) ;
+pys       = (pys - ay0*ys)/by0 ;
+ys        = ys + y0 ;
+pys       = pys + py0 ;
+
+if(radiusy <= sigy_max) {
+n          = n+1 ;
+
+start, x=xs, px=pxs, y=ys, py=pys, pt=pts ;
+
+}} ;
+
+};
+
+
+!******************************************************
+! tracking
+run, turns = nturns, ffile = 1 , maxaper = {0.5, 1,1,1,100000,1} ;
+
+write, table= trackloss, file = "lost.tfs" ;
+
+! I've commented this next bit out because the Gnuplot installed on my computer
+! doesn't recognize it.
+
+setplot, post = 1 ;
+
+plot, haxis =  x, hmin = -.05 , hmax = +.05 ,
+      vaxis = px, vmin = -.005, vmax = +.005,
+      title = whatever,
+      style = 0, colour = 1, symbol = 4,
+      table = track,
+      multiple = true, 
+      file = "trackx" ;
+
+endtrack ;
+
+
+!*** that was end of tracking ***
+
+stop ;
+
+ 
