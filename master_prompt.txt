@@ -11,5 +11,5 @@ It should meet the following requirements.
 6) It should not cross transition-energy.
 7) It should adequate real-estate for RF to reach a ramp rate of at least 20 Hz.
 8) It should contain at least one straight section for injection of at least 8m.
-9) The machine should fit within the 10' wide Booster tunnel, and the installed components should leave aisle space to bring in/out components.
+9) The machine should fit within the 10' wide Booster circular tunnel, and the installed components should leave aisle space to bring in/out components.
 10) All else being equal, it should minimize the peak beta functions.
