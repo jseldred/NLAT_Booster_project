@@ -31,6 +31,10 @@ The full task is in `master_prompt.txt`. In short, the ring must:
 | `references_llm_wiki/` | A wiki the agent built from `references/`, so it can work without rereading the PDFs. |
 | `references/booster_simplified.madx` | A MAD-X driver script with no lattice in it. |
 | `madx-*` | MAD-X binaries for Windows, Linux and macOS. |
+| `booster_replacement.madx`, `booster_replacement_seq.madx` | The first candidate lattice: the script that builds and matches it, and the saved matched sequence. |
+| `booster_replacement.tfs`, `.survey`, `.log` | Its Twiss table, survey and MAD-X output. |
+| `verify_replacement.madx`, `.log` | An independent check that reloads the saved sequence in a fresh MAD-X session. |
+| `RESULTS.md` | The candidate lattice checked against the 10 requirements. |
 | `.claude/skills/wiki-ingest/` | The skill that adds a new reference to the wiki. |
 
 ### The reference wiki
@@ -48,25 +52,41 @@ The full task is in `master_prompt.txt`. In short, the ring must:
 
 ## Current state
 
-- **Done:** the reference library is collected, and every document in it has
-  been put into the wiki (December 2026).
-- **Not started:** the MAD-X lattice. The repository has no lattice file and
-  no TWISS results yet.
+- **Reference library:** collected and fully added to the wiki, including the
+  Main Injector Technical Design Handbook and the MAD-X User's Guide and
+  Primer (December 2026).
+- **First candidate lattice:** built and run in MAD-X 5.09.01. `RESULTS.md`
+  has the full requirement check. In short:
+  - Separated-function ring of 24 periods of 19.758 m, with 48 dipoles and
+    4 quadrupoles per period.
+  - Dipoles at 1.21 T at 8 GeV (limit 1.4 T); γₜ = 12.0, so the beam never
+    crosses transition (γ goes from 1.85 to 9.53).
+  - Peak beta 22.1 m (x) and 21.5 m (y), against 33.7 m in the present
+    Booster. Tunes 10.43 and 9.40, chromaticity corrected to zero.
+  - An 8.21 m injection straight in period 1, and slots for 24 Booster-type
+    RF cavities (1.32 MV, against about 0.74 MV needed at 20 Hz).
+  - Stable for momentum offsets of ±0.3 %, and the survey closes on 474.200 m.
+- **Open items** (from `RESULTS.md`, and against the wiki's rules):
+  - The dipole-to-quadrupole gap is 0.57 m, below the 0.85 m minimum the wiki
+    gives for a bare quadrupole-to-dipole gap (requirement 4).
+  - The tunnel fit assumes the beam is 0.76 m from the inner wall and that
+    components are at most 0.7 m wide. No magnet cross-sections have been
+    designed yet.
+  - The dipoles are modelled as straight sector bends with no edge angles;
+    their 52 mm sagitta means a curved or edge-corrected magnet is needed.
+  - No dynamic-aperture or space-charge study has been done. The working
+    point sits near the Qx − Qy = 1 coupling line.
+  - Injection, extraction, collimation and second-harmonic RF hardware are
+    not laid out yet; free slots exist for them.
+  - The matching that capped beta at 21 m in the injection insertion did
+    not converge.
 - **Next steps:**
   - Run the MAD-X benchmarks in
-    `references_llm_wiki/lattice_optimization_and_madx_validation.md`.
-  - Make the open design decisions listed in the requirements checklist.
-  - Build and check the lattice.
-
-The checklist points out a few things for the designer:
-
-- No reference design meets all 10 requirements.
-- A ring of about 24 bending cells fits the tunnel; racetrack and triangular
-  shapes do not.
-- The 1.4 T dipole limit needs at least 133 m of dipole (28 % of the ring).
-  Ramping to 1.4 T at 20 Hz means about 73.5 T/s, and no reference has built
-  a magnet that fast. Proton Driver II, the closest reference design, used
-  1.5 T dipoles but ramped at only 15 Hz.
+    `references_llm_wiki/lattice_optimization_and_madx_validation.md` on the
+    same MAD-X build, to confirm the setup.
+  - Resolve the open items above, starting with the component spacing.
+  - Make the open design decisions listed in
+    `references_llm_wiki/requirements_checklist.md`.
 
 ## Accelerator physics primer
 
