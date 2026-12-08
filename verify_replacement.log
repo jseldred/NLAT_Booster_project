@@ -1,0 +1,159 @@
+
+  ++++++++++++++++++++++++++++++++++++++++++++
+  +     MAD-X 5.09.01  (64 bit, Windows)     +
+  + Support: mad@cern.ch, http://cern.ch/mad +
+  + Release   date: 2023.12.04               +
+  + Execution date: 2026.12.08 14:50:46      +
+  ++++++++++++++++++++++++++++++++++++++++++++
+! Independent check: reload the saved sequence in a fresh session
+
+option, -echo, -info, -warn;
+
+enter Twiss module
+  
+iteration:   1 error:   0.000000E+00 deltap:   0.000000E+00
+orbit:   0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+             474.2                 -0     0.006927893282        12.01432582 
+
+                q1                dq1            betxmax              dxmax 
+             10.43   -1.888803629e-08        22.05147421        2.024847373 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.9191279078                  0                  0        9.400000001 
+
+               dq2            betymax              dymax              dyrms 
+   2.227697147e-08        21.52254346                  0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0                  0                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+[verify] Q= 10.4300   9.4000  betmax= 22.051  21.523  gamma_t= 12.014  L= 474.200
+enter Twiss module
+  
+iteration:   1 error:   1.583533E-02 deltap:  -3.000000E-03
+orbit:  -1.306994E-02 -6.831012E-04  0.000000E+00  0.000000E+00 -1.205431E-03 -7.915865E-03
+  
+iteration:   2 error:   6.709034E-04 deltap:  -3.000000E-03
+orbit:  -1.241963E-02 -6.628268E-04  0.000000E+00  0.000000E+00 -1.259182E-03 -7.619816E-03
+  
+iteration:   3 error:   1.053165E-06 deltap:  -3.000000E-03
+orbit:  -1.241870E-02 -6.628075E-04  0.000000E+00  0.000000E+00 -1.254989E-03 -7.619410E-03
+  
+iteration:   4 error:   4.039328E-12 deltap:  -3.000000E-03
+orbit:  -1.241870E-02 -6.628075E-04  0.000000E+00  0.000000E+00 -1.254983E-03 -7.619410E-03
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+             474.2     0.001254983126     0.006561828085        12.34489999 
+
+                q1                dq1            betxmax              dxmax 
+       10.44067559       -2.045571234        24.16677752         1.99535234 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.9247053694      0.02129817811     0.009765545296        9.399479339 
+
+               dq2            betymax              dymax              dyrms 
+      0.1468763837        21.69021509                  0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0             -0.003                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+[verify] dp/p=-0.0030  Qx= 10.4407 Qy=  9.3995 betmax= 24.167  21.690
+enter Twiss module
+  
+iteration:   1 error:   0.000000E+00 deltap:   0.000000E+00
+orbit:   0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+             474.2                 -0     0.006927893282        12.01432582 
+
+                q1                dq1            betxmax              dxmax 
+             10.43   -1.888803629e-08        22.05147421        2.024847373 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.9191279078                  0                  0        9.400000001 
+
+               dq2            betymax              dymax              dyrms 
+   2.227697147e-08        21.52254346                  0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0                  0                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+[verify] dp/p= 0.0000  Qx= 10.4300 Qy=  9.4000 betmax= 22.051  21.523
+enter Twiss module
+  
+iteration:   1 error:   1.545579E-02 deltap:   3.000000E-03
+orbit:   1.341984E-02  6.941301E-04  0.000000E+00  0.000000E+00  1.252841E-03  8.157247E-03
+  
+iteration:   2 error:   7.335000E-04 deltap:   3.000000E-03
+orbit:   1.416867E-02  7.202793E-04  0.000000E+00  0.000000E+00  1.431349E-03  8.566781E-03
+  
+iteration:   3 error:   1.765638E-06 deltap:   3.000000E-03
+orbit:   1.417071E-02  7.203843E-04  0.000000E+00  0.000000E+00  1.436560E-03  8.567823E-03
+  
+iteration:   4 error:   1.034515E-11 deltap:   3.000000E-03
+orbit:   1.417071E-02  7.203843E-04  0.000000E+00  0.000000E+00  1.436572E-03  8.567823E-03
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+             474.2    -0.001436572345     0.007351017703        11.66342942 
+
+                q1                dq1            betxmax              dxmax 
+       10.44207889        2.074597789        26.04656818        2.041116331 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.9152146953       0.0235326493      0.01059845668        9.399364462 
+
+               dq2            betymax              dymax              dyrms 
+      -0.155829808        22.74926666                  0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0              0.003                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+[verify] dp/p= 0.0030  Qx= 10.4421 Qy=  9.3994 betmax= 26.047  22.749
+
+  Number of warnings: 0
+
+  ++++++++++++++++++++++++++++++++++++++++++++
+  +          MAD-X finished normally         +
+  ++++++++++++++++++++++++++++++++++++++++++++

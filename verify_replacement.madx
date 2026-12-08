@@ -1,0 +1,17 @@
+! Independent check: reload the saved sequence in a fresh session
+option, -echo, -info, -warn;
+beam, particle=proton, energy=pmass+8.0;
+call, file="booster_replacement_seq.madx";
+use, sequence=RING;
+twiss, table=tw0;
+printf, text="[verify] Q=%8.4f %8.4f  betmax=%7.3f %7.3f  gamma_t=%7.3f  L=%8.3f", value={table(summ,q1), table(summ,q2), table(summ,betxmax), table(summ,betymax), table(summ,gammatr), table(summ,length)};
+! momentum offsets (stability across +-0.3% dp/p, covers chromatic tune footprint)
+dp = -0.003;
+while (dp <= 0.00301) {
+  twiss, deltap=dp;
+  printf, text="[verify] dp/p=%7.4f  Qx=%8.4f Qy=%8.4f betmax=%7.3f %7.3f", value={dp, table(summ,q1), table(summ,q2), table(summ,betxmax), table(summ,betymax)};
+  dp = dp + 0.003;
+}
+! geometry
+survey, file="booster_replacement.survey";
+stop;

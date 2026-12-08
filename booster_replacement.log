@@ -1,0 +1,400 @@
+
+  ++++++++++++++++++++++++++++++++++++++++++++
+  +     MAD-X 5.09.01  (64 bit, Windows)     +
+  + Support: mad@cern.ch, http://cern.ch/mad +
+  + Release   date: 2023.12.04               +
+  + Execution date: 2026.12.08 14:50:23      +
+  ++++++++++++++++++++++++++++++++++++++++++++
+!=====================================================================
+
+! Fermilab Booster replacement ring -- separated-function lattice
+
+! 474.2 m, 24 identical-footprint periods, 0.8 -> 8 GeV protons
+
+!
+
+! Run:   madx-win64-gnu.exe < booster_replacement.madx > booster_replacement.log
+
+! Outputs: booster_replacement.tfs (twiss), booster_replacement_seq.madx (sequence)
+
+!
+
+! Layout (24 periods of 19.7583 m, each = 4 quarter-cells of 4.9396 m):
+
+!   half-QF | dipole | QD | [SD pkg | free | SF pkg] | QFS | [SF pkg | free | SD pkg] | QD | dipole | half-QF
+
+!   Each period has 2 dipoles (48 total, 7.5 deg each) and two 3.24 m free slots
+
+!   (RF cavity 2.35 m, or BPM/vacuum/diagnostics) bounded by corrector/sextupole packages.
+
+!   Period 1 is the injection period: the QFS doublet is opened to give an 8.2 m drift.
+
+!   Periods 2..24 and 1 are matched (matching section = periods 24,1,2) onto the
+
+!   periodic cell so the other 21 periods are identical.
+
+!=====================================================================
+
+option, -echo, -info, -warn;
+
+START MATCHING
+
+number of sequences: 1
+sequence name: cell
+number of variables:    2
+user given constraints: 2
+total constraints:      2
+
+START LMDIF:
+
+Initial Penalty Function =   0.18955288E+00
+
+
+call:       4   Penalty function =   0.61703905E-04
+call:       7   Penalty function =   0.43730939E-11
+call:      10   Penalty function =   0.19454398E-20
+ ++++++++++ LMDIF ended: converged successfully
+call:      10   Penalty function =   0.19454398E-20
+
+MATCH SUMMARY
+
+Node_Name                  Constraint   Type  Target Value       Final Value        Penalty
+--------------------------------------------------------------------------------------------------
+Global constraint:         q1           4     4.41000000E-01     4.41000000E-01     1.93178395E-21
+Global constraint:         q2           4     3.87100000E-01     3.87100000E-01     1.36558137E-23
+
+
+Final Penalty Function =   1.94543976e-21
+
+
+
+
+
+Variable                 Final Value  Initial Value Lower Limit  Upper Limit 
+--------------------------------------------------------------------------------
+kfb                       4.31787e-01  4.00000e-01 -1.00000e+20  1.00000e+20
+kd                       -4.11480e-01 -3.90000e-01 -1.00000e+20  1.00000e+20
+
+END MATCH SUMMARY
+
+VARIABLE "TAR" SET TO   1.94543976e-21
+enter Twiss module
+  
+iteration:   1 error:   0.000000E+00 deltap:   0.000000E+00
+orbit:   0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+       19.75833333                 -0     0.006341062624        12.55795663 
+
+                q1                dq1            betxmax              dxmax 
+             0.441       -0.493298747        15.61044682        1.429561446 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.8570926255                  0                  0             0.3871 
+
+               dq2            betymax              dymax              dyrms 
+      -0.474821373        16.27166403                 -0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0                  0                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+START MATCHING
+
+number of sequences: 1
+sequence name: insr
+entry name: betx
+number of entries: 1
+entry value: 15.610447
+entry name: alfx
+number of entries: 1
+entry value: 0.000000
+entry name: bety
+number of entries: 1
+entry value: 4.499380
+entry name: alfy
+number of entries: 1
+entry value: 0.000000
+entry name: dx
+number of entries: 1
+entry value: 0.588032
+entry name: dpx
+number of entries: 1
+entry value: 0.000000
+number of variables:    11
+user given constraints: 2
+total constraints:      32
+
+START LMDIF:
+
+Initial Penalty Function =   0.33121491E+05
+
+
+call:      14   Penalty function =   0.46459954E+04
+call:      27   Penalty function =   0.16718250E+04
+call:      39   Penalty function =   0.57567959E+03
+call:      51   Penalty function =   0.25549323E+03
+call:      63   Penalty function =   0.11419530E+03
+call:      75   Penalty function =   0.34587216E+02
+call:      88   Penalty function =   0.15868685E+02
+call:     101   Penalty function =   0.68633784E+01
+call:     113   Penalty function =   0.67088191E+01
+call:     125   Penalty function =   0.30481963E+01
+call:     138   Penalty function =   0.46787982E+00
+call:     150   Penalty function =   0.40344927E-01
+call:     162   Penalty function =   0.11758164E-04
+call:     174   Penalty function =   0.72095192E-11
+call:     186   Penalty function =   0.52513188E-18
+ ++++++++++ LMDIF ended: converged successfully
+call:     186   Penalty function =   0.52513188E-18
+number of variables:    11
+user given constraints: 2
+total constraints:      32
+
+START JACOBIAN:
+
+ JACOBIAN Strategy =           3
+Initial Penalty Function =   0.5251318780330597E-18
+
+
+ Final difference norm:   0.0000000000000000     
+
+MATCH SUMMARY
+
+Node_Name                  Constraint   Type  Target Value       Final Value        Penalty
+--------------------------------------------------------------------------------------------------
+qa:1                       betx         2     2.20000000E+01     3.95113721E+00     0.00000000E+00
+qa:1                       bety         2     2.20000000E+01     1.63305604E+01     0.00000000E+00
+qs0:1                      betx         2     2.20000000E+01     1.48296264E+01     0.00000000E+00
+qs0:1                      bety         2     2.20000000E+01     5.07436090E+00     0.00000000E+00
+qb:1                       betx         2     2.20000000E+01     6.60781817E+00     0.00000000E+00
+qb:1                       bety         2     2.20000000E+01     1.54426063E+01     0.00000000E+00
+hqfb1:1                    betx         2     2.20000000E+01     1.92298047E+01     0.00000000E+00
+hqfb1:1                    bety         2     2.20000000E+01     7.32815745E+00     0.00000000E+00
+qi1:1                      betx         2     2.20000000E+01     1.53248016E+01     0.00000000E+00
+qi1:1                      bety         2     2.20000000E+01     1.47421351E+01     0.00000000E+00
+dqq:1                      betx         2     2.20000000E+01     2.00790155E+01     0.00000000E+00
+dqq:1                      bety         2     2.20000000E+01     1.10679950E+01     0.00000000E+00
+qsi:1                      betx         2     2.20000000E+01     2.19911311E+01     0.00000000E+00
+qsi:1                      bety         2     2.20000000E+01     9.21437506E+00     0.00000000E+00
+dinj2:1                    betx         2     2.20000000E+01     3.20291791E+00     0.00000000E+00
+dinj2:1                    bety         2     2.20000000E+01     2.19987815E+01     0.00000000E+00
+qi2:1                      betx         2     2.20000000E+01     3.85601449E+00     0.00000000E+00
+qi2:1                      bety         2     2.20000000E+01     2.14814094E+01     0.00000000E+00
+hqfb2:1                    betx         2     2.20000000E+01     2.19987233E+01     0.00000000E+00
+hqfb2:1                    bety         2     2.20000000E+01     7.71075326E+00     0.00000000E+00
+qc:1                       betx         2     2.20000000E+01     6.72181142E+00     0.00000000E+00
+qc:1                       bety         2     2.20000000E+01     2.06564996E+01     0.00000000E+00
+qs3:1                      betx         2     2.20000000E+01     1.90482688E+01     0.00000000E+00
+qs3:1                      bety         2     2.20000000E+01     1.61226041E+00     0.00000000E+00
+qe:1                       betx         2     2.20000000E+01     3.98250670E+00     0.00000000E+00
+qe:1                       bety         2     2.20000000E+01     1.62716640E+01     0.00000000E+00
+insr$end:1                 betx         4     1.56104468E+01     1.56104468E+01     2.19941792E-19
+insr$end:1                 alfx         4     0.00000000E+00    -2.17245545E-12     4.71956269E-22
+insr$end:1                 bety         4     4.49937983E+00     4.49937983E+00     2.12265188E-20
+insr$end:1                 alfy         4     0.00000000E+00    -5.32438104E-11     2.83490335E-19
+insr$end:1                 dx           4     5.88031898E-01     5.88031898E-01     5.38546712E-25
+insr$end:1                 dpx          4     0.00000000E+00     8.59035065E-15     7.37941243E-25
+
+
+Final Penalty Function =   5.25131878e-19
+
+
+
+
+
+Variable                 Final Value  Initial Value Lower Limit  Upper Limit 
+--------------------------------------------------------------------------------
+kqa                      -3.98438e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+kqs0                      3.77240e-01  4.39516e-01 -1.00000e+20  1.00000e+20
+kqb                      -3.31200e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+kfb1                      2.44873e-01  4.31787e-01 -1.00000e+20  1.00000e+20
+kqi1                     -6.04164e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+kqsi                      6.20557e-01  4.39516e-01 -1.00000e+20  1.00000e+20
+kqi2                     -2.58127e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+kfb2                      4.11123e-01  4.31787e-01 -1.00000e+20  1.00000e+20
+kqc                      -4.60896e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+kqs3                      4.00647e-01  4.39516e-01 -1.00000e+20  1.00000e+20
+kqe                      -5.21341e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+
+END MATCH SUMMARY
+
+VARIABLE "TAR" SET TO   5.25131878e-19
+enter Twiss module
+  
+iteration:   1 error:   0.000000E+00 deltap:   0.000000E+00
+orbit:   0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+             474.2                 -0      0.00703852765        11.91952886 
+
+                q1                dq1            betxmax              dxmax 
+       10.37490343       -11.77431525        21.99862619        2.011796252 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.9234592962                  0                  0        9.252796797 
+
+               dq2            betymax              dymax              dyrms 
+      -11.43378972         21.9987815                  0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0                  0                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+table( summ q1 )   =        10.37490343 ;
+table( summ q2 )   =        9.252796797 ;
+table( summ betxmax ) =        21.99862619 ;
+table( summ betymax ) =         21.9987815 ;
+START MATCHING
+
+number of sequences: 1
+sequence name: ring
+number of variables:    2
+user given constraints: 2
+total constraints:      2
+
+START LMDIF:
+
+Initial Penalty Function =   0.24704415E+01
+
+
+call:       4   Penalty function =   0.18609353E-04
+call:       7   Penalty function =   0.24748309E-15
+ ++++++++++ LMDIF ended: converged successfully
+call:       7   Penalty function =   0.24748309E-15
+
+MATCH SUMMARY
+
+Node_Name                  Constraint   Type  Target Value       Final Value        Penalty
+--------------------------------------------------------------------------------------------------
+Global constraint:         q1           4     1.04300000E+01     1.04300000E+01     2.34510675E-16
+Global constraint:         q2           4     9.40000000E+00     9.40000000E+00     1.29724112E-17
+
+
+Final Penalty Function =   2.47483086e-16
+
+
+
+
+
+Variable                 Final Value  Initial Value Lower Limit  Upper Limit 
+--------------------------------------------------------------------------------
+kfb                       4.34780e-01  4.31787e-01 -1.00000e+20  1.00000e+20
+kd                       -4.16721e-01 -4.11480e-01 -1.00000e+20  1.00000e+20
+
+END MATCH SUMMARY
+
+VARIABLE "TAR" SET TO   2.47483086e-16
+START MATCHING
+
+number of sequences: 1
+sequence name: ring
+number of variables:    2
+user given constraints: 2
+total constraints:      2
+
+START LMDIF:
+
+Initial Penalty Function =   0.27631063E+03
+
+
+call:       4   Penalty function =   0.25584749E+03
+call:       7   Penalty function =   0.21998349E+03
+call:      10   Penalty function =   0.15637833E+03
+call:      13   Penalty function =   0.61651443E+02
+call:      16   Penalty function =   0.39305479E-20
+ ++++++++++ LMDIF ended: converged successfully
+call:      16   Penalty function =   0.39305479E-20
+
+MATCH SUMMARY
+
+Node_Name                  Constraint   Type  Target Value       Final Value        Penalty
+--------------------------------------------------------------------------------------------------
+Global constraint:         dq1          4     0.00000000E+00     3.95097041E-11     1.56101671E-21
+Global constraint:         dq2          4     0.00000000E+00     4.86778304E-11     2.36953117E-21
+
+
+Final Penalty Function =   3.93054788e-21
+
+
+
+
+
+Variable                 Final Value  Initial Value Lower Limit  Upper Limit 
+--------------------------------------------------------------------------------
+ksf                       8.64698e-01  0.00000e+00 -1.00000e+20  1.00000e+20
+ksd                      -1.63709e+00  0.00000e+00 -1.00000e+20  1.00000e+20
+
+END MATCH SUMMARY
+
+VARIABLE "TAR" SET TO   3.93054788e-21
+enter Twiss module
+  
+iteration:   1 error:   0.000000E+00 deltap:   0.000000E+00
+orbit:   0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00  0.000000E+00
+
+++++++ table: summ
+
+            length             orbit5               alfa            gammatr 
+             474.2                 -0     0.006927893285        12.01432581 
+
+                q1                dq1            betxmax              dxmax 
+             10.43    3.950970406e-11        22.05147432        2.024847378 
+
+             dxrms             xcomax             xcorms                 q2 
+      0.9191279079                  0                  0                9.4 
+
+               dq2            betymax              dymax              dyrms 
+   4.867783036e-11        21.52254281                  0                  0 
+
+            ycomax             ycorms             deltap            synch_1 
+                 0                  0                  0                  0 
+
+           synch_2            synch_3            synch_4            synch_5 
+                 0                  0                  0                  0 
+
+           synch_6            synch_8             nflips              dqmin 
+                 0                  0                  0                  0 
+
+       dqmin_phase 
+                 0 
+Circumference [m]        =    474.20000
+Tunes Qx, Qy             =  10.4300   9.4000
+Chromaticity dQx,dQy     =   0.0000   0.0000
+Beta max x,y [m]         =   22.051   21.523
+Dispersion max [m]       =    2.025
+gamma_t                  =   12.014  (gamma at 0.8 GeV =  1.853, at 8 GeV =  9.526)
+slip factor eta inj, ext =  -0.28443  -0.00409  (both negative: below transition)
+--- magnets at 8 GeV (Brho =  29.650 T.m; at 0.8 GeV =   4.881 T.m) ---
+Dipole: L =  3.20 m, angle = 0.13090 rad, rho =  24.446 m, B(8 GeV) = 1.2129 T, B(0.8 GeV) = 0.1997 T
+Quad  KFS= 0.4426 KFB= 0.4348 KD=-0.4167 1/m^2 -> G =  13.12  12.89  12.36 T/m
+Inj. insertion quads [1/m^2]: qa=-0.3984 qs0= 0.3772 qb=-0.3312 hqfb1= 0.2449 qi1=-0.6042 qsi= 0.6206 qi2=-0.2581 hqfb2= 0.4111 qc=-0.4609 qs3= 0.4006 qe=-0.5213
+Sextupole  K2 SF =   0.8647  SD =  -1.6371 1/m^3 -> B'' =    25.6   -48.5 T/m^2
+Injection straight free drift [m] =  8.209
+Free slot between packages [m]   =  3.240 (cavity  2.35 m, 0.445 m clearance each end)
+Min gaps [m]: quad-quad  0.47  dipole-quad  0.57  quad-package  0.25  cavity-package 0.445
+RF: 24 cavities x 55 kV = 1.320 MV installed (1.265 MV with one cavity out)
+
+  Number of warnings: 0
+
+  ++++++++++++++++++++++++++++++++++++++++++++
+  +          MAD-X finished normally         +
+  ++++++++++++++++++++++++++++++++++++++++++++

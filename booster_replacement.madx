@@ -1,0 +1,180 @@
+!=====================================================================
+! Fermilab Booster replacement ring -- separated-function lattice
+! 474.2 m, 24 identical-footprint periods, 0.8 -> 8 GeV protons
+!
+! Run:   madx-win64-gnu.exe < booster_replacement.madx > booster_replacement.log
+! Outputs: booster_replacement.tfs (twiss), booster_replacement_seq.madx (sequence)
+!
+! Layout (24 periods of 19.7583 m, each = 4 quarter-cells of 4.9396 m):
+!   half-QF | dipole | QD | [SD pkg | free | SF pkg] | QFS | [SF pkg | free | SD pkg] | QD | dipole | half-QF
+!   Each period has 2 dipoles (48 total, 7.5 deg each) and two 3.24 m free slots
+!   (RF cavity 2.35 m, or BPM/vacuum/diagnostics) bounded by corrector/sextupole packages.
+!   Period 1 is the injection period: the QFS doublet is opened to give an 8.2 m drift.
+!   Periods 2..24 and 1 are matched (matching section = periods 24,1,2) onto the
+!   periodic cell so the other 21 periods are identical.
+!=====================================================================
+option, -echo, -info, -warn;
+
+!---------------- beam / energies ----------------
+ek_inj = 0.8;  ek_ext = 8.0;
+beam, particle=proton, energy=pmass+ek_ext;
+brho_ext = beam->pc*1e9/clight;                 ! T.m at 8 GeV
+beam, particle=proton, energy=pmass+ek_inj;
+brho_inj = beam->pc*1e9/clight;                 ! T.m at 0.8 GeV
+beam, particle=proton, energy=pmass+ek_ext;     ! optics are evaluated at 8 GeV
+                                                ! (all magnets are separate function & unsaturated:
+                                                ! normalised optics identical at every energy)
+
+!---------------- geometry ----------------
+Ltot = 474.2;  Np = 24;
+Lp  = Ltot/Np;   Lh = Lp/4;                     ! period, quarter-cell length
+lq   = 0.60;                                    ! quadrupole length
+ld   = 3.20;                                    ! dipole length
+lpk  = 0.30;                                    ! sextupole/corrector package
+gqs  = 0.25;                                    ! quad <-> package gap
+lcav = 2.35;                                    ! Booster-type RF cavity (flange to flange)
+gdd  = 0.47;                                    ! gap between injection doublet quads
+g2   = (Lh - lq - ld)/2;                        ! dipole <-> quad gap
+lin  = Lh - lq - 2*(gqs+lpk);                   ! free slot between packages
+gcv  = (lin - lcav)/2;                          ! cavity <-> package gap
+linj = 2*Lh - 2*lq - gdd;                       ! injection straight (free drift)
+
+!---------------- strengths (initial values; matched below) ----------------
+kfb = 0.40;  kd = -0.39;  kfs := 1.0179*kfb;   ! kfs tied to kfb; kfb, kd matched below
+ksf = 0; ksd = 0;
+kqa := kd; kqs0 := kfs; kqb := kd; kfb1 := kfb; kqi1 := kd; kqsi := kfs; kqi2 := kd; kfb2 := kfb; kqc := kd; kqs3 := kfs; kqe := kd;
+
+!---------------- elements ----------------
+qfs  : quadrupole, l=lq,   k1:=kfs;
+qd   : quadrupole, l=lq,   k1:=kd;
+hqfb : quadrupole, l=lq/2, k1:=kfb;
+qa   : quadrupole, l=lq, k1:=kqa;   qs0 : quadrupole, l=lq, k1:=kqs0;  qb : quadrupole, l=lq, k1:=kqb;
+hqfb1: quadrupole, l=lq/2, k1:=kfb1;
+qi1  : quadrupole, l=lq, k1:=kqi1;  qsi : quadrupole, l=lq, k1:=kqsi;  qi2: quadrupole, l=lq, k1:=kqi2;
+hqfb2: quadrupole, l=lq/2, k1:=kfb2;
+qc   : quadrupole, l=lq, k1:=kqc;   qs3 : quadrupole, l=lq, k1:=kqs3;  qe : quadrupole, l=lq, k1:=kqe;
+
+b    : sbend, l=ld, angle=twopi/(2*Np);
+sf   : sextupole, l=lpk, k2:=ksf;
+sd   : sextupole, l=lpk, k2:=ksd;
+cav  : rfcavity, l=lcav, volt=0.055, harmon=84, lag=0;   ! 55 kV each, 24 installed
+
+dg   : drift, l=g2;     dqs : drift, l=gqs;    dcv : drift, l=gcv;
+din  : drift, l=lin;    dqq : drift, l=gdd;    dinj2: drift, l=linj;
+mfb  : marker;  mi0 : marker;  mi1 : marker;  minj : marker;
+
+!---------------- lines ----------------
+bh   : line=(dg, b, dg);
+U_EQ : line=(dqs, sd, din, sf, dqs);
+D_EQ : line=(dqs, sf, din, sd, dqs);
+U_RF : line=(dqs, sd, dcv, cav, dcv, sf, dqs);
+D_RF : line=(dqs, sf, dcv, cav, dcv, sd, dqs);
+
+P_EQ : line=(hqfb, mfb, bh, qd, U_EQ, qfs, D_EQ, qd, bh, hqfb);   ! regular period (no RF)
+P_RF : line=(hqfb, mfb, bh, qd, U_RF, qfs, D_RF, qd, bh, hqfb);   ! RF period (2 cavities)
+P_24m: line=(hqfb, mi0, bh, qa, U_EQ, qs0, D_EQ, qb, bh, hqfb1);  ! matching period (upstream)
+P_INJ: line=(hqfb1, bh, qi1, dqq, qsi, dinj2, minj, qi2, bh, hqfb2); ! injection period
+P_2m : line=(hqfb2, bh, qc, U_EQ, qs3, D_EQ, qe, bh, hqfb, mi1);  ! matching period (downstream)
+INSR : line=(P_24m, P_INJ, P_2m);
+CELL : line=(P_EQ);
+! periods: 1 injection | 2 matching | 3-6 regular | 7-18 RF (24 cavities) | 19-23 regular | 24 matching
+RING : line=(P_INJ, P_2m, 4*P_EQ, 12*P_RF, 5*P_EQ, P_24m);
+
+!=================== 1. periodic cell ===================
+QCX = 0.4410;  QCY = 0.3871;           ! cell phase advance per period: 21 regular periods + insertion -> ring tune ~(10.43, 9.40)
+use, period=CELL;
+match, sequence=CELL;
+ vary, name=kfb, step=1e-6;  vary, name=kd, step=1e-6;
+ global, q1=QCX, q2=QCY;
+ lmdif, calls=3000, tolerance=1e-15;
+endmatch;
+twiss, table=tcell;
+bxp = table(tcell, cell$start, betx);  byp = table(tcell, cell$start, bety);
+dxp = table(tcell, cell$start, dx);
+kqa = kd; kqs0 = kfs; kqb = kd; kfb1 = kfb; kqi1 = kd; kqsi = kfs; kqi2 = kd; kfb2 = kfb; kqc = kd; kqs3 = kfs; kqe = kd;
+
+!=================== 2. injection insertion (3 periods) ===================
+! Match the 3-period insertion onto the periodic cell: beta, alpha, D, D' continuous.
+! Peak betas at all insertion quadrupoles limited to BMAX.
+BMAX = 22;
+use, period=INSR;
+match, sequence=INSR, betx=bxp, alfx=0, bety=byp, alfy=0, dx=dxp, dpx=0;
+ vary, name=kqa,  step=1e-6;  vary, name=kqs0, step=1e-6;  vary, name=kqb,  step=1e-6;
+ vary, name=kfb1, step=1e-6;  vary, name=kqi1, step=1e-6;  vary, name=kqsi, step=1e-6;
+ vary, name=kqi2, step=1e-6;  vary, name=kfb2, step=1e-6;  vary, name=kqc,  step=1e-6;
+ vary, name=kqs3, step=1e-6;  vary, name=kqe,  step=1e-6;
+ constraint, range=#e, betx=bxp, alfx=0, bety=byp, alfy=0, dx=dxp, dpx=0;
+ constraint, range=qa,    betx<BMAX, bety<BMAX;
+ constraint, range=qs0,   betx<BMAX, bety<BMAX;
+ constraint, range=qb,    betx<BMAX, bety<BMAX;
+ constraint, range=hqfb1, betx<BMAX, bety<BMAX;
+ constraint, range=qi1,   betx<BMAX, bety<BMAX;
+ constraint, range=dqq,   betx<BMAX, bety<BMAX;
+ constraint, range=qsi,   betx<BMAX, bety<BMAX;
+ constraint, range=dinj2, betx<BMAX, bety<BMAX;
+ constraint, range=qi2,   betx<BMAX, bety<BMAX;
+ constraint, range=hqfb2, betx<BMAX, bety<BMAX;
+ constraint, range=qc,    betx<BMAX, bety<BMAX;
+ constraint, range=qs3,   betx<BMAX, bety<BMAX;
+ constraint, range=qe,    betx<BMAX, bety<BMAX;
+ lmdif, calls=40000, tolerance=1e-14;
+ jacobian, calls=40, tolerance=1e-14;
+endmatch;
+
+!=================== 3. ring: tunes and chromaticity ===================
+use, period=RING;
+twiss, table=tring0;
+value, table(summ,q1), table(summ,q2), table(summ,betxmax), table(summ,betymax);
+
+! 3a. tune adjustment with the two bus (family) strengths kfb, kd of the regular periods
+use, period=RING;
+match, sequence=RING;
+ vary, name=kfb, step=1e-6;  vary, name=kd, step=1e-6;
+ global, sequence=RING, q1=10.43, q2=9.40;
+ lmdif, calls=5000, tolerance=1e-14;
+endmatch;
+
+! 3b. chromaticity correction with the sextupole families
+use, period=RING;
+match, sequence=RING;
+ vary, name=ksf, step=1e-4;  vary, name=ksd, step=1e-4;
+ global, sequence=RING, dq1=0, dq2=0;
+ lmdif, calls=5000, tolerance=1e-14;
+endmatch;
+
+!=================== 4. final result & verification ===================
+use, period=RING;
+select, flag=twiss, clear;
+select, flag=twiss, column=name, keyword, s, l, betx, alfx, mux, bety, alfy, muy, dx, dpx, angle, k1l, k2l;
+twiss, table=twiss, file="booster_replacement.tfs";
+
+gam_ext = beam->gamma;
+gt      = table(summ, gammatr);
+alfa    = table(summ, alfa);
+eta_ext = alfa - 1/gam_ext^2;
+gam_inj = (pmass+ek_inj)/pmass;
+eta_inj = alfa - 1/gam_inj^2;
+
+printf, text="==================== SUMMARY ====================";
+printf, text="Circumference [m]        = %12.5f", value=table(summ,length);
+printf, text="Tunes Qx, Qy             = %8.4f %8.4f", value={table(summ,q1), table(summ,q2)};
+printf, text="Chromaticity dQx,dQy     = %8.4f %8.4f", value={table(summ,dq1), table(summ,dq2)};
+printf, text="Beta max x,y [m]         = %8.3f %8.3f", value={table(summ,betxmax), table(summ,betymax)};
+printf, text="Dispersion max [m]       = %8.3f", value=table(summ,dxmax);
+printf, text="gamma_t                  = %8.3f  (gamma at 0.8 GeV = %6.3f, at 8 GeV = %6.3f)", value={gt, gam_inj, gam_ext};
+printf, text="slip factor eta inj, ext = %9.5f %9.5f  (both negative: below transition)", value={eta_inj, eta_ext};
+printf, text="--- magnets at 8 GeV (Brho = %7.3f T.m; at 0.8 GeV = %7.3f T.m) ---", value={brho_ext, brho_inj};
+printf, text="Dipole: L = %5.2f m, angle = %7.5f rad, rho = %7.3f m, B(8 GeV) = %6.4f T, B(0.8 GeV) = %6.4f T", value={ld, twopi/(2*Np), ld/(twopi/(2*Np)), brho_ext*(twopi/(2*Np))/ld, brho_inj*(twopi/(2*Np))/ld};
+printf, text="Quad  KFS=%7.4f KFB=%7.4f KD=%7.4f 1/m^2 -> G = %6.2f %6.2f %6.2f T/m", value={kfs, kfb, kd, kfs*brho_ext, kfb*brho_ext, abs(kd)*brho_ext};
+printf, text="Inj. insertion quads [1/m^2]: qa=%7.4f qs0=%7.4f qb=%7.4f hqfb1=%7.4f qi1=%7.4f qsi=%7.4f qi2=%7.4f hqfb2=%7.4f qc=%7.4f qs3=%7.4f qe=%7.4f", value={kqa,kqs0,kqb,kfb1,kqi1,kqsi,kqi2,kfb2,kqc,kqs3,kqe};
+printf, text="Sextupole  K2 SF = %8.4f  SD = %8.4f 1/m^3 -> B'' = %7.1f %7.1f T/m^2", value={ksf, ksd, ksf*brho_ext, ksd*brho_ext};
+printf, text="Injection straight free drift [m] = %6.3f", value=linj;
+printf, text="Free slot between packages [m]   = %6.3f (cavity %5.2f m, %5.3f m clearance each end)", value={lin, lcav, gcv};
+printf, text="Min gaps [m]: quad-quad %5.2f  dipole-quad %5.2f  quad-package %5.2f  cavity-package %5.3f", value={gdd, g2, gqs, gcv};
+printf, text="RF: 24 cavities x 55 kV = %5.3f MV installed (%5.3f MV with one cavity out)", value={24*0.055, 23*0.055};
+printf, text="=================================================";
+
+! Full thin/thick sequence for downstream use
+save, sequence=RING, file="booster_replacement_seq.madx";
+
+stop;
