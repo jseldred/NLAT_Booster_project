@@ -1,0 +1,641 @@
+---
+topic: rf_acceleration_and_ramp
+scope: RF for acceleration from 0.8 to 8 GeV at 20 Hz or more; ramp rate vs RF voltage, sinusoidal and dual-harmonic ramps, synchronous phase and bucket area, harmonic number and frequency sweep, cavity technologies, beam loading, RF straight-section length.
+sources: [booster_1973/01_p001-053, booster_1973/02_p054-097, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/13_ch10b_parameter_list, nagaitsev_lebdev_rcs, eldred_valishev_rcs, tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, alpha_c_tutorial, chou_rcs, padidar_lattice_optimization]
+updated: 2026-12-08
+---
+
+# RF acceleration and ramp
+
+## What this page covers
+
+This page gives what a lattice designer needs to size the RF system of a 474.2 m, 0.8 to 8 GeV (kinetic) proton rapid-cycling synchrotron at 20 Hz or more, and to reserve straight-section length for it (requirements 5 and 7 of master_prompt.txt):
+
+- the relation between magnet ramp and energy gain per turn, with the derivation and the 20 Hz worked example (738 kV peak for a sinusoidal ramp);
+- the RF voltage needed for a given synchronous phase, the bucket area, the synchrotron frequency;
+- the effect of a dual-harmonic (fundamental plus 12.5 % second harmonic) magnet ramp, and second-harmonic RF for bunch flattening;
+- the harmonic number h = 84 and the frequency sweep 44.705 to 52.812 MHz;
+- RF programs of reference machines, including the full J-PARC RCS program table;
+- cavity technologies (ferrite parallel-biased, perpendicular-biased garnet/YAG, magnetic alloy) with voltage, length, gradient, frequency range and power;
+- beam-loading formulas and Robinson limits;
+- the straight-section length the RF takes in each reference design, and cavity counts and lengths for the 474.2 m ring at 20 Hz.
+
+Neighbouring pages (by file name):
+- `existing_booster_rf_injection_extraction.md`: the present Booster RF hardware and operation in full.
+- `instabilities_and_impedance.md`: coupled-bunch and single-bunch instabilities, impedance budgets, HOM damping. Beam-loading formulas and limits are also given here.
+- `magnets_rapid_cycling.md`: resonant power supplies, dB/dt limits, eddy currents, the dual-harmonic supply hardware.
+- `space_charge_apertures_and_beam_parameters.md`: bunching factor, longitudinal emittance needs, apertures (including cavity bore).
+- `transition_energy_and_momentum_compaction.md`, `transition_free_lattices.md`: slip factor and γt, which enter the bucket area.
+- `booster_tunnel_and_footprint.md`: tunnel width and height that the cavities and power amplifiers must fit in.
+- `vacuum_chambers_and_component_spacing.md`: flange and bellows spacing between cavities and magnets.
+- `extraction_and_downstream_requirements.md`: 53 MHz bucket-to-bucket transfer to the Recycler and Main Injector, slip-stacking.
+- `reference_lattices.md`, `machine_parameter_survey.md`: full parameter lists of the machines quoted here.
+
+## Conventions and notation
+
+- Energies: T is kinetic energy (GeV), E = T + m total energy, m = 0.93827208816 GeV the proton mass, p momentum in GeV/c, γ = E/m, β = p/E. "0.8 to 8 GeV" means kinetic.
+- Rigidity: Bρ [T m] = p [GeV/c] / 0.299792458.
+- C = 474.2 m circumference, R = C/2π = 75.47 m mean radius, ρ bending radius in the dipoles.
+- V is the RF voltage amplitude summed over all cavities of one harmonic system (per turn). For protons the energy gain per turn in eV equals V sin φs in volts; this page writes it in keV or kV interchangeably.
+- Synchronous phase φs in the **sine convention**: φs = 0 is no acceleration, the energy gain per turn is eV sin φs, and below transition the stable phase is 0 < φs < 90°. J-PARC [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 156], PD2 [protondriver2_2002/02_ch04_beam_dynamics p. 52], the PD2 Main Injector chapters [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161] and the 1973 Booster report [booster_1973/02_p054-097 p. 88] use this convention. The 1973 report gives φs above 90° after transition (111° to 126°), which is the same convention extended past transition.
+- Slip factor η = 1/γt² − 1/γ² (negative below transition). PD2 lists η from −0.3668 to −0.0058 for 0.6 to 8 GeV with γt = 13.82 [protondriver2_2002/02_ch04_beam_dynamics p. 48], and J-PARC lists −0.479/−0.058 for the RCS [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 587]; both match this sign. The alpha_c tutorial is not consistent in sign between its sections [alpha_c_tutorial p. 26-27], and Nagaitsev and Lebedev do not state their sign [nagaitsev_lebdev_rcs p. 13]. Formulas below use |η| where the sign does not matter.
+- h harmonic number, f_rf = h f_rev = h β c / C, f_rev revolution frequency, f_rep magnet repetition rate (Hz).
+- Bucket area and longitudinal emittance in eV s.
+- Cavity shunt impedance R in the "circuit" convention P = V²/(2R) for the power dissipated at gap voltage amplitude V, as in J-PARC [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 168-169] and PD2 MI [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 162]. Other sources give a shunt impedance without stating the convention; they are quoted as printed.
+- Y = I_b/I_0 is the beam-loading parameter, with I_b the RF (fundamental Fourier) component of the beam current and I_0 = V/R.
+
+## Short answers for the designer
+
+1. Energy gain per turn = C × dp/dt (p in eV/c, independent of β): eV sin φs = C ṗ = e C ρ dB/dt = 2π R ρ e dB/dt [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 156; tang_ring_design p. 6]. It depends on circumference and momentum swing, not on the lattice.
+2. Sinusoidal ramp 0.8 to 8 GeV at 20 Hz in 474.2 m: peak energy gain 738 keV/turn at mid-ramp (12.5 ms after injection). PIP-II CDR prints 738 kV for the same case [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73]; arithmetic verified below.
+3. Scaling: peak energy gain per turn = π f_rep C Δp = 36.9 keV per Hz of repetition rate (15 Hz: 553 keV; 25 Hz: 922 keV; 30 Hz: 1107 keV) (Note, below).
+4. Rise time of a pure sine is 1/(2 f_rep): 25 ms at 20 Hz.
+5. RF voltage V = (energy gain per turn) / sin φs. Usual upper limit φs ≈ 45° [tang_ring_design p. 16]; J-PARC RCS peaks at 44.4° [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157]; PD2 uses 38° for the sine ramp [protondriver2_2002/02_ch04_beam_dynamics p. 52]. At 20 Hz: V ≥ 1.04 MV (45°), 1.20 MV (38°), 1.48 MV (30°).
+6. The PIP-II Booster (same ring, 0.8 to 8 GeV, 20 Hz) uses 1.2 MV from 22 ferrite cavities [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52, 64; bar_rf_booster_tunnel p. 16]; Eldred and Valishev: the Booster at 20 Hz needs at least 1.2 MV, an RCS with beam loading up to 2 MV [eldred_valishev_rcs p. 17].
+7. A 12.5 % second harmonic in the magnet ramp lowers peak dp/dt and peak RF power by about 25 % [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 231-232; protondriver2_2002/03_ch05_technical_systems p. 55]. At 20 Hz and the same field swing: peak energy gain 538 keV/turn instead of 738, rise time 28.6 ms instead of 25 ms, reset slope 21 % steeper (Note, below). Tang says such ramps were proposed but never built [tang_ring_design p. 16].
+8. h = 84 (Main Injector h = 588 = 7 × 84, C_MI/7 = 474.2 m): f_rf sweeps 44.705 MHz at 0.8 GeV to 52.812 MHz at 8 GeV, +18.1 % [bar_rf_booster_tunnel p. 10; booster_1973/02_p054-097 p. 85; protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159]. The cavities must tune over this range within the 25 ms rise; peak df/dt ≈ 1090 MHz/s at 20 Hz (Note).
+9. Present Booster cavity: parallel-biased ferrite, two gaps, 2.35 m flange to flange, about 50 to 60 kV, 2.25 in bore [bar_rf_booster_tunnel p. 5-6; eldred_valishev_rcs p. 17-18]. That is about 23 to 27 kV/m of cavity length.
+10. Perpendicular-biased (garnet/YAG) tuned cavities give similar voltage in about half the length; four fit in a 6 m insertion [eldred_valishev_rcs p. 17-18]. A 53 MHz perpendicular-biased Recycler cavity is 132.5 cm long [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 182].
+11. Magnetic-alloy (FINEMET) cavities reach 20 to 50 kV/m, but all MA cavities in the sources run at 1 to 3.4 MHz (J-PARC RCS, 1.966 m, 45 kV, Q ≈ 2) [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 576, 581]. No source shows MA cavities at 44 to 53 MHz.
+12. Sizing at 1.2 MV with Booster-type cavities: 22 cavities, 51.7 m of cavity; with 2.35 m cavities packed three per ≥ 7.05 m drift (PD2 rule) this needs 8 drifts [protondriver2_2002/01_ch01-03_layout_optics p. 24]. With perpendicular-biased cavities at 60 kV: 20 cavities in 5 insertions of 6 m (30 m) (Note).
+13. PD2 (same ring, 0.6 to 8 GeV, 15 Hz) required at least 21 Booster cavities, 49.35 m of drift, in two 75.44 m zero-dispersion straights [protondriver2_2002/01_ch01-03_layout_optics p. 14, 24].
+14. Put the cavities in zero-dispersion straights (avoids synchro-betatron coupling) [protondriver2_2002/01_ch01-03_layout_optics p. 12, 23; nagaitsev_lebdev_rcs p. 3]; keep RF straights uninterrupted [tang_ring_design p. 5]; there is no room for correctors in cells with RF [protondriver2_2002/01_ch01-03_layout_optics p. 35].
+15. Peak beam power at 20 Hz = N e f_rev × 738 keV: 0.48 MW for 6.5×10¹² protons, 1.84 MW for 2.5×10¹³ (Note). PD2 gives 1.42 MW for 2.5×10¹³ at 15 Hz [protondriver2_2002/03_ch05_technical_systems p. 55].
+16. Beam loading: detune by tan ψ = Y cos φs; generator current I_g = I_0 + I_b sin φs [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 168-169]. Without fast feedback the Robinson limit with this detuning is equivalent to Y sin φs < 1, i.e. beam power per cavity below the real load power per cavity (Note, derived from the printed criteria).
+17. The beam-induced voltage on resonance exceeds the required RF voltage by about 2 to 2.6 at the voltage maximum and by 30 to 50 at the end of the cycle (PIP-II Booster, Nagaitsev-Lebedev RCS) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66; nagaitsev_lebdev_rcs p. 12]: beam-loading compensation (feedback and feedforward) is needed [bar_rf_booster_tunnel p. 16; jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 170].
+18. Bucket area: A_b = α(Γ) [8R/(hc)] √(2 E_s V/(π h |η|)), with α the moving-bucket factor (0.264 at φs = 34.5°, 0.222 at 39°) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161]. The bucket area must stay above the beam emittance (J-PARC momentum filling factor 0.7) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 156] and increase monotonically [wei_ring_design/01_p001-028 p. 16].
+19. Beam emittance to hold: PD2 0.07 to 0.10 eV s (95 %) [protondriver2_2002/02_ch04_beam_dynamics p. 52]; PIP-II slip-stacking needs 97 % of each bunch within 0.10 eV s [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]. At mid-ramp with 1.2 MV and φs = 38° the bucket is about 0.23 eV s for γt = 13.82 (Note).
+20. Second-harmonic RF (bunch flattening against space charge) needs its own voltage and space: J-PARC 210 to 225 kV on 450 kV [jparc_tdr/13_ch10b_parameter_list p. 756, 777-780]; Nagaitsev-Lebedev 0.7 MV in 10 cavities on 1.6 MV [nagaitsev_lebdev_rcs p. 13]. Tang: reserve space for it [tang_ring_design p. 4].
+21. Spares: design so that the nominal voltage is reached with 2 of 16 fundamental cavities off (12.5 % margin) [nagaitsev_lebdev_rcs p. 12].
+22. Cavity aperture: present Booster 2.25 in (5.7 cm); PD2 asks 5 in; new Booster-type design 3.25 in; 53 MHz designs up to 8.255 cm exist [bar_rf_booster_tunnel p. 5-6; protondriver2_2002/01_ch01-03_layout_optics p. 12-13; eldred_valishev_rcs p. 18].
+
+## Kinematics of the 0.8 to 8 GeV, 474.2 m ring
+
+Note (not in source): computed with m = 0.93827208816 GeV, C = 474.2 m, c = 2.99792458×10⁸ m/s, h = 84. f_rev = βc/C, f_rf = h f_rev, Bρ = p/0.299792458.
+
+| T (GeV) | γ | β | p (GeV/c) | Bρ (T m) | f_rev (MHz) | T_rev (µs) | f_rf, h = 84 (MHz) |
+|---|---|---|---|---|---|---|---|
+| 0.2 | 1.21316 | 0.566160 | 0.64444 | 2.1496 | 0.357930 | 2.79384 | 30.0662 |
+| 0.4 | 1.42632 | 0.713056 | 0.95426 | 3.1831 | 0.450799 | 2.21828 | 37.8671 |
+| 0.6 | 1.63947 | 0.79245 | 1.21899 | 4.0661 | 0.50099 | 1.99604 | 42.083 |
+| **0.8** | 1.85263 | 0.841811 | 1.46330 | 4.8810 | 0.532198 | 1.87900 | **44.7047** |
+| 1.0 | 2.06579 | 0.875026 | 1.69604 | 5.6574 | 0.553197 | 1.80767 | 46.4686 |
+| 2 | 3.13158 | 0.947644 | 2.78444 | 9.2879 | 0.599107 | 1.66915 | 50.3250 |
+| 3 | 4.19737 | 0.971205 | 3.82487 | 12.7584 | 0.614003 | 1.62866 | 51.5762 |
+| 4 | 5.26316 | 0.981784 | 4.84832 | 16.1722 | 0.620691 | 1.61111 | 52.1380 |
+| 5 | 6.32894 | 0.987438 | 5.86368 | 19.5591 | 0.624265 | 1.60188 | 52.4383 |
+| 6 | 7.39473 | 0.990814 | 6.87454 | 22.9310 | 0.626399 | 1.59643 | 52.6175 |
+| 7 | 8.46052 | 0.992990 | 7.88263 | 26.2936 | 0.627775 | 1.59293 | 52.7331 |
+| **8** | 9.52631 | 0.994475 | 8.88889 | 29.6501 | 0.628714 | 1.59055 | **52.8120** |
+
+Rows 0.2, 0.4 and 0.6 GeV are the injection energies of the 1973 Booster, the present Booster before PIP-II, and PD2. Momentum swing for 0.8 to 8 GeV: Δp = 8.88889 − 1.46330 = 7.42559 GeV/c; mean p̄ = 5.17609 GeV/c; Δ(Bρ) = 24.769 T m.
+
+Checks against the sources: 30.067 to 52.812 MHz for the 1973 Booster (0.2 GeV, h = 84) [booster_1973/02_p054-097 p. 85] (the text on p. 73 says 30.3 MHz); 44.705 MHz at 800 MeV and a 22.37 ns bucket length [bar_rf_booster_tunnel p. 10]; 44.7/52.8 MHz in PIP-II Table 2.13 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 37.77 to 37.86 MHz at 400 MeV injection in the present Booster [booster_rookie_book/01_p001-046 p. 26, 30]; 42.0828 MHz at 0.6 GeV in PD2 Table 5.1.1 [protondriver2_2002/03_ch05_technical_systems p. 55]. PD2 Table 5.1.1 prints 52.52 MHz at 8 GeV; Note (not in source): h βc/C at 8 GeV is 52.81 MHz, and the PD2 23 ms working point is already at 52.48 MHz [protondriver2_2002/03_ch05_technical_systems p. 57], so 52.52 is probably a misprint for 52.81.
+
+## Energy gain per turn from the ramp
+
+### Derivation
+
+The momentum of the synchronous particle follows the dipole field: p = e B ρ (p [GeV/c] = 0.299792458 B[T] ρ[m]). The energy changes at the rate dE/dt = v dp/dt (from E² = p²c² + m²c⁴, dE/dp = pc²/E = v). One turn takes T_rev = C/v. The energy gain per turn is therefore
+
+  ΔE_turn = (dE/dt) T_rev = v (dp/dt) C / v = C dp/dt,
+
+with p in eV/c and dp/dt in eV/c per second. In practical units, with ṗ in GeV/c per second:
+
+  ΔE_turn [GeV] = (C[m] / c[m/s]) × ṗ[GeV/c per s] = C[m] × ṗ / 2.99792458×10⁸.
+
+The velocity cancels: the energy gain per turn needed for a given ramp does not depend on β. This energy is supplied by the RF at the synchronous phase:
+
+  e V sin φs = C ṗ = e C ρ dB/dt = 2π R ρ e dB/dt.
+
+J-PARC prints V_rf sin φs = 2π ρ R dB(t)/dt, with V_rf summed over all cavities [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 156]; Tang gives the same, V sin φs = 2π R ρ Ḃ (his Eq. 1) [tang_ring_design p. 6]. Tang adds that a shorter circumference lowers the RF voltage [tang_ring_design p. 6], and Eldred and Valishev that at fixed ramp rate, with energy rising with circumference, the required RF rises quadratically with circumference [eldred_valishev_rcs p. 11].
+
+Note (not in source): consequence for the lattice. Only C and the momentum swing enter. Bend radius, dipole field and lattice type do not change the energy gain per turn; they change dB/dt (= ṗ/(0.2998 ρ)), which matters for the magnets (`magnets_rapid_cycling.md`), not for the RF voltage.
+
+### Sinusoidal (biased sine) ramp
+
+A resonant power supply gives a biased sine. The 1973 Booster magnet current is i = 548 − 475 cos(2π 15 t) A (74 to 1023 A) [booster_1973/01_p001-053 p. 43]; Tang gives Ḃ = 2π f B₀ sin(...) [tang_ring_design p. 16]. Write
+
+  p(t) = p̄ − (Δp/2) cos(2π f_rep t),  t = 0 at injection (minimum field).
+
+Then ṗ(t) = π f_rep Δp sin(2π f_rep t), maximum at t = 1/(4 f_rep) (mid-ramp, p = p̄):
+
+  ṗ_max = π f_rep Δp,  ΔE_turn,max = π f_rep C Δp / c = 2π² R f_rep e ρ ΔB = π f_rep C e Δ(Bρ).
+
+The rise time (injection to extraction) is 1/(2 f_rep); the other half of the period is the reset.
+
+### Worked example: 20 Hz, 0.8 to 8 GeV, 474.2 m
+
+Note (not in source):
+- Δp = 8.88889 − 1.46330 = 7.42559 GeV/c.
+- ṗ_max = π × 20 s⁻¹ × 7.42559 GeV/c = 466.56 GeV/c per s.
+- C/c = 474.2 m / 2.99792458×10⁸ m/s = 1.58176×10⁻⁶ s.
+- ΔE_turn,max = 466.56 GeV/s × 1.58176×10⁻⁶ s = 7.3799×10⁻⁴ GeV = **738.0 keV per turn**.
+- Same number from rigidity: (ρ dB/dt)_max = 2π f × Δ(Bρ)/2 = 2π × 20 × 12.385 T m = 1556.3 T m/s; × C = 474.2 m gives 7.380×10⁵ V = 0.738 MV.
+- This equals the value printed in the PIP-II CDR, "maximum accelerating voltage 738 kV/turn at mid-cycle for 20 Hz" [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73].
+- Peak beam power: f_rev at p̄ = 5.176 GeV/c (β = 0.98396) is 0.6221 MHz; P_b = N e f_rev ΔE_turn = 6.5×10¹² × 1.602×10⁻¹⁹ C × 0.6221×10⁶ s⁻¹ × 7.380×10⁵ V = 478 kW (PIP-II intensity); 1.84 MW for 2.5×10¹³ (PD2 intensity). DC beam current at mid-ramp: 0.648 A and 2.49 A.
+
+### Peak energy gain versus repetition rate
+
+Note (not in source): pure sine, 0.8 to 8 GeV, C = 474.2 m. V for given φs is ΔE_turn,max / sin φs.
+
+| f_rep (Hz) | rise time (ms) | ṗ_max (GeV/c per s) | ΔE_turn,max (keV) | V at φs = 45° (MV) | V at 38° (MV) | V at 30° (MV) |
+|---|---|---|---|---|---|---|
+| 15 | 33.33 | 349.92 | 553.5 | 0.783 | 0.899 | 1.107 |
+| **20** | **25.00** | **466.56** | **738.0** | **1.044** | **1.199** | **1.476** |
+| 25 | 20.00 | 583.20 | 922.5 | 1.305 | 1.498 | 1.845 |
+| 30 | 16.67 | 699.85 | 1107.0 | 1.566 | 1.798 | 2.214 |
+
+A linear ramp over the same 25 ms rise would need 7.42559 GeV/c / 0.025 s = 297.0 GeV/s, i.e. 469.8 keV per turn: the sine needs π/2 times the linear-ramp value at its peak.
+
+### 20 Hz sinusoidal program for the 474.2 m ring
+
+Note (not in source): pure sine, 0.8 to 8 GeV, t from injection. "V needed" is ΔE_turn / sin φs for constant φs; a real program uses a varying φs and a capture voltage at injection (see the J-PARC table below for the shape of a real program).
+
+| t (ms) | T (GeV) | p (GeV/c) | β | f_rf, h = 84 (MHz) | ΔE_turn = V sin φs (keV) | V needed at 45° (kV) | V needed at 38° (kV) |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.800 | 1.463 | 0.84181 | 44.705 | 0 | 0 | 0 |
+| 2.5 | 0.956 | 1.645 | 0.86864 | 46.129 | 228.1 | 323 | 370 |
+| 5.0 | 1.428 | 2.172 | 0.91803 | 48.752 | 433.8 | 613 | 705 |
+| 7.5 | 2.199 | 2.994 | 0.95423 | 50.675 | 597.0 | 844 | 970 |
+| 10.0 | 3.198 | 4.029 | 0.97394 | 51.721 | 701.9 | 993 | 1140 |
+| 12.5 | 4.322 | 5.176 | 0.98396 | 52.254 | 738.0 | 1044 | 1199 |
+| 15.0 | 5.454 | 6.323 | 0.98917 | 52.530 | 701.9 | 993 | 1140 |
+| 17.5 | 6.480 | 7.358 | 0.99197 | 52.679 | 597.0 | 844 | 970 |
+| 20.0 | 7.295 | 8.180 | 0.99349 | 52.759 | 433.8 | 613 | 705 |
+| 22.5 | 7.819 | 8.707 | 0.99424 | 52.800 | 228.1 | 323 | 370 |
+| 25.0 | 8.000 | 8.889 | 0.99448 | 52.812 | 0 | 0 | 0 |
+
+Most of the frequency sweep (44.7 to 51.7 MHz) happens in the first 10 ms, while the energy gain per turn is rising.
+
+### Cross-checks against the sources
+
+- PD2, 0.6 to 8 GeV, 15 Hz: ṗ_max = 361.4 GeV/c per s for the sine ramp (Table 4.2) [protondriver2_2002/02_ch04_beam_dynamics p. 52]. Note (not in source): π × 15 × (8.88889 − 1.21899) = 361.44 GeV/s, giving 571.7 keV per turn; with V = 0.93 MV printed at ṗ_max, sin φs = 0.615, φs = 37.9°, matching the printed 38°. Peak beam power N e f_rev ΔE = 2.5×10¹³ × 1.602×10⁻¹⁹ × 0.6216 MHz × 571.7 kV = 1.42 MW, matching the printed 1.42 MW [protondriver2_2002/03_ch05_technical_systems p. 55].
+- Nagaitsev-Lebedev RCS, 2 to 8 GeV, 553.2 m, 10 Hz: peak accelerating voltage about 0.35 MV (Fig. 7, read from figure, approx.) [nagaitsev_lebdev_rcs p. 12]. Note (not in source): π × 10 × (8.889 − 2.784) GeV/s × 553.2 m / c = 353.9 keV, consistent.
+- J-PARC RCS: the V sin φs column computed from Table 2.2.4.2 reproduces C ρ dB/dt of the field fit B = 0.684 − 0.411 cos(2π 25 t) T exactly (185.2 kV at 5 ms, 262.0 kV at 10 ms) (Note, see the J-PARC section below).
+- 1973 Booster, 0.2 to 8 GeV, 15 Hz: the text says peak 810 kV/turn just before mid-cycle, with constant bucket area and acceleration over 33 ms [booster_1973/02_p054-097 p. 74]; Fig. H-2 shows a peak energy gain of about 0.76 MeV/turn (read from figure, approx.) [booster_1973/02_p054-097 p. 88]. Note (not in source): a pure 15 Hz sine from 0.2 GeV needs π × 15 × (8.88889 − 0.64444) × 1.58176×10⁻⁶ GeV = 614.5 keV. The difference to 0.76 MeV is not explained in the source; 810 kV may be the voltage V rather than V sin φs, and the field waveform may not be a pure sine. Treat 0.76 MeV with caution.
+- PIP-II: in a low-intensity 20 Hz simulation the peak accelerating voltage is about 0.74 MV at about 12 ms with V₀ about 0.85 MV (Fig. 2.61, read from figure, approx.) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65]. Note (not in source): sin φs ≈ 0.74/0.85 = 0.87, φs ≈ 60°, larger than the 45° guideline; the peak voltage in full simulations is 1.18 MV [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64].
+
+## Synchronous phase, bucket area and RF voltage
+
+### Choice of φs and the ratio V / (V sin φs)
+
+- Tang: φs should not exceed about 45° [tang_ring_design p. 16].
+- J-PARC RCS: maximum φs 44.4°, maximum V 450 kV [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157]. Note (not in source): peak V / peak V sin φs = 450 / 262 = 1.72.
+- PD2 Table 4.2: φs = 38° (sine ramp), 42° (minimum-ṗ ramp), 26° (minimum-RF-power ramp) at ṗ_max [protondriver2_2002/02_ch04_beam_dynamics p. 52].
+- PD2 operating points: φs = 14.7° at 5 ms and 29.8° at 23 ms [protondriver2_2002/03_ch05_technical_systems p. 57].
+- PIP-II Booster: 1.2 MV installed for 738 kV peak gain [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52, 73]. Note (not in source): ratio 1.63, sin φs = 0.615 at the peak if the full 1.2 MV were used then.
+- 1973 Booster: φs rises to about 71° before transition (read from figure, approx.) [booster_1973/02_p054-097 p. 88].
+- MI (PD2 Part B): φs = 34.5° at 240 GeV/s, 39° at 300 GeV/s [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161, 170].
+
+A larger φs shrinks the moving bucket (factor α below); a smaller φs needs more voltage. With heavy beam loading the sum of φs and the detuning angle must also stay well below 90° (see Beam loading).
+
+### Bucket area
+
+PD2 (MI chapter) gives the moving-bucket area [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161]:
+
+  A_b = α(Γ) [8R/(hc)] √(2 E_s V / (π h |η|)),
+
+with A_b in eV s when E_s (synchronous total energy) is in eV and V in volts; R mean radius (m); Γ = sin φs; α(Γ) the moving-bucket factor, α = 1 for a stationary bucket, α = 0.264 at φs = 34.5° and 0.222 at 39°.
+
+Note (not in source): this is the same as A_b = (16/ω_rf) √(β² E_s e V/(2π h |η|)) with ω_rf = h β c / R; β cancels.
+
+Nagaitsev and Lebedev give the longitudinal emittance (bucket area) as [nagaitsev_lebdev_rcs p. 14-15]
+
+  ε_L = ∮ p ds = (8 m c C / (π q β)) √(e V₀ γ β² / (2π m c² q η)) Φ(φ₀),
+
+with q the harmonic number, V₀ the first-harmonic voltage, φ₀ the accelerating phase, and form factors fitted to numerical integration:
+- single harmonic: Φ ≈ 1.145 (1 − sin φ₀)/(1 + ½ sin φ₀)²;
+- dual-harmonic flat bottom: Φ ≈ 1.145 (1 − 2φ₀/π)^1.8 / (1 − φ₀⁶/4);
+- dual harmonic with v_c = 0: Φ ≈ 1.145 (1 − 2φ₀/π) as printed.
+The source page notes that the plotted single-harmonic curve starts at 1.0 (not 1.145) and that the third formula is probably misprinted (the curve reaches zero near π/4, as 1.145 (1 − 4φ₀/π) would) [nagaitsev_lebdev_rcs p. 15]. Note (not in source): the single-harmonic Φ divided by its φ₀ = 0 value gives 0.263 at 34.5° and 0.215 at 39°, close to the PD2 α values 0.264 and 0.222.
+
+Note (not in source): examples for the 474.2 m ring, h = 84, R = 75.47 m, 8R/(hc) = 2.397×10⁻⁸ s:
+- Injection, 0.8 GeV, stationary bucket, V = 200 kV: η = 1/13.82² − 1/1.85263² = −0.2861 (PD2 γt) gives A_b = 0.073 eV s; with the present Booster γt = 5.45 (η = −0.2577) A_b = 0.077 eV s. The BAR talk quotes 0.074 eV s for 0.2 MV at h = 86 [bar_rf_booster_tunnel p. 7], consistent.
+- Mid-ramp, p = 5.176 GeV/c (E = 5.260 GeV, γ = 5.607), γt = 13.82 (η = −0.02658), V = 1.2 MV: stationary area 1.017 eV s; with α ≈ 0.231 at φs = 38° (interpolated between the PD2 values) A_b ≈ 0.235 eV s.
+- For a transition-free lattice with imaginary γt, |η| is larger and the bucket smaller at the same V; recompute with the lattice's α_c (`transition_free_lattices.md`).
+
+Requirements on the bucket from the sources:
+- J-PARC: momentum filling factor 0.7 (bucket height at least 1.43 times the beam momentum spread), Δp/p within ±1 % (transverse dynamic aperture) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 156]; RCS longitudinal emittance 3.54 eV s [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157].
+- 1973 Booster: constant bucket area during acceleration [booster_1973/02_p054-097 p. 74]. Wei: the bucket area must increase monotonically [wei_ring_design/01_p001-028 p. 16].
+- PD2: ε95 = 0.07 eV s (sine), 0.10 (minimum ṗ), 0.08 (minimum RF power); bucket 0.1 to 0.93 eV s over the cycle (Fig. 5.1.2) [protondriver2_2002/02_ch04_beam_dynamics p. 52; protondriver2_2002/03_ch05_technical_systems p. 56]. A 90 kV PD2 bucket (0.78 eV s) matches into a 1 MV MI bucket [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 153; protondriver2_2002/02_ch04_beam_dynamics p. 53].
+- PIP-II: 97 % of each Booster bunch inside a 0.10 eV s contour (±4.2 ns, ±8.0 MeV) of the 140 kV Recycler slip-stacking bucket [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]. MI longitudinal acceptance 0.5 eV s specified, about 0.4 eV s in practice [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 154].
+- Present Booster momentum acceptance about 4.5 MeV at 800 MeV [bar_rf_booster_tunnel p. 12].
+- Nagaitsev-Lebedev RCS: ε_L95 = 0.35 eV s held through the cycle, bucket 0.38 to 0.70 eV s (Fig. 7, read from figure, approx.) [nagaitsev_lebdev_rcs p. 12].
+
+### Synchrotron frequency
+
+Ω_s² = ω_rev² h η e V cos φs / (2π β c p) [alpha_c_tutorial p. 27] (stable when η cos φs < 0 in the source's convention; use |η| for magnitude). Nagaitsev-Lebedev write Ω_s0 = ω₀ √(e V₀ q η/(2π m c² γ β²)) [nagaitsev_lebdev_rcs p. 13]. Dual-harmonic RF raises the synchrotron frequency spread; Wei quotes up to 1.2 times the single-harmonic value [wei_ring_design/01_p001-028 p. 16-17].
+
+Note (not in source): at 0.8 GeV, γt = 13.82, φs = 0: ν_s = √(h|η|V/(2π β² E)) = 0.025 at 200 kV and 0.056 at 1 MV (f_s = 13 kHz and 30 kHz). PD2 quotes ν_s ≈ 0.06 at low energy [protondriver2_2002/01_ch01-03_layout_optics p. 23]. J-PARC RCS f_s goes up to about 5.5 kHz [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 167].
+
+### Capture and injection
+
+- PIP-II injects about 300 turns into a non-zero RF voltage (no adiabatic capture); the smaller slip factor at 800 MeV makes the bunching time long, and lets the peak RF voltage stay at the PIP value even at 20 Hz [pip2_cdr/01_ch1-2.1_goals_linac p. 7; pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64].
+- 1973 Booster: capture at 100 kV/turn raised in 16 steps over 150 µs (to pass through multipactor) [booster_1973/02_p054-097 p. 74].
+- PD2: the capture voltage has no safety margin in the first 5 ms [protondriver2_2002/02_ch04_beam_dynamics p. 51].
+- ISIS capture loss is about 7 % [tang_ring_design p. 15].
+- Space charge reduces the effective voltage: J-PARC's RAMA adds V_spc = −(R g₀/(ε γ²)) dλ/dz to the program [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157]; in SNS the longitudinal space-charge voltage is 15 kV against 60 kV RF [wei_ring_design/02_p026-050 p. 33]. Inductive inserts (ferrite) can cancel it (PSR, Booster) [protondriver2_2002/03_ch05_technical_systems p. 59-61]; in PD2 they bring the loss to 0.0 % for all three ramps [protondriver2_2002/02_ch04_beam_dynamics p. 52].
+
+## Dual-harmonic magnet ramp
+
+### PD2 waveform and the claimed gain
+
+PD2 proposes a dual-resonance supply: 15 Hz plus 12.5 % of a 30 Hz component [protondriver2_2002/01_ch01-03_layout_optics p. 13; protondriver2_2002/03_ch05_technical_systems p. 55, 63]:
+
+  B(t) = B₀ − B₁ cos(ωt + φ) + 0.125 B₁ sin(2ωt + 2φ),  B₀ = 0.853 T, B₁ = 0.629 T.
+
+Claims: 25 % lower maximum dB/dt and hence 25 % lower peak RF power [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 231-232]; peak RF beam power 1.42 MW for a pure sine against 1.06 MW with the second harmonic; the second harmonic adds about 5 ms to the acceleration time [protondriver2_2002/03_ch05_technical_systems p. 55]. Fig. 4.8 shows the second-harmonic ramps ending at about 37.5 ms instead of 33.3 ms [protondriver2_2002/02_ch04_beam_dynamics p. 52]. Fig. 5.1.2: ring voltage about 990 kV from 1.5 to 3.5 ms, V sin φs flat at about 410 kV from 10 to 22.5 ms (read from figure, approx.) [protondriver2_2002/03_ch05_technical_systems p. 56]. Power supply: dc 3000 A, ac 15 Hz 2200 A, ac 30 Hz 280 A, 22 cells, 0.535 H [protondriver2_2002/03_ch05_technical_systems p. 77]. An E4R test (choke plus capacitor added to the 15 Hz supply) was part of the R&D plan [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 231-232].
+
+Note (not in source): the PD2 field evaluates to B_min = 0.2057 T, B_max = 1.5003 T, rise 38.1 ms, fall 28.5 ms, max dB/dt +44.5 T/s on the rise and −74.1 T/s on the reset. A pure sine with the same swing has ±61.0 T/s, so the rising slope is 0.729 of the sine value.
+
+PD2 Table 4.2 (0.6 to 8 GeV, 15 Hz, 2.5×10¹³) [protondriver2_2002/02_ch04_beam_dynamics p. 52]:
+
+| ramp | ṗ_max (GeV/c per s) | V at ṗ_max (MV) | φs | peak RF power (MW) | ε95 (eV s) | ε rms (eV s) | loss |
+|---|---|---|---|---|---|---|---|
+| sine | 361.4 | 0.93 | 38° | 1.4 | 0.07 | 0.0078 | < 0.1 % |
+| minimum ṗ | 329.9 | 0.78 | 42° | 1.3 | 0.10 | 0.0077 | 0.0 % |
+| minimum RF power | 278.8 | 0.99 | 26° | 1.1 | 0.08 | 0.0107 | 0.6 % |
+
+All three give 0.0 % loss with an inductive insert. The two second-harmonic ramps differ in the phase of the second harmonic (the source page does not give the exact phasings). Note (not in source): ratios to the sine: 0.913 (minimum ṗ) and 0.771 (minimum RF power).
+
+### The same at 20 Hz for 0.8 to 8 GeV
+
+Note (not in source): p(t) = a − b cos θ + 0.125 b sin 2θ with θ = 2π f t, a and b chosen so that p goes from 1.46330 to 8.88889 GeV/c (b = 3.6076 GeV/c, against 3.7128 for the pure sine). Phasing as in PD2 (slow rise, fast reset).
+
+| f_rep (Hz) | ramp | rise time (ms) | reset time (ms) | ṗ_max on rise (GeV/c per s) | ΔE_turn,max (keV) | ṗ on reset (GeV/c per s) |
+|---|---|---|---|---|---|---|
+| 15 | sine | 33.33 | 33.33 | 349.9 | 553.5 | −349.9 |
+| 15 | sine + 12.5 % | 38.14 | 28.53 | 255.0 | 403.4 | −425.0 |
+| 20 | sine | 25.00 | 25.00 | 466.6 | 738.0 | −466.6 |
+| 20 | sine + 12.5 % | 28.61 | 21.39 | 340.0 | 537.8 | −566.7 |
+| 25 | sine | 20.00 | 20.00 | 583.2 | 922.5 | −583.2 |
+| 25 | sine + 12.5 % | 22.89 | 17.11 | 425.0 | 672.3 | −708.3 |
+
+20 Hz program with the 12.5 % second harmonic (Note (not in source)):
+
+| t (ms) | T (GeV) | f_rf (MHz) | ΔE_turn (keV) | V at 45° (kV) | V at 38° (kV) |
+|---|---|---|---|---|---|
+| 0 | 0.800 | 44.705 | 0 | 0 | 0 |
+| 2.5 | 0.969 | 46.237 | 239.2 | 338 | 388 |
+| 5.0 | 1.435 | 48.780 | 404.8 | 572 | 658 |
+| 7.5 | 2.110 | 50.527 | 495.4 | 701 | 805 |
+| 10.0 | 2.895 | 51.490 | 530.5 | 750 | 862 |
+| 12.5 | 3.720 | 52.017 | 537.6 | 760 | 873 |
+| 15.0 | 4.555 | 52.325 | 537.8 | 761 | 874 |
+| 17.5 | 5.394 | 52.519 | 535.5 | 757 | 870 |
+| 20.0 | 6.220 | 52.647 | 516.2 | 730 | 838 |
+| 22.5 | 6.988 | 52.732 | 453.4 | 641 | 736 |
+| 25.0 | 7.607 | 52.784 | 322.3 | 456 | 524 |
+| 27.5 | 7.960 | 52.809 | 113.9 | 161 | 185 |
+| 28.6 | 8.000 | 52.812 | 0 | 0 | 0 |
+
+Effects, summarized (Note (not in source), from the tables):
+- peak energy gain per turn −27 % (738 → 538 keV), so the RF voltage and the number of cavities drop by the same factor at fixed φs (1.20 → 0.87 MV at 38°);
+- the energy gain per turn is nearly flat from 10 to 18 ms (as in PD2 Fig. 5.1.2), so the RF works near its peak voltage for a longer fraction of the cycle (higher average RF power per peak power);
+- rise time +3.6 ms at 20 Hz (+4.8 ms at 15 Hz, matching the "about 5 ms" of PD2): more time for space-charge-dominated low-energy part and longer exposure to it;
+- the reset slope is 21 % steeper (−566.7 against −466.6 GeV/c per s), which raises the peak magnet voltage on the reset (`magnets_rapid_cycling.md`);
+- the repetition rate is unchanged (50 ms period at 20 Hz).
+
+Other sources on dual-harmonic magnet ramps: Tang says dual-harmonic ramps were proposed but are "technically difficult and never built" [tang_ring_design p. 16]; Wei mentions dual-harmonic ramping proposals (IPNS 1995, FNAL Proton Driver 2000) and that resonant supplies give no flat bottom [wei_ring_design/01_p001-028 p. 17]; Eldred and Valishev mention a second harmonic of the magnet ramp to flatten the field during a 2.2 ms injection and at extraction for MI matching [eldred_valishev_rcs p. 17]. Wei lists RCS limits of about 1.2 T and about 50 T/s [wei_ring_design/01_p001-028 p. 21].
+
+Note (not in source): dB/dt for the 474.2 m ring depends on ρ. With B_max = 1.4 T at 8 GeV, ρ = 29.650/1.4 = 21.18 m and the peak dB/dt of a 20 Hz sine is 1556.3/21.18 = 73.5 T/s, above Wei's 50 T/s. This belongs to `magnets_rapid_cycling.md`; it is noted here because the dual-harmonic ramp lowers the rising slope but raises the reset slope.
+
+### Second-harmonic RF (not the magnet ramp)
+
+A second RF system at 2h flattens the bunch to lower the peak line density (space charge); it is separate from the dual-harmonic magnet ramp.
+- Nagaitsev-Lebedev flat-bottom conditions: F(φ, φ₀) = sin φ − sin φ₀ − v_s sin 2(φ − φ₀) − v_c cos 2(φ − φ₀) + v_c, with v_s = cos φ₀/2 and v_c = sin φ₀/4 for a flat bottom; second-harmonic amplitude V₁ = (V₀/4)√(1 + 3cos²φ₀) and accelerating component −(V₀/4) sin φ₀. The second harmonic decelerates with 1/4 of the fundamental's accelerating voltage, so 1/4 of the fundamental's beam power is returned to the second-harmonic system. With v_c = 0 the bucket stays finite only for φ₀ < π/4 [nagaitsev_lebdev_rcs p. 13-14]. Phasing between harmonics must be within about 5° at the fundamental [nagaitsev_lebdev_rcs p. 12]. Their RCS has h = 98/196, 1.6 MV / 0.7 MV maximum in 16/10 cavities [nagaitsev_lebdev_rcs p. 13].
+- PIP-II Booster: second-harmonic phasing must be within 5° [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 67].
+- J-PARC RCS: second harmonic 0.8 V cos φs during the first 6 ms (bunching factor about 0.4 with momentum offset +0.4 to +0.5 %) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 160-163]; second-harmonic voltage 225 kV [jparc_tdr/13_ch10b_parameter_list p. 756] or 210 kV [jparc_tdr/13_ch10b_parameter_list p. 777-780], h = 4 at 2.46 to 3.34 MHz, driven in the same MA cavities (wide band). Eldred and Valishev: J-PARC uses second-harmonic RF at about 1/3 of the main voltage [eldred_valishev_rcs p. 15].
+- J-PARC MR (3 to 50 GeV): optimum capture 140 kV fundamental plus 91 kV second harmonic [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 276]; 3 second-harmonic cavities, 140 kV [jparc_tdr/13_ch10b_parameter_list p. 777-780].
+- Tang: reserve space for second-harmonic cavities [tang_ring_design p. 4]. ISIS upgrade: 6 h = 2 plus 4 h = 4 cavities [tang_ring_design p. 16].
+- PIP-II uses paraphasing (cavities driven in opposing phase pairs) at injection to set a low net voltage; paraphasing raises the wall losses [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 67; booster_rookie_book/01_p001-046 p. 27].
+
+## Harmonic number and frequency sweep
+
+- h = 84 in the 1973 Booster, the present Booster, PIP-II and PD2 [booster_1973/02_p054-097 p. 85; bar_rf_booster_tunnel p. 10; protondriver2_2002/02_ch04_beam_dynamics p. 51]. Reason: the Main Injector is 7 × 474.2 m with h = 588 = 7 × 84 at 52.813 MHz, so a 474.2 m ring at h = 84 transfers bucket to bucket at 53 MHz; six batches fill 504 of 588 MI buckets [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159]. The 1973 Main Ring also ran at 52.813 MHz (h = 1113) [booster_1973/02_p054-097 p. 82]. PD2 fills 82 of 84 buckets [protondriver2_2002/03_ch05_technical_systems p. 55]; the extraction kicker gap is 3 buckets [nagaitsev_lebdev_rcs p. 13].
+- Note (not in source): f_rf = h β c / C. From 0.8 to 8 GeV, β goes from 0.841811 to 0.994475, so f_rf goes from 44.7047 to 52.8120 MHz (ratio 1.1813). From 0.4 GeV it was 37.87 to 52.81 MHz (ratio 1.39), from 0.2 GeV 30.07 to 52.81 (ratio 1.76). Higher injection energy reduces the tuning range the ferrite must cover.
+- Note (not in source): peak df/dt for the 20 Hz sine is 1087 MHz/s at 3.6 ms (T = 1.12 GeV); 815 MHz/s at 15 Hz. df/dt = (h c / C)(m²/E³) ṗ. The 1973 Booster (from 0.2 GeV) had a peak ḟ of about 2800 MHz/s at about 4 ms (Fig. H-9, read from figure, approx.) [booster_1973/02_p054-097 p. 95].
+- Other machines: Nagaitsev-Lebedev h = 98, 50.33 to 52.81 MHz for 2 to 8 GeV in 553.2 m (MI/6) [nagaitsev_lebdev_rcs p. 13]; Chou's 505.294 m RCS lists h = 90 (Note on that source page: 50.6 to 53.1 MHz) [chou_rcs p. 1-2]; J-PARC RCS h = 2, 1.23 to 1.67 MHz [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157]; J-PARC MR h = 9, 1.67 to 1.72 MHz [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 274].
+- J-PARC overview Table 1.3 lists 1.36 to 1.86 MHz for the RCS, which does not fit h = 2 and 348.3 m; the source page attributes it to the pre-2001 design [jparc_tdr/01_ch1_overview_and_contents p. 50].
+- Frequency control: in J-PARC a step of 300 Hz in the frequency program at 5 ms moves the orbit by 2.5 mm [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 587]; synchronization to the MR starts 8 ms before extraction with frequency offset ≤ 100 Hz [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 594]. The present Booster uses a DDS for the frequency program [booster_rookie_book/01_p001-046 p. 26].
+- Slip-stacking in the Recycler needs a frequency separation Δf = h f_RCS (one batch slip per RCS cycle): 1260 Hz at 15 Hz and 1680 Hz at 20 Hz for h = 84; 750 to 1680 Hz is the usable range with second-harmonic RF in the MI [eldred_valishev_rcs p. 8-9; pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 82]. Going to 20 Hz raised the Recycler slip-stacking voltage from 80 to 140 kV [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 82]. This links the repetition rate to downstream RF (`extraction_and_downstream_requirements.md`).
+- Tuning range of cavities: the MI cavities tune only 52.813 to 53.104 MHz (0.55 %) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 171], so MI-type cavities cannot be used for an 18 % sweep. Booster ferrite tuners cover it with bias 800 to 23 600 A-turns and μΔ from 7.2 to 1.5 (1973 numbers for 30 to 53 MHz) [booster_1973/02_p054-097 p. 85-86]. The 53 MHz perpendicular-biased Recycler cavity uses garnet with bias 300 to 2250 gauss changing μ_r from 2.5 to 1.2 [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 182]; whether this covers 44.7 MHz is not stated.
+
+## RF programs of reference machines
+
+### Comparison table
+
+All voltages are ring totals. "Peak gain" is the peak V sin φs. f_rep is the magnet repetition rate.
+
+| machine | T range (GeV) | C (m) | f_rep (Hz) | h | f_rf (MHz) | max V (MV) | peak gain (keV/turn) | max φs | cavities | origin |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Booster 1973 design | 0.2 to 8 | 474.2 | 15 | 84 | 30.07 to 52.81 | 16 × 54 kV = 0.86 (Note) | 760 (fig.), 810 (text) | about 71° before transition | 16 ferrite | [booster_1973/02_p054-097 p. 74, 85-88] |
+| Booster (Rookie Book) | 0.4 to 8 | 474.2 | 15 | 84 | 37.77 to 52.81 | 0.86 | not given | not given | 17 ferrite | [booster_rookie_book/01_p001-046 p. 3, 26, 30] |
+| PIP-II Booster | 0.8 to 8 | 474.2 | 20 | 84 | 44.7 to 52.8 | 1.2 (1.18 used in simulation) | 738 | about 60° (Note, low intensity) | 22 ferrite | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52, 64, 73] |
+| PD2 Proton Driver | 0.6 to 8 | 474.2 | 15 | 84 | 42.08 to 52.81 | 1.05 | 572 sine (Note), about 410 dual (fig.) | 38° sine | 20 modified ferrite (22 for sine) | [protondriver2_2002/02_ch04_beam_dynamics p. 51-52; protondriver2_2002/03_ch05_technical_systems p. 55-57] |
+| Nagaitsev-Lebedev RCS | 2 to 8 | 553.2 | 10 | 98 (+196) | 50.33 to 52.81 | 1.6 installed, 1.2 used (+0.7 at 2h) | about 350 (fig.) | about 41° (fig.) | 16 + 10 | [nagaitsev_lebdev_rcs p. 12-13] |
+| J-PARC RCS | 0.4 to 3 | 348.3 | 25 | 2 (+4) | 1.23 to 1.67 | 0.45 (+0.21 to 0.225 at 2h) | 262 | 44.4° | 11 (+1) MA | [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157-159; jparc_tdr/13_ch10b_parameter_list p. 756] |
+| J-PARC MR | 3 to 50 | 1567.5 | 0.29 | 9 | 1.67 to 1.72 | 0.28 | 133 (Note) | 28.3° | 6 MA (+3 at 2h) | [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 274; jparc_tdr/13_ch10b_parameter_list p. 777-780] |
+| Fermilab MI (PD2 upgrade) | 8 to 120 | 3319.4 | 0.65 | 588 | 52.81 to 53.10 | 4.7 to 5.28 | 2660 to 3320 | 34.5° to 39° | 20 to 22 | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161, 170] |
+
+Note (not in source): scaling each to the 474.2 m, 0.8 to 8 GeV, 20 Hz case only requires ΔE_turn = π f_rep C Δp; the J-PARC and MI numbers transfer only as shapes of programs and as φs and beam-loading practice, not as voltages.
+
+### PIP-II Booster (the present ring at 20 Hz)
+
+- Table 2.13: 20 Hz, 44.7/52.8 MHz, 1.2 MV [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52].
+- 738 kV/turn maximum at mid-cycle for 20 Hz [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73].
+- Peak voltage 1.18 MV in simulations; 1.25 MV available with one cavity off, 22 cavities [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64].
+- Beam-induced voltage about 2 times the needed voltage at maximum, about 30 times at the end of the cycle [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66].
+- Shunt impedance 63 kΩ at 44.7 MHz rising to 160 kΩ at 52.8 MHz (Fig. 2.63) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66].
+- Per cavity (Fig. 2.64, read from figure, approx.): wall loss peak 16 kW, beam power 25 kW, total 37 kW; V₀ 42 to 44 kV [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 67].
+- The RF power transferred to the beam doubles from PIP (higher intensity and faster acceleration), requiring minor PA modifications; the peak RF voltage stays as in PIP because of the lower slip factor at 800 MeV [pip2_cdr/01_ch1-2.1_goals_linac p. 7].
+- Magnet side: 20 Hz by reducing the resonant capacitors from 8.33 to 4.69 mF, +3.9 % power [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 77].
+
+### PD2 working points (0.6 to 8 GeV, 15 Hz, dual-harmonic ramp, 2.5×10¹³)
+
+From PD2 Section 5.1 [protondriver2_2002/03_ch05_technical_systems p. 57]:
+
+| quantity | 5 ms | 23 ms |
+|---|---|---|
+| frequency | about 46 MHz | 52.48 MHz |
+| ring voltage V | 20 × 50 kV effective = 1.0 MV | 836 kV (41.8 kV per cavity) |
+| V sin φs | 253 kV | 415 kV |
+| φs | 14.7° | 29.8° |
+| beam power | 504 kW (25.4 kW per cavity) | 1.039 MW (52 kW per cavity) |
+| cavity shunt impedance R_sh | 33.8 kΩ at 46 MHz | not given |
+| cavity dissipation | 37 kW | not given |
+| power delivered by PA | 188 kW at 61 % efficiency | 198 kW at 62 % |
+| anode dissipation | 120 kW | not given |
+| detuning angle Θ | 34.7° | 31.9° |
+| Robinson stability factor SF | 0.347 | 0.37 |
+| beam dc current / RF image current | 2.25 A / 4.5 A (could induce 152 kV) | not given |
+
+Cavity voltage V_c = 2 V_g sin Δ with gap separation 2Δ = 136° (two gaps); anode step-up ratio 2.6 [protondriver2_2002/03_ch05_technical_systems p. 57].
+
+### J-PARC RCS full RF program (worked example)
+
+J-PARC RCS: 0.4 to 3 GeV, C = 348.3 m, 25 Hz, 20 ms acceleration, 8.3×10¹³ protons per pulse, h = 2, longitudinal emittance 3.54 eV s, α_c = 0.012 [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 157]. Table 2.2.4.2 [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 159], computed with RAMA, Hofmann-Pedersen distribution, voltage including the space-charge correction, filling factor 0.7 except at extraction. Columns as printed: t (ms), T kinetic energy (GeV), B dipole field (T), F RF frequency (MHz), V (kV), φs (deg), Iac (A, close to the fundamental beam current), Pow beam power (MW), Bf bunching factor, Pf momentum filling factor, dp/p (%). Last column is Note (not in source): V sin φs.
+
+| t | T | B | F | V | φs | Iac | Pow | Bf | Pf | dp/p | V sin φs (kV, Note) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.400 | 0.273 | 1.228 | 168.8 | 0.00 | 12.9 | 0.00 | 0.315 | 0.679 | 0.85 | 0.0 |
+| 1 | 0.413 | 0.278 | 1.239 | 274.0 | 8.60 | 13.8 | 0.34 | 0.276 | 0.681 | 0.95 | 41.0 |
+| 2 | 0.451 | 0.293 | 1.270 | 345.3 | 13.56 | 14.5 | 0.69 | 0.255 | 0.682 | 0.98 | 81.0 |
+| 3 | 0.516 | 0.318 | 1.315 | 394.3 | 17.55 | 15.3 | 1.04 | 0.239 | 0.682 | 0.96 | 118.9 |
+| 4 | 0.607 | 0.352 | 1.368 | 425.5 | 21.21 | 16.2 | 1.40 | 0.225 | 0.681 | 0.92 | 153.9 |
+| 5 | 0.726 | 0.394 | 1.422 | 442.9 | 24.72 | 17.1 | 1.76 | 0.212 | 0.680 | 0.88 | 185.2 |
+| 6 | 0.870 | 0.443 | 1.472 | 450.0 | 28.09 | 17.9 | 2.08 | 0.200 | 0.678 | 0.83 | 211.9 |
+| 7 | 1.037 | 0.498 | 1.515 | 449.4 | 31.28 | 18.6 | 2.36 | 0.189 | 0.677 | 0.78 | 233.3 |
+| 8 | 1.222 | 0.557 | 1.551 | 442.9 | 34.23 | 19.2 | 2.58 | 0.179 | 0.675 | 0.74 | 249.1 |
+| 9 | 1.421 | 0.620 | 1.580 | 431.3 | 36.86 | 19.7 | 2.72 | 0.170 | 0.673 | 0.70 | 258.7 |
+| 10 | 1.629 | 0.684 | 1.602 | 415.0 | 39.14 | 20.1 | 2.80 | 0.162 | 0.671 | 0.66 | 262.0 |
+| 11 | 1.839 | 0.748 | 1.620 | 394.0 | 41.04 | 20.4 | 2.79 | 0.155 | 0.669 | 0.63 | 258.7 |
+| 12 | 2.046 | 0.811 | 1.634 | 368.5 | 42.53 | 20.7 | 2.71 | 0.150 | 0.666 | 0.60 | 249.1 |
+| 13 | 2.244 | 0.871 | 1.645 | 338.4 | 43.60 | 20.9 | 2.56 | 0.147 | 0.664 | 0.57 | 233.4 |
+| 14 | 2.428 | 0.926 | 1.653 | 303.9 | 44.21 | 21.0 | 2.34 | 0.145 | 0.661 | 0.55 | 211.9 |
+| 15 | 2.593 | 0.975 | 1.660 | 265.2 | 44.31 | 21.1 | 2.05 | 0.145 | 0.658 | 0.52 | 185.3 |
+| 16 | 2.734 | 1.017 | 1.664 | 222.5 | 43.77 | 21.1 | 1.71 | 0.146 | 0.655 | 0.49 | 153.9 |
+| 17 | 2.848 | 1.050 | 1.668 | 176.4 | 42.40 | 21.1 | 1.32 | 0.151 | 0.652 | 0.46 | 118.9 |
+| 18 | 2.932 | 1.075 | 1.670 | 126.8 | 39.67 | 21.0 | 0.90 | 0.160 | 0.647 | 0.43 | 80.9 |
+| 19 | 2.983 | 1.090 | 1.671 | 73.4 | 33.93 | 20.7 | 0.46 | 0.180 | 0.641 | 0.37 | 41.0 |
+| 20 | 3.000 | 1.095 | 1.672 | 60.0 | 0.00 | 20.7 | 0.00 | 0.179 | 0.361 | 0.38 | 0.0 |
+
+How to read it (Note (not in source)):
+- The field fits B = 0.684 − 0.411 cos(2π 25 t) T; with ρ = 11.65 m and C = 348.3 m, C ρ dB/dt = 185.2 kV at 5 ms and 262.0 kV at 10 ms, identical to the V sin φs column. The program follows ΔE_turn = C ρ Ḃ exactly; it is a sine in time, peaking at mid-ramp (10 ms).
+- V does not follow V sin φs: V peaks early (450 kV at 6 ms) while V sin φs peaks at 10 ms. The early high voltage holds the bucket area during the low-energy part where |η| is large; φs then rises to 44° near 14 to 15 ms, where V is reduced. Peak V / peak V sin φs = 450/262 = 1.72.
+- At injection (0 ms) V = 168.8 kV with φs = 0 (stationary bucket); at extraction V drops to 60 kV to match the bucket to the MR.
+- "Pow" = N e f_rev V sin φs: at 10 ms, 8.3×10¹³ × 1.602×10⁻¹⁹ C × 0.801 MHz = 10.65 A average, × 262 kV = 2.79 MW (printed 2.80 MW) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 159 Note].
+- Transfer to 474.2 m at 20 Hz: the same shape scaled to a peak V sin φs of 738 kV and peak V of about 1.72 × 738 = 1.27 MV, if the same φs pattern is used.
+
+Other J-PARC RCS program facts: second harmonic during the first 6 ms (0.8 V cos φs) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 160-163]; for the μ (short-bunch) mode the voltage is held at 300 kV after 14 ms [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 165].
+
+### J-PARC MR program (slow ramp, for contrast)
+
+3 to 50 GeV, C = 1567.5 m, ρ = 94.4 m, h = 9, constant 280 kV, φs = 28.3° during the ramp (about 1.9 s), beam power 1.51 MW, filling factor at most 0.89, longitudinal emittance 10 eV s [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 273-275]. Note (not in source): 280 kV × sin 28.3° = 132.7 keV per turn, giving Ḃ = 0.90 T/s.
+
+## Cavity technologies
+
+### Types
+
+- **Parallel-biased ferrite (tuned) cavities**: the present Booster type. Tang gives about 10 kV/m for ferrite cavities and about 3 m for a two-gap ferrite cavity of about 24 kV [tang_ring_design p. 16, 20-21]; Wei gives about 10 kV/m at 1 to 20 MHz [wei_ring_design/01_p001-028 p. 17]. Note (not in source): the 53 MHz Booster cavity reaches 50 to 60 kV in 2.25 to 2.35 m, i.e. 21 to 27 kV/m; the 10 kV/m figure refers to lower-frequency ferrite cavities and is pessimistic for 44 to 53 MHz.
+- **Perpendicular-biased (garnet, YAG ferrite) tuned cavities**: similar voltage in about half the length of the Booster cavity; one was being commissioned in the Booster [eldred_valishev_rcs p. 17]. Four fit in a 6 m insertion [eldred_valishev_rcs p. 18]. The PIP-II CDR shows a new 53 MHz Recycler cavity with perpendicular-biased tuner, R/Q ≈ 50 Ω, 132.5 cm overall length, beam-pipe radius 7.62 cm, 30 garnet rings (AL-400, 32 cm OD, 12 cm ID, 1 cm thick), bias 300 to 2250 gauss, μ_r 2.5 to 1.2 [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 182]. PD2 MI chapter: a low-R/Q MI cavity (350 kV, R/Q 25 Ω) with a garnet tuner [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 171-172]. Voltage per cavity of the Recycler design is not given.
+- **Magnetic alloy (MA, FINEMET) cavities, untuned, low Q**: J-PARC. Gradient over 50 kV/m, potentially over 100 kV/m, several times ferrite [jparc_tdr/01_ch1_overview_and_contents p. 50-51]; Tang 20 to 40 kV/m [tang_ring_design p. 16, 20-21]; Wei 50 kV/m in prototypes at BNL and FNAL [wei_ring_design/01_p001-028 p. 17] (Wei's part 2 prints "50 MV/m", a misprint [wei_ring_design/02_p026-050 p. 42]). Q about 2, so no tuning loop is needed over the 1.23 to 3.34 MHz sweep [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 581]; the MR uses cut cores to raise Q to 10 to 20 [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 278]. Cut cores degraded in J-PARC operation [tang_ring_design p. 21].
+
+### Gradients of existing cavities (J-PARC Fig. 3.4.1.2)
+
+Read from figure, approx. [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 576]: J-PARC RCS about 25 kV/m (the table value is 22.9 kV/m); J-PARC MR about 30, upgrade 40; KEK-HGC 42; AGS 16; KEK PS 12 to 14; ISIS about 8; CERN PS/PSB 4 to 6 kV/m. The same source says ISIS RF occupies 60 % of its long straights, J-PARC RCS one third [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 575-576].
+
+### Cavity table (all sources)
+
+| cavity | technology | f range (MHz) | V per cavity (kV) | length (m) | gradient (kV/m) | bore | shunt impedance, Q | power | origin |
+|---|---|---|---|---|---|---|---|---|---|
+| Booster 1973 | ferrite, parallel bias, 2 gaps, 3 tuners × 28 cores | 30.07 to 52.81 | 54 peak (2 gaps), gap field 0.36 MV/m | 2.4 (Table H-I); 2.36 (7 ft 9 in, drawing) | 23 (Note) | 2.25 in | Z₀ 60 Ω, 1300 A RF current, 0.03 J stored | 100 kW tetrode PA (Y567) per cavity; 265 kW peak to beam total; 830 kW peak ferrite loss total | [booster_1973/02_p054-097 p. 85-91] |
+| Booster today (BAR) | ferrite, parallel bias | 44.7 (one tuner) to 52.8 | > 50; 1.2 MV / 22 = 54.5 | 2.35 flange to flange (92.70 in) | 23 (Note) | 2.25 in old, 3.25 in new | Rs 50 kΩ, Q ≈ 500 | PA on top of cavity | [bar_rf_booster_tunnel p. 5-6, 16] |
+| Booster (Eldred-Valishev) | ferrite, parallel bias | 53 MHz class | 60 | 2.25 | 27 (Note) | 5.7 cm full | not given | not given | [eldred_valishev_rcs p. 17-18] |
+| Booster (Rookie Book) | ferrite | 37.77 to 52.81 | 0.86 MV / 17 = 51 (Note) | not given | not given | 2.25 in | not given | 100 kW PA, 30 kV anode supplies | [booster_rookie_book/01_p001-046 p. 3, 6, 26, 30] |
+| PIP-II Booster | ferrite (present cavities) | 44.7 to 52.8 | 42 to 44 (V₀ fig.); 1.2 MV / 22 | as Booster | | as Booster | Rsh 63 kΩ (44.7 MHz) to 160 kΩ (52.8 MHz) | wall 16 kW + beam 25 kW = 37 kW peak per cavity (fig.) | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64-67] |
+| PD2 modified Booster cavity | ferrite, 5 in bore | 42 to 53 | 50 effective (design); 55 to 66 target; 55 run, about 65 max at 52 MHz (tuner breakdown) | 2.35 (from layout chapter) | 21 to 28 (Note) | 5 in | Rsh 33.8 kΩ at 46 MHz | 52 kW beam per cavity at 23 ms; PA 188 to 198 kW | [protondriver2_2002/03_ch05_technical_systems p. 57-58; protondriver2_2002/06_ch17-21_mi_magnets_systems p. 231; protondriver2_2002/01_ch01-03_layout_optics p. 24] |
+| Perpendicular-biased (Eldred-Valishev) | YAG ferrite, perpendicular bias | 53 MHz class | similar to Booster (about 60) | about half of 2.25 (4 per 6 m insertion) | about 40 to 50 (Note) | up to 8.255 cm in 53 MHz designs | not given | not given | [eldred_valishev_rcs p. 17-18] |
+| Recycler 53 MHz (PIP-II) | garnet, perpendicular bias | 53 (range not given) | not given | 1.325 | not given | 7.62 cm radius | R/Q ≈ 50 Ω | not given | [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 182] |
+| Nagaitsev-Lebedev RCS, fundamental | not given | 50.33 to 52.81 | 100 (1.6 MV / 16) | not given | not given | not given | 100 kΩ | not given | [nagaitsev_lebdev_rcs p. 13] |
+| Nagaitsev-Lebedev RCS, 2nd harmonic | not given | 100.66 to 105.62 | 70 (0.7 MV / 10) | not given | not given | not given | 100 kΩ | not given | [nagaitsev_lebdev_rcs p. 13] |
+| J-PARC RCS | MA (FINEMET), 3 gaps, 24 cut cores 80 × 37.5 × 3 cm | 1.23 to 3.34 (h = 2 and 4) | 45 (3 × 15) [p. 581]; 43 [p. 757]; 42 [ch. 1] | 1.966 (Table 3.4.1.2); 2.0 envelope (Table 4.2.1); "500 mm" in Sec. 4.2.2 text | 22.9 (table), about 25 (fig.) | 260 mm pipe | 100 Ω per core, 840 Ω per gap [p. 581] or 700 Ω per gap [p. 757]; 1.4 kΩ per cavity; Q ≈ 2 to 3; R/Q 730 Ω | 2 × TH558 push-pull, 602 kW RF output, 930 kW total, 147 kW per gap; per core 17.5 kW peak / 5 kW average; anode supply 1.2 MW | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 581-584, 603, 606; jparc_tdr/13_ch10b_parameter_list p. 757; jparc_tdr/01_ch1_overview_and_contents p. 50] |
+| J-PARC MR | MA | 1.67 to 1.72 | 46.7 [p. 581]; 47 (60 upgrade) [p. 777-780] | 1.846 | about 25 (Note) | not given | 1.8 kΩ, Q 10 to 20, R/Q 180 Ω | 251 kW beam per cavity | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 581; jparc_tdr/13_ch10b_parameter_list p. 777-780; jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 278] |
+| Fermilab MI (present) | ferrite tuned | 52.813 to 53.104 | 235 to 240 | not given | | not given | R/Q 120 Ω (about 100 in the PD2 feedback chapter), Q 6500 | about 800 kW per station with 2 tubes | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161-170; protondriver2_2002/06_ch17-21_mi_magnets_systems p. 195] |
+| MI low-R/Q (PD2 proposal) | garnet tuner | 52.813 to 53.104 | 350 | not given | | | R/Q 25 Ω | not given | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 171-172] |
+| Generic two-gap ferrite (Tang) | ferrite | low MHz | about 24 | about 3 | about 10 | | | | [tang_ring_design p. 16] |
+
+Additional Booster cavity details: drift tube 140° electrical [booster_1973/02_p054-097 p. 86]; 6720 lb of ferrite in total [booster_1973/02_p054-097 p. 85]; blocking-capacitor parasitic heating limited the rate to 1 Hz until fixed [booster_1973/02_p054-097 p. 77]. PD2: the large-bore (5 in) prototype ran at 55 kV; the end-to-end mode of the double-gap design must be damped [protondriver2_2002/03_ch05_technical_systems p. 58]. Present Booster PA enclosure about 0.77 m tall and cavity plus PA about 1.3 m high (read from figure, approx.) [bar_rf_booster_tunnel p. 6]; relevant to the 10 ft tunnel (`booster_tunnel_and_footprint.md`). J-PARC RCS cavity envelope 2000 × 1200 × 1800 mm, amplifier 1400 × 1400 × 2400 mm [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 606]. Other BAR cavities (for the Booster beam-accumulation scheme): 2.5 MHz cavity about 15 kV, 57 kΩ, Q 150, full CW; barrier cavities 500 V, about 1 m [bar_rf_booster_tunnel p. 7-8].
+
+LLRF: Tang states that an RCS LLRF needs 6 to 7 feedback loops [tang_ring_design p. 21]. J-PARC uses beam-current feedforward per Fourier component [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 170].
+
+## Beam loading
+
+The full instability treatment is in `instabilities_and_impedance.md`; the formulas and limits needed to size the RF are here.
+
+### Steady-state model
+
+Equivalent circuit: the amplifier (tetrode) is a current source I_g, the cavity a parallel L, C, R resonator, the beam a second current source I_b at the gap [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 167]:
+
+  I_T e^{−jφ_L} = −j I_b e^{−jφs} + I_g e^{jφ_g}
+
+(I_T, φ_L total current; I_b, φs beam RF current and synchronous phase; I_g, φ_g generator current and phase). Near resonance
+
+  V e^{jφ_V} = R cos ψ e^{jψ} I_T e^{−jφ_L},  tan ψ = 2Q (f_r − f_rf)/f_r
+
+(R shunt impedance, Q quality factor, f_r cavity resonance, ψ tuning angle) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 168].
+
+With the cavity detuned so that the generator sees a resistive load (ψ = φ_L, φ_g = φ_V) the generator current is minimum [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 168-169]:
+
+  I_g = I_0 + I_b sin φs,  I_0 = V/R,
+  Δf (2Q/f_r) = tan ψ = (I_b/I_0) cos φs = Y cos φs,
+  P_0 = V²/(2R) (cavity dissipation),  P_b = V I_b sin φs / 2 (beam power).
+
+PD2 (MI chapter) uses the same model with the real load including the tube anode dissipation: R_c = V_g²/(2P_g), i_o = V_g/R_c (printed inverted as R_c/V_g; the source page checks that V_g/R_c reproduces the numbers), Y = i_i/i_o, Θ = arctan(Y cos φs), i_g = i_o + i_i sin φs [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 162]. For short bunches the beam RF current and the image current approach twice the dc current [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 161-162]; PD2 uses 4.5 A RF for 2.25 A dc [protondriver2_2002/03_ch05_technical_systems p. 57].
+
+### Robinson limits
+
+- Criterion 1 (power): the RF source dissipation plus cavity dissipation must exceed the power delivered to the beam; it is only a threshold, so add margin, e.g. an extra resistive load of 70 kW per MI cavity [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 162].
+- Criterion 2 (phase): Y sin Θ cos Θ / cos φs ≤ 1, with Θ = arctan(Y cos φs); keep φs + Θ well below 90° (φs + Θ = 80.3° is "approaching the limit") [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 163, 170]. MI example: Y = 1.37, Θ = 48.5°, stability factor 0.826 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 163].
+- J-PARC prints, without feedback, Y < 2 cos φ_b / sin 2φ_z (0 < sin 2φ_z), with φ_b and φ_z not defined in the text (presumably the synchronous phase and the tuning angle) [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 169]. With RF feedback, Y around 1 is recommended [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 169].
+- At the Robinson limit without fast feedback, amplifier power = 2 × beam power per cavity [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 171-172].
+
+Note (not in source): the two printed forms of criterion 2 are the same, and with compensating detuning they reduce to criterion 1. Insert tan Θ = Y cos φs into Y sin Θ cos Θ / cos φs = Y tan Θ /((1 + tan²Θ) cos φs) = Y²/(1 + Y² cos²φs). The condition ≤ 1 becomes Y² (1 − cos²φs) ≤ 1, i.e. **Y sin φs ≤ 1**. Check with the MI numbers: Y = 1.37, cos φs = 0.824 gives 1.877/(1 + 1.877 × 0.679) = 0.825, the printed 0.826. Since Y sin φs = I_b R sin φs / V = P_b/P_0 (with R the total real load), the limit is P_b ≤ P_load per cavity, which is criterion 1, and at the limit the generator delivers P_0 + P_b = 2 P_b, the "2 × beam power" rule. Likewise J-PARC's Y < 2 cos φs / sin 2ψ with tan ψ = Y cos φs gives Y sin φs < 1. Without fast feedback, the RF system must therefore dissipate (cavity plus amplifier plate loads) at least the beam power in each cavity.
+
+Note (not in source): application to 474.2 m at 20 Hz with 22 Booster-type cavities at 54.5 kV and R = 50 kΩ (BAR value; P_0 = 54.5²/(2 × 50) = 29.7 kW per cavity): peak beam power per cavity is 478/22 = 21.7 kW for 6.5×10¹² (P_b/P_0 = 0.73) and 1838/22 = 83.6 kW for 2.5×10¹³ (P_b/P_0 = 2.8). The higher intensity needs fast RF feedback, a lower-R or more heavily loaded cavity, or more cavities. PIP-II's per-cavity curves (beam 25 kW against wall 16 kW at peak, read from figure) already put the 6.5×10¹² case above P_b/P_0 = 1 for the wall loss alone; the BAR talk lists it "Stable" by Tan's criterion (Eq. 13, BD7879), whose form the source does not give [bar_rf_booster_tunnel p. 16; pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 67]. The amplifier anode load enters P_load and is not given for PIP-II.
+
+### Beam-loading numbers for the present Booster at PIP-II intensity
+
+BAR talk table, PIP-II column [bar_rf_booster_tunnel p. 16]: 6.5×10¹² protons, 20 Hz, 22 cavities, 1.2 MV, R = 50 kΩ, Q = 499, induced voltage 342 V per bunch, fill time 3.55 µs (= 2Q/ω), detuning 50°, beam loading 35 kV per cavity, Robinson "Stable". "Need beam loading compensation" [bar_rf_booster_tunnel p. 16]. 1973 design: wide-band beam-loading feedback planned [booster_1973/02_p054-097 p. 75].
+
+Note (not in source): fill time 2Q/ω = 2 × 499 / (2π × 44.7 MHz) = 3.55 µs, consistent.
+
+### J-PARC RCS beam-loading table (Table 2.2.4.4)
+
+[jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 169-170], fundamental (h = 2), ring totals:
+
+| t (ms) | f_rf (MHz) | V (kV) | I_b1 (A) | I_g (A) | I_T (A) | Y |
+|---|---|---|---|---|---|---|
+| 0 | 1.228 | 168.8 | 11.14 | 6.49 | 11.89 | 1.161 |
+| 1 | 1.239 | 274.0 | 11.81 | 12.85 | 18.96 | 0.759 |
+| 2 | 1.270 | 345.3 | 12.75 | 17.23 | 22.75 | 0.650 |
+| 3 | 1.315 | 394.3 | 13.97 | 19.99 | 24.22 | 0.623 |
+| 4 | 1.368 | 425.5 | 15.34 | 21.97 | 24.10 | 0.635 |
+| 5 | 1.422 | 442.9 | 16.67 | 23.76 | 23.16 | 0.663 |
+| 6 | 1.472 | 450.0 | 17.71 | 25.45 | 21.94 | 0.693 |
+| 7 | 1.515 | 449.4 | 18.43 | 26.88 | 20.71 | 0.722 |
+| 8 | 1.551 | 442.9 | 19.06 | 28.09 | 19.55 | 0.757 |
+| 9 | 1.580 | 431.3 | 19.58 | 28.97 | 18.44 | 0.799 |
+| 10 | 1.602 | 415.0 | 19.99 | 29.49 | 17.35 | 0.848 |
+| 11 | 1.620 | 394.0 | 20.35 | 29.70 | 16.20 | 0.909 |
+| 12 | 1.634 | 368.5 | 20.56 | 29.51 | 14.97 | 0.982 |
+| 13 | 1.645 | 338.4 | 20.79 | 29.09 | 13.63 | 1.081 |
+| 14 | 1.653 | 303.9 | 20.92 | 28.35 | 12.16 | 1.211 |
+| 15 | 1.660 | 265.2 | 21.00 | 27.37 | 10.56 | 1.393 |
+| 16 | 1.664 | 222.5 | 21.08 | 26.22 | 8.84 | 1.667 |
+| 17 | 1.668 | 176.4 | 21.07 | 24.88 | 6.99 | 2.102 |
+| 18 | 1.670 | 126.8 | 20.96 | 23.38 | 5.01 | 2.909 |
+| 19 | 1.671 | 73.4 | 20.68 | 21.72 | 2.90 | 4.959 |
+| 20 | 1.672 | 60.0 | 20.75 | 20.21 | 2.37 | 6.087 |
+
+The source also prints columns I_g3 and I_T3 (exactly 3 × I_g and 3 × I_T, undefined). The source page notes that V/I_0 = 17.6 kΩ in every row (total shunt impedance about 17.6 kΩ, compared with 11 × 1.4 = 15.4 kΩ Robinson impedance for the ring [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 584]), and that I_g does not equal I_0 + I_b sin φs, so the tuning assumed for the table is not stated [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 169-170]. Y is largest at injection and extraction, where V is small; beam loading is "a severe problem" there and feedforward compensation is planned [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 156, 169-170].
+
+J-PARC MR: Y kept below 1 over the cycle, Q between 10 (to limit transient loading) and 20 (to sweep without tuning), peak 2.2 MW in the cavities and 1.5 MW to the beam; transient loading with 6 of 9 buckets filled needs about 20 % more feedforward current at harmonics 9 and 10 [jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 278-279].
+
+### Transient beam loading
+
+- The induced voltage from a bunch train is proportional to R/Q on time scales short compared with the fill time 2Q/ω: V_b ≈ N_bunches ω Δq R_s/Q; for the MI with 84 bunches of 3×10¹¹ this is 140 kV per cavity, and reducing R/Q by 4 reduces it to 35 kV [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 195]. Transient loading scales as ΔV ∝ N dq R/Q; lowering N R_sh by the factor of the charge increase keeps transients at today's level [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 171].
+- A fast feedback loop around each cavity is "absolutely necessary" if R/Q is not reduced [protondriver2_2002/06_ch17-21_mi_magnets_systems p. 196].
+- Nagaitsev-Lebedev RCS: beam-induced voltage on resonance 2.6 times the needed voltage at the 1.2 MV maximum, up to about 50 times at the end where V is about 60 kV [nagaitsev_lebdev_rcs p. 12].
+- PIP-II Booster: about 2 times at maximum, about 30 times at the end [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66].
+- J-PARC RCS: injection builds the current over 500 µs; extraction removes it in one turn; feedforward helps the feedback loops [jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge p. 170].
+
+### Higher-order modes and coupled bunches
+
+In a fast ramp the beam spectrum lines sweep across a cavity HOM of quality factor Q in the drift time [protondriver2_2002/02_ch04_beam_dynamics p. 49]
+
+  Δt = 2β/(β̇ Q) = 2γ³β²/(Q γ̇),
+
+shortest (about 0.02 ms for Q = 5000) a few ms into the PD2 cycle (Fig. 4.7, read from figure, approx.) [protondriver2_2002/02_ch04_beam_dynamics p. 50]. Coupled-bunch control needs HOM damping and active damping [protondriver2_2002/02_ch04_beam_dynamics p. 53; protondriver2_2002/06_ch17-21_mi_magnets_systems p. 196]. Details in `instabilities_and_impedance.md`.
+
+## RF straight-section length in each reference design
+
+### What each source puts in its straights
+
+| design | T range, C, f_rep | RF voltage, cavities | straight used for RF | origin |
+|---|---|---|---|---|
+| Booster 1973 | 0.2 to 8 GeV, 474.2 m, 15 Hz | 16 cavities × 2.4 m, 38.4 m of cavity | 2 per 6 m straight in 8 of the 24 short straights | [booster_1973/02_p054-097 p. 73, 85; booster_1973/01_p001-053 p. 3] |
+| Booster (Rookie Book) | 0.4 to 8 GeV, 474.2 m, 15 Hz | 17 cavities, 0.86 MV | 2 each in L14, 15, 16, 19, 21, 22, 23, 24 and 1 in L17 (9 long straights) | [booster_rookie_book/02_p047-086 p. 82; booster_rookie_book/01_p001-046 p. 3] |
+| Booster today / PIP-II | 0.8 to 8 GeV, 474.2 m, 20 Hz | 22 cavities, 1.2 MV | 11 pairs, about periods 13 to 24 (figure) | [bar_rf_booster_tunnel p. 9, 16] |
+| PD2 | 0.6 to 8 GeV, 474.2 m, 15 Hz | at least 21 × 2.35 m = 49.35 m (20 modified cavities at 50 kV, 1.05 MV) | two 75.44 m zero-dispersion straights (7 cells of 10.777 m, about 7.1 m free per cell), shared with injection (P20) and extraction (P40); 3 cavities per cell if at least 7.05 m between quadrupoles | [protondriver2_2002/01_ch01-03_layout_optics p. 14, 24-25; protondriver2_2002/02_ch04_beam_dynamics p. 51] |
+| Nagaitsev-Lebedev RCS | 2 to 8 GeV, 553.2 m, 10 Hz | 16 + 10 cavities, 1.6 + 0.7 MV | all in one 7-cell zero-dispersion straight (about 58.7 m); other straight for injection, extraction, collimation; no cavity lengths given | [nagaitsev_lebdev_rcs p. 4, 13] |
+| J-PARC RCS | 0.4 to 3 GeV, 348.3 m, 25 Hz | 11 (+1) MA cavities, 1.966 to 2.0 m | one of three long dispersion-free straights; 1 to 3 cavities between magnets; RF one third of the long straights | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 575-576, 603; jparc_tdr/01_ch1_overview_and_contents p. 49-50] |
+| ISIS | not given | not given | 60 % of the long straights | [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 575-576] |
+| CSNS | not given | 9 cavities | not given | [tang_ring_design p. 5] |
+| Eldred-Valishev RCS concept | 1 to 11 GeV, 600 m, 15 Hz (Table 3) | 1.2 to 2 MV | insertions of at least 6 m (four perpendicular-biased cavities each); two or three insertions for injection, extraction, collimation, damping, "the rest for RF" | [eldred_valishev_rcs p. 15, 17-18] |
+| Chou RCS | 2 to 8 GeV, 505.294 m | not given | 24 long free spaces of 7.55 m (some in three 42.108 m zero-dispersion straights) for RF, injection, extraction, collimation | [chou_rcs p. 1-2] |
+| Padidar optimization | not given | not given | RF insert 3 to 3.75 m per half cell (RF straight 6 to 7.5 m, dispersion-free) | [padidar_lattice_optimization p. 8-9] |
+
+Layout rules from the sources:
+- RF in zero-dispersion straights to avoid synchro-betatron coupling [protondriver2_2002/01_ch01-03_layout_optics p. 12, 23; nagaitsev_lebdev_rcs p. 3; padidar_lattice_optimization p. 9]; the present Booster's cavities sit in dispersive regions, listed by PD2 as a defect [protondriver2_2002/01_ch01-03_layout_optics p. 12].
+- Uninterrupted straights for RF [tang_ring_design p. 5]; no room for correctors in cells with RF, so orbit and slope must be small at the boundaries of RF regions [protondriver2_2002/01_ch01-03_layout_optics p. 35].
+- Reserve space for second-harmonic cavities [tang_ring_design p. 4].
+- PD2 magnet spacing used with the cavity drifts: at least 47 cm between the quadrupoles of a doublet, 85 cm between a quadrupole and a dipole [protondriver2_2002/01_ch01-03_layout_optics p. 24] (see `vacuum_chambers_and_component_spacing.md`).
+- With a ceramic beam pipe the ramp rate is limited only by the RF voltage that fits in the straights [eldred_valishev_rcs p. 13].
+
+### Cavity count and length for 474.2 m, 0.8 to 8 GeV, 20 Hz
+
+Note (not in source): N = ceil(V_total / V_cavity) (for the Booster ferrite at 1.2 MV, N = 22 by construction, since 54.5 kV = 1.2 MV / 22); "cavity length" = N × length per cavity; "straight occupied" uses the packing found in the sources: Booster 1973, 2 cavities per 6 m straight (3.0 m each); PD2, 3 cavities of 2.35 m in a drift of ≥ 7.05 m (no gaps beyond flanges); Eldred-Valishev, 4 perpendicular-biased cavities per 6 m insertion (1.5 m each). The MA rows use the J-PARC gradient only; no source shows an MA cavity at 44.7 to 52.8 MHz, so these rows are a length scaling, not a design. No spares are included; add 12.5 % (2 of 16, Nagaitsev-Lebedev rule) for operation with cavities off.
+
+V_total = 1.2 MV (PIP-II value; PD2 sine-ramp φs = 38° gives the same, since 0.93 MV × 466.6/361.4 = 1.20 MV):
+
+| technology (per cavity) | N | cavity length (m) | straight occupied (m) |
+|---|---|---|---|
+| Booster ferrite, 54.5 kV, 2.35 m | 22 | 51.7 | 8 drifts of ≥ 7.05 m (PD2 packing, ≥ 56.4 m) or 11 straights of 6 m (66 m, 1973 packing) |
+| upgraded ferrite, 60 kV, 2.25 to 2.35 m | 20 | 45.0 to 47.0 | 7 drifts of ≥ 7.05 m (≥ 49.4 m) |
+| ferrite at PD2 target 66 kV, 2.35 m | 19 | 44.7 | 7 drifts of ≥ 7.05 m |
+| perpendicular-biased, about 60 kV, 1.5 m slot | 20 | about 23 to 30 | 5 insertions of 6 m (30 m) |
+| MA at J-PARC RCS gradient, 45 kV, 1.966 m | 27 | 53.1 | not given |
+| MA at 50 kV/m (FINEMET prototypes) | | 24 (active length only) | not given |
+| Nagaitsev-Lebedev type, 100 kV | 12 | not given | not given |
+
+Other totals (Booster ferrite 54.5 kV / 2.35 m; perpendicular-biased 60 kV / 1.5 m slot; MA 45 kV / 1.966 m):
+
+| V_total | basis | Booster ferrite N, length | perpendicular-biased N, straight | MA N, length |
+|---|---|---|---|---|
+| 1.04 MV | φs = 45°, no margin | 20, 47.0 m | 18, 5 insertions (30 m) | 24, 47.2 m |
+| 1.2 MV | PIP-II | 22, 51.7 m | 20, 30 m | 27, 53.1 m |
+| 1.27 MV | J-PARC ratio 1.72 × 738 kV | 24, 56.4 m | 22, 6 insertions (36 m) | 29, 57.0 m |
+| 1.37 MV | 1.2 MV with 12.5 % spares | 26, 61.1 m | 23, 6 insertions (36 m) | 31, 60.9 m |
+| 1.5 MV | φs = 30° | 28, 65.8 m | 25, 7 insertions (42 m) | 34, 66.8 m |
+| 2.0 MV | Eldred-Valishev upper bound with beam loading | 37, 87.0 m | 34, 9 insertions (54 m) | 45, 88.5 m |
+| 0.874 MV | dual-harmonic ramp (537.8 keV), φs = 38° | 17, 40.0 m | 15, 4 insertions (24 m) | 20, 39.3 m |
+
+Second-harmonic RF, if used, adds to these numbers (J-PARC: about half the fundamental voltage; Nagaitsev-Lebedev: 0.7 MV in 10 extra cavities).
+
+## Consequences for the Booster replacement
+
+Requirement 1 (C = 474.2 m): C enters the energy gain per turn linearly (ΔE_turn = C ṗ); for 0.8 to 8 GeV at 20 Hz this is 738 keV/turn peak. h = 84 keeps bucket-to-bucket transfer into the MI (588 = 7 × 84) and the existing 53 MHz cavity technology [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159].
+
+Requirement 2 (dipole < 1.4 T): no direct effect on the RF voltage (ρ cancels in C ρ Ḃ). It sets ρ ≥ 21.2 m and hence the 20 Hz peak dB/dt ≥ about 73 T/s for a pure sine (Note above); the dual-harmonic ramp lowers the rising slope to 0.73 of that but raises the reset slope (`magnets_rapid_cycling.md`).
+
+Requirement 4 (component spacing): cavities need flange-to-flange lengths of 2.35 m (Booster ferrite) or about 1.2 to 1.5 m (perpendicular-biased), plus magnet-end and bellows clearances (PD2: 47 cm in doublets, 85 cm quadrupole to dipole) [protondriver2_2002/01_ch01-03_layout_optics p. 24].
+
+Requirement 5 (0.8 to 8 GeV): f_rf sweeps 44.705 to 52.812 MHz (+18.1 %) at h = 84, peak df/dt about 1.1 GHz/s at 20 Hz; the cavities must tune over this range (Booster ferrite cavities do; MI cavities do not). At 0.8 GeV the slip factor is large (|η| ≈ 0.29 for γt = 13.82), so the injection bucket for 200 kV is about 0.07 eV s; plan a capture voltage of a few hundred kV and a high voltage early in the ramp, as in J-PARC (V peaks before V sin φs).
+
+Requirement 6 (no transition): the RF program has no phase jump; φs stays between 0 and about 45° through the cycle (the 1973 Booster jumps from about 71° to 111° at transition) [booster_1973/02_p054-097 p. 88]. If the lattice uses an imaginary or very high γt, |η| stays larger at high energy than for the present Booster, which lowers the bucket area at given V and raises the synchrotron frequency; recompute A_b with the lattice's α_c.
+
+Requirement 7 (RF real estate for ≥ 20 Hz): the lattice must give, in zero-dispersion straights, at least:
+- about 52 m of cavity length (56 to 66 m of straight with packing) for 22 present-type ferrite cavities at 1.2 MV, or about 61 m for 26 cavities with 12.5 % spares; PD2 reserved at least 49.35 m for 15 Hz in a ring of the same circumference [protondriver2_2002/01_ch01-03_layout_optics p. 24];
+- about 30 to 36 m of straight if perpendicular-biased cavities (four per 6 m) are used [eldred_valishev_rcs p. 18];
+- more if beam loading at high intensity pushes V toward 2 MV (87 m with Booster cavities, 54 m with perpendicular-biased) [eldred_valishev_rcs p. 17], or if second-harmonic RF is added;
+- for each 5 Hz above 20 Hz, about 25 % more voltage and length (ΔE_turn ∝ f_rep);
+- the dual-harmonic magnet ramp reduces the requirement by about 27 % (0.87 MV at 38°, 17 Booster cavities, about 40 m), at the cost of an unproven power supply [tang_ring_design p. 16].
+The same straights must also hold injection (requirement 8), extraction and collimation; PD2 shares two 75.44 m straights between all of them.
+
+Requirement 8 (injection straight ≥ 8 m): RF and injection compete for straight length; keep the injection straight separate from the RF cells or count it out of the RF budget.
+
+Requirement 9 (10 ft tunnel): the present cavity plus PA stands about 1.3 m high (read from figure) [bar_rf_booster_tunnel p. 6]; J-PARC amplifiers are 1.4 × 1.4 × 2.4 m [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 606]. Aisle space next to cavities is covered in `booster_tunnel_and_footprint.md`.
+
+Requirement 10 (minimize peak beta): cavities with small bore (2.25 in) limit the beta allowed in RF straights; larger-bore designs (3.25 in new Booster type, 5 in PD2, up to 8.255 cm) remove this limit [bar_rf_booster_tunnel p. 5-6; protondriver2_2002/01_ch01-03_layout_optics p. 12-13; eldred_valishev_rcs p. 18]. Moderate beta in RF straights also limits transverse coupled effects (`instabilities_and_impedance.md`).
+
+## Open points and gaps in the references
+
+- No source gives a full RF program (V(t), φs(t), bucket area) for a transition-free 0.8 to 8 GeV, 20 Hz ring of 474.2 m. The PIP-II Booster program is for the present lattice (γt = 5.45, transition crossed); PD2 is for 0.6 GeV at 15 Hz. The tables on this page are scalings.
+- No source gives the spacing between cavities directly. Packings used here: 2 per 6 m straight (1973 Booster), 3 per ≥ 7.05 m drift (PD2), 4 per 6 m insertion (Eldred-Valishev), 1 to 3 between magnets (J-PARC).
+- No source shows a magnetic-alloy cavity at 44 to 53 MHz; MA numbers here are length scalings only.
+- Voltage per perpendicular-biased 53 MHz cavity is given only as "similar to" the Booster cavity (Eldred-Valishev); the Recycler 53 MHz cavity voltage and tuning range are not given; whether it covers 44.7 MHz is not stated.
+- Nagaitsev-Lebedev give no cavity lengths. PD2 Section 5.1 gives no cavity length (2.35 m comes from the PD2 layout chapter).
+- Conflicts in Booster cavity length: 2.4 m (1973 Table H-I), 2.36 m (1973 drawing, 7 ft 9 in), 2.35 m (BAR drawing 92.70 in; PD2), 2.25 m (Eldred-Valishev).
+- Conflicts in Booster cavity voltage: 54 kV (1973), 50 kV effective (PD2 design), 55 kV (PD2 Appendix 2, present), > 50 kV and 54.5 kV average (BAR), 60 kV (Eldred-Valishev), 42 to 44 kV V₀ (PIP-II figure), 55 to 65 kV for the 5 in prototype (PD2).
+- Conflicts in Booster cavity count: 16 (1973), 17 (Rookie Book), 18 (Rookie Book history), 22 (BAR, PIP-II); PD2 20 to 22.
+- Conflicting shunt impedances for the same Booster cavity: 50 kΩ (BAR), 33.8 kΩ at 46 MHz (PD2), 63 to 160 kΩ (PIP-II figure); the definitions (gap vs. cavity, circuit vs. accelerator convention) are not stated.
+- J-PARC RCS cavity length 1.966 m (Table 3.4.1.2), 2.0 m (Table 4.2.1), "500 mm" (Sec. 4.2.2 text); voltage per cavity 45, 43 or 42 kV; second-harmonic voltage 225 or 210 kV; φs 44° or 43°; peak RF power 6.2 or 6.0 MW; R/Q 7 kΩ or 5.5 kΩ (ring) in two parameter-table sets of the same report [jparc_tdr/13_ch10b_parameter_list p. 756-757, 777-780]. The J-PARC Table 1.3 frequency 1.36 to 1.86 MHz belongs to an older design.
+- PD2 Table 5.1.1 prints 52.52 MHz at 8 GeV (probably 52.81).
+- 1973 Booster: Fig. H-2 shows about 0.76 MeV/turn and the text 810 kV/turn, against 614.5 keV for a pure 15 Hz sine from 0.2 GeV; not resolved.
+- Dual-harmonic magnet ramp: PD2 and Wei propose it; Tang says it was never built. Only the PD2 phasing of the second harmonic is documented as an equation; PD2 Table 4.2 has two phasings whose exact form is not on the source pages.
+- Robinson stability of the present Booster at PIP-II intensity: the BAR talk says "Stable" by a criterion (Tan, BD7879, Eq. 13) whose form is not given, while the PIP-II per-cavity powers put beam power above wall loss; the amplifier contribution to the real load is not given.
+- PD2 MI chapter prints i_o = R_c/V_g (inverted); Nagaitsev-Lebedev Eq. 18 is probably misprinted; J-PARC's Robinson formula uses undefined subscripts.
+- Sign convention of η in the alpha_c tutorial is inconsistent; Nagaitsev-Lebedev do not state theirs.
+- The references are silent on: RF power-amplifier and power-supply sizing for 20 Hz at 2.5×10¹³; cooling and AC power for the RF; LLRF details beyond "6 to 7 loops" (Tang) and feedforward (J-PARC); the beam-loading limit with fast feedback for 53 MHz ferrite cavities at intensities above PIP-II.

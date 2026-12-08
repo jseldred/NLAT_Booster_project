@@ -1,0 +1,42 @@
+# Ingest log
+
+- 2026-12-08 | `Alpha_C_Tutorial.pdf` p. 28 -> `sources/alpha_c_tutorial.md`
+- 2026-12-08 | `BAR_RF_Booster_Tunnel.pptx` p. 19 (slides) -> `sources/bar_rf_booster_tunnel.md`
+- 2026-12-08 | `Booster_1973.pdf` p. 1-53 -> `sources/booster_1973/01_p001-053.md`
+- 2026-12-08 | `Booster_1973.pdf` p. 54-97 -> `sources/booster_1973/02_p054-097.md`
+- 2026-12-08 | `Booster_1973.pdf` p. 83-122 -> `sources/booster_1973/03_p098-122.md`
+- 2026-12-08 | `Booster_Rookie_Book.pdf` p. 1-46 -> `sources/booster_rookie_book/01_p001-046.md`
+- 2026-12-08 | `Booster_Rookie_Book.pdf` p. 44-86 -> `sources/booster_rookie_book/02_p047-086.md`
+- 2026-12-08 | `booster_simplified.madx` p. 184 lines -> `sources/booster_simplified_madx.md`
+- 2026-12-08 | `Chou_RCS.pdf` p. 3 -> `sources/chou_rcs.md`
+- 2026-12-08 | `Eldred_Valishev_RCS.pdf` p. 34 -> `sources/eldred_valishev_rcs.md`
+- 2026-12-08 | `Gupta_Transition_Design.pdf` p. 3 -> `sources/gupta_transition_design.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 1-54 -> `sources/jparc_tdr/01_ch1_overview_and_contents.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 118-155 -> `sources/jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 156-190 -> `sources/jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 191-231 -> `sources/jparc_tdr/04_sec2.2.5b-2.2.7_rcs_space_charge_transport.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 232-254 -> `sources/jparc_tdr/05_sec2.3.1-2.3.2_mr_optics.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 255-297 -> `sources/jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 428-449 -> `sources/jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 450-478 -> `sources/jparc_tdr/08_sec3.2.2_rcs_injection_collimation_extraction_hardware.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 479-522 -> `sources/jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 523-574 -> `sources/jparc_tdr/10_sec3.3_mr_components.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 575-613 -> `sources/jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 679-750 -> `sources/jparc_tdr/12_ch10a_parameter_list.md`
+- 2026-12-08 | `JPARC TDR.pdf` p. 751-822 -> `sources/jparc_tdr/13_ch10b_parameter_list.md`
+- 2026-12-08 | `Nagaitsev_Lebdev_RCS.pdf` p. 31 -> `sources/nagaitsev_lebdev_rcs.md`
+- 2026-12-08 | `Padidar_Lattice_Optimization.pdf` p. 24 -> `sources/padidar_lattice_optimization.md`
+- 2026-12-08 | `PIP2_CDR.pdf` p. 1-44 -> `sources/pip2_cdr/01_ch1-2.1_goals_linac.md`
+- 2026-12-08 | `PIP2_CDR.pdf` p. 45-80 -> `sources/pip2_cdr/02_sec2.2-2.3_transport_booster_modifications.md`
+- 2026-12-08 | `PIP2_CDR.pdf` p. 81-91, 178-182 -> `sources/pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems.md`
+- 2026-12-08 | `ProtonDriver2_2002.pdf` p. 1-42 -> `sources/protondriver2_2002/01_ch01-03_layout_optics.md`
+- 2026-12-08 | `ProtonDriver2_2002.pdf` p. 43-54 -> `sources/protondriver2_2002/02_ch04_beam_dynamics.md`
+- 2026-12-08 | `ProtonDriver2_2002.pdf` p. 55-82 -> `sources/protondriver2_2002/03_ch05_technical_systems.md`
+- 2026-12-08 | `ProtonDriver2_2002.pdf` p. 83-143 -> `sources/protondriver2_2002/04_ch06-12_loss_injection_civil.md`
+- 2026-12-08 | `ProtonDriver2_2002.pdf` p. 144-189 -> `sources/protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump.md`
+- 2026-12-08 | `ProtonDriver2_2002.pdf` p. 190-234 (front matter pp. 1-13 read for context) -> `sources/protondriver2_2002/06_ch17-21_mi_magnets_systems.md`
+- 2026-12-08 | `Tang_Ring_Design.pdf` p. 27 -> `sources/tang_ring_design.md`
+- 2026-12-08 | `Teng_Transition_Design.pdf` p. 16 -> `sources/teng_transition_design.md`
+- 2026-12-08 | `Trbojevic_Transition_Design.pdf` p. 3 -> `sources/trbojevic_transition_design.md`
+- 2026-12-08 | `Wei_Ring_Design.pdf` p. 1-28 -> `sources/wei_ring_design/01_p001-028.md`
+- 2026-12-08 | `Wei_Ring_Design.pdf` p. 26-50 -> `sources/wei_ring_design/02_p026-050.md`
