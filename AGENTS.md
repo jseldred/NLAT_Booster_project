@@ -21,10 +21,13 @@ New reference in `references/`: add it with the `wiki-ingest` skill
 
 ## Tools
 
-`madx-win64-gnu.exe` is a Windows build of MAD-X. `references/booster_simplified.madx`
+MAD-X binaries in the repository root: `madx-macosx64-gnu` (macOS),
+`madx-linux64-gnu`, `madx-win64-gnu.exe`. How to write and read MAD-X input:
+`references_llm_wiki/madx_reference.md`. `references/booster_simplified.madx`
 is a driver script without a lattice; see
 `references_llm_wiki/sources/booster_simplified_madx.md`.
 
 ## State of the work
 
-`.claude/handoff.md`: current state, open decisions, next steps.
+`.claude/handoff.md`: current state, open decisions, next steps. Each user
+keeps their own copy; it is not in git (see `.gitignore`) and may be absent.

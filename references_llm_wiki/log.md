@@ -40,3 +40,10 @@
 - 2026-12-08 | `Trbojevic_Transition_Design.pdf` p. 3 -> `sources/trbojevic_transition_design.md`
 - 2026-12-08 | `Wei_Ring_Design.pdf` p. 1-28 -> `sources/wei_ring_design/01_p001-028.md`
 - 2026-12-08 | `Wei_Ring_Design.pdf` p. 26-50 -> `sources/wei_ring_design/02_p026-050.md`
+- 2026-12-08 | `MADX_Primer.pdf` p. 43 -> `sources/madx_primer.md` (extraction by Sonnet)
+- 2026-12-08 | `MADX_Users_Guide.pdf` p. 1-39 -> `sources/madx_users_guide/01_contents_ch01-02_conventions_command_format.md` (extraction by Sonnet)
+- 2026-12-08 | `MADX_Users_Guide.pdf` p. 40-70 -> `sources/madx_users_guide/02_ch03-09_control_beam_seqedit.md` (extraction by Sonnet)
+- 2026-12-08 | `MADX_Users_Guide.pdf` p. 71-113 -> `sources/madx_users_guide/03_ch10-14_elements_beamlines_sequences.md` (extraction by Sonnet)
+- 2026-12-08 | `MADX_Users_Guide.pdf` p. 114-115, 119-142 -> `sources/madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss.md` (extraction by Sonnet)
+- 2026-12-08 | `MADX_Users_Guide.pdf` p. 143-156, 159-171 -> `sources/madx_users_guide/05_ch21_ch23_match_aperture.md` (extraction by Sonnet)
+- 2026-12-08 | `MADX_Users_Guide.pdf` p. 172-190, 268-273 -> `sources/madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls.md` (extraction by Sonnet)

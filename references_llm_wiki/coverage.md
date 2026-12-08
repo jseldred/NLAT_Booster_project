@@ -14,6 +14,7 @@ PDF page numbers are the ones `pdftotext -f` and the Read tool use.
 | `JPARC TDR.pdf` | 822 | 564 | 258 |
 | `PIP2_CDR.pdf` | 257 | 96 | 161 |
 | `ProtonDriver2_2002.pdf` | 234 | 230 | 4 |
+| `MADX_Users_Guide.pdf` | 291 | 191 | 100 |
 | all other files in `references/` | all | all | none |
 
 ## Left out completely
@@ -64,6 +65,22 @@ The table of contents is in `sources/pip2_cdr/01_ch1-2.1_goals_linac.md`.
 |---|---|---|
 | 227-230 | Appendix 1 | cost estimates |
 
+### `MADX_Users_Guide.pdf` (PDF page = printed page + 2)
+
+MAD-X User's Guide, version 5.08.01. The table of all 40 chapters with
+printed and PDF pages is in
+`sources/madx_users_guide/01_contents_ch01-02_conventions_command_format.md`.
+The chapters left out are not needed to write and check a linear lattice
+for a proton ring.
+
+| PDF pages | chapter | content |
+|---|---|---|
+| 116-118 | 16, 17 | conversion to SixTrack, SXF file format |
+| 157-158 | 22 | EMIT, equilibrium emittances (electron rings) |
+| 191-201 | 27-30 | TAPER, SODD, Touschek lifetime, intra-beam scattering |
+| 202-266 | 31-36 | particle tracking (TRACK, including the space-charge kick) and all PTC commands (Part V) |
+| 274-291 | 40, index | contributors, change log, index |
+
 ## Read but shortened
 
 All numbers and tables were kept unless stated; the prose was compressed.
@@ -80,6 +97,7 @@ All numbers and tables were kept unless stated; the prose was compressed.
 | `PIP2_CDR.pdf` | 9-44 | 2.1 800 MeV linac | `pip2_cdr/01_...` | cavity and cryomodule prose; tables and the delivered beam are complete |
 | `PIP2_CDR.pdf` | 81-91 | 2.4 Recycler and Main Injector | `pip2_cdr/03_...` | prose |
 | `ProtonDriver2_2002.pdf` | 109-122, 134-141 | Ch. 8 linac, Ch. 9 transport lines, Ch. 11 ES&H | `protondriver2_2002/04_...` | prose |
+| `MADX_Users_Guide.pdf` | 83-85, 89-94, 96-100, 103 | 11.9, 11.10, 11.14-11.18, 11.22, 11.23, 11.30: solenoid, elliptic nonlinear lens, travelling-wave cavity, RF multipole, crab cavity, AC dipole, electrostatic separator, beam-beam, wire, SixTrack marker | `madx_users_guide/03_...` | syntax and attributes only; no examples, figures or the elliptic-lens equations |
 | `ProtonDriver2_2002.pdf` | 197-226 | Ch. 19-21 Main Injector radiation, technical systems, beamlines | `protondriver2_2002/06_...` | prose |
 
 ## Read but not recoverable from the scan

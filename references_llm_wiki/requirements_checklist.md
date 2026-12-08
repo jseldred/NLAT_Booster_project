@@ -18,7 +18,7 @@ This page does not replace the topic pages. Each number here carries its origin 
 - Energies are kinetic: "0.8 to 8 GeV" means kinetic energy $T$. $E = T + m_p$, $\gamma = E/m_p$, $p = \sqrt{E^2 - m_p^2}$, $\beta = p/E$.
 - Proton mass in the arithmetic of this page: $m_p = 0.93827208816$ GeV (CODATA 2018). Other topic pages use 0.938272 or 0.93827 GeV; the difference changes no number below in the shown digits.
 - Rigidity $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
-- Momentum compaction $\alpha_c = (\Delta C/C)/(\Delta p/p) = \frac{1}{C}\oint D/\rho\,ds$; $\gamma_t = 1/\sqrt{\alpha_c}$; $\alpha_c < 0$ means imaginary $\gamma_t$. Slip factor $\eta = \alpha_c - 1/\gamma^2$, negative below transition (`transition_energy_and_momentum_compaction.md` lists the source conventions).
+- Momentum compaction $\alpha_c = (\Delta C/C)/(\Delta p/p) = \frac{1}{C}\oint D/\rho\,ds$; $\gamma_t = 1/\sqrt{\alpha_c}$; $\alpha_c < 0$ means imaginary $\gamma_t$. Slip factor $\eta = \alpha_c - 1/\gamma^2$, negative below transition (`transition_energy_and_momentum_compaction.md` lists the source conventions). MAD-X uses the opposite sign, $\eta = 1/\gamma^2 - 1/\gamma_t^2$, positive below transition [madx_users_guide/02_ch03-09_control_beam_seqedit p. 60], and its dispersion DX is a derivative with respect to $p_t$: the usual dispersion is $\beta_0\,$DX ($\beta_0$ = 0.842 at 0.8 GeV, 0.994 at 8 GeV); `madx_reference.md`.
 - Synchronous phase in the sine convention: energy gain per turn $= eV\sin\phi_s$, $0 < \phi_s < 90°$ below transition.
 - Transverse emittance: normalized, 95 %, mm mrad, unless stated.
 - R1 to R10 are the requirements of `master_prompt.txt` in their order.
@@ -35,7 +35,7 @@ This page does not replace the topic pages. Each number here carries its origin 
 7. Injection: the PIP-II 0.8 GeV insert with dose margin and ancillary items needs about 8.2 m, so 8 m is a minimum [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 56; pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 178-179].
 8. Peak beta: 33.7 m in the present Booster; 15 to 20 m in transition-free 8 GeV designs (R10 table).
 9. Tunnel: 10 ft in the master prompt and two old sources, 12 ft clear in the BAR civil drawings [bar_rf_booster_tunnel p. 9]. Design to 10 ft.
-10. MAD-X: no lattice file and no MAD-X syntax in the references; the repository script cannot run alone and the repository binary is a Windows build. Run the benchmarks of `lattice_optimization_and_madx_validation.md` first.
+10. MAD-X: no lattice file in the references; the MAD-X User's Guide (v5.08.01) and the MAD-X Primer are in the wiki (`madx_reference.md`). The repository script cannot run alone. The repository has MAD-X binaries for macOS, Linux and Windows; none has been run yet. Run the benchmarks of `lattice_optimization_and_madx_validation.md` first.
 
 ## 1. The task and the map of the wiki
 
@@ -86,6 +86,7 @@ Topic pages (one concept each, self-contained). Open the page named for the ques
 | `instabilities_and_impedance.md` | impedance, thresholds, how they depend on $|\eta|$ and beta, chamber choice, dampers |
 | `lattice_optimization_and_madx_validation.md` | how to write the design as an optimization (Padidar), the repository MAD-X script and its errors, benchmark cases with known answers (R3, R10) |
 | `machine_parameter_survey.md` | side-by-side parameter tables of every machine in the references |
+| `madx_reference.md` | how to write, run and read MAD-X input for this ring: BEAM for protons, elements, sequences, TWISS and SUMM, PT versus $\delta_p$ conventions, MATCH, SURVEY, APERTURE, errors, pitfalls (R1, R3, R6, R9, R10) |
 
 Other files:
 

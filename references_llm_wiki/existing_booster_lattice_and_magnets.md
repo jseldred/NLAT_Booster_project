@@ -1,7 +1,7 @@
 ---
 topic: existing_booster_lattice_and_magnets
 scope: The present Fermilab Booster as a machine - parameters, the 1970 SYNCH lattice of one period element by element with its optics functions and MAD-X form, the combined-function magnets (strengths, apertures, cross sections, field quality), correctors, the 15 Hz resonant magnet power system and its 20 Hz conversion, vacuum, BPMs, and the booster_simplified.madx script with its errors.
-sources: [booster_1973/01_p001-053, booster_1973/02_p054-097, booster_1973/03_p098-122, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_simplified_madx, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, bar_rf_booster_tunnel, tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, eldred_valishev_rcs, protondriver2_2002/01_ch01-03_layout_optics]
+sources: [booster_1973/01_p001-053, booster_1973/02_p054-097, booster_1973/03_p098-122, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_simplified_madx, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, bar_rf_booster_tunnel, tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, eldred_valishev_rcs, protondriver2_2002/01_ch01-03_layout_optics, madx_primer, madx_users_guide/01_contents_ch01-02_conventions_command_format, madx_users_guide/02_ch03-09_control_beam_seqedit, madx_users_guide/03_ch10-14_elements_beamlines_sequences, madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss, madx_users_guide/05_ch21_ch23_match_aperture, madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls]
 updated: 2026-12-08
 ---
 
@@ -40,6 +40,10 @@ Neighbouring pages (file names):
   numbers.
 - `lattice_optimization_and_madx_validation.md`: MAD-X workflow and benchmark
   cases; it also treats the MAD-X script.
+- `madx_reference.md`: general MAD-X syntax and conventions (BEAM, elements,
+  LINE and SEQUENCE, USE, TWISS, MATCH, MAKETHIN, TRACK, the PT convention of
+  the dispersion). This page uses only what the Booster translation and the
+  script need, with the manual pages for each point.
 - `machine_parameter_survey.md`: the Booster row in the multi-machine tables.
 
 ## Conventions and notation
@@ -67,9 +71,26 @@ Neighbouring pages (file names):
   magnet the horizontal focusing is $K_x = K_1 + h^2$ with $h = 1/\rho$, the
   vertical $K_y = -K_1$.
 - Dispersion $D$ (or $D_x$) is with respect to $\delta = \Delta p/p$, as in
-  SYNCH. MAD-X `DX` is the derivative with respect to $p_t = \Delta E/(p_0c)$,
-  so `DX` $= D/\beta_{rel}$; the MAD-X script multiplies by $\beta_{rel}$ to get
-  $D$ [booster_simplified_madx l. 14-16].
+  SYNCH. MAD-X `DX` is the derivative with respect to $p_t = \Delta E/(p_0c)$
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 22],
+  [madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss p. 135], and
+  $p_t \approx \beta_0\,\delta$
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 272-273],
+  so `DX` $= D/\beta_0$ with $\beta_0$ the relativistic velocity of the
+  reference particle of the MAD-X `BEAM`
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 269];
+  the MAD-X script multiplies by $\beta_{rel}$ to get $D$
+  [booster_simplified_madx l. 14-16]. The same holds for the MAD-X
+  chromaticities `DQ1`, `DQ2` ($\partial Q/\partial p_t$; the usual
+  $\xi = \partial Q/\partial\delta = \beta_0\,$`DQ1`)
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 22-23].
+- MAD-X signs: `K1` $> 0$ focuses horizontally for either charge
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76, p. 79];
+  a positive `ANGLE` bends to the right, towards negative $x$
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76],
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 17],
+  so with positive angles $x$ points away from the centre of curvature
+  ("positive to the outside" [madx_primer p. 2]) and `DX` $> 0$.
 - Momentum compaction $\alpha_c = 1/\gamma_t^2$; slip factor
   $\eta = \alpha_c - 1/\gamma^2$ ($\eta > 0$ above transition), the convention
   of [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 72].
@@ -168,13 +189,19 @@ Neighbouring pages (file names):
 15. `booster_simplified.madx` contains no lattice; it expects a sequence
     `booster` and four strength variables from a file that is not in the
     repository, and has syntax errors (`tab;e`, `k11dl`, an uncommented row
-    of `*`) [booster_simplified_madx l. 19, 28, 46, 74, 76]. A runnable
-    lattice can be written from the SYNCH listing (MAD-X block below).
+    of `*`) [booster_simplified_madx l. 19, 28, 46, 74, 76]. By the manual's
+    comment rules the row of `*` is not a comment and merges with the
+    `makethin` statement that follows (section 9.4). A runnable
+    lattice can be written from the SYNCH listing (MAD-X block below, checked
+    statement by statement against the MAD-X User's Guide, section 3.5).
 16. Check values for a MAD-X model of the SYNCH period (Note, not in source,
     recomputed): $Q_x = 6.6998$, $Q_y = 6.7999$; at the period start
     $\beta_x = 33.662$ m, $\beta_y = 5.2736$ m, $D = 3.1890$ m (MAD-X `DX` =
     3.2067 m at 8 GeV); at the long-straight centre $\beta_x = 6.1217$ m,
-    $\beta_y = 20.0067$ m; $\alpha_c = 0.033718$, $\gamma_t = 5.4459$.
+    $\beta_y = 20.0067$ m; $\alpha_c = 0.033718$, $\gamma_t = 5.4459$. To
+    compare a MAD-X `DX` with the SYNCH $D$, multiply `DX` by $\beta_0$ of the
+    MAD-X `BEAM` (0.994475 at 8 GeV, the energy of the SYNCH run)
+    [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 269].
 17. Tunes to avoid, from operating experience: the half-integer 6.5
     (stopband, space charge at injection) [booster_1973/02_p054-097 p. 55],
     the third-order 6.667 (harmonic sextupole correction)
@@ -566,11 +593,76 @@ Note (not in source): a MAD-X translation of Table B-I written for this wiki.
 It was not run in MAD-X (no MAD-X binary was available on the machine where
 this page was written; the repository holds only a Windows executable). The
 same element definitions give the check values above in an independent
-matrix code. MAD-X conventions used: `SBEND` with `L` = arc length, `ANGLE`,
-`K1` (MAD-X adds $h^2$ to the horizontal focusing of a sector bend), and
-`E1`, `E2` edge angles with `FINT` = 0, which give the thin edge matrices
-$M_{21} = +\tan(E)/\rho$ (x) and $-\tan(E)/\rho$ (y), the same as the SYNCH
-CRD elements.
+matrix code. Every statement was checked against the MAD-X User's Guide
+(version 5.08.01) and the MAD-X Primer; the check is the table "Statement
+check" below. General MAD-X syntax is in `madx_reference.md`.
+
+How the SYNCH elements map onto MAD-X elements:
+
+- Magnet body. SYNCH describes each magnet as four sector slices of
+  0.722403 m with gradient (MAG elements, section 3.1). In MAD-X this is one
+  `SBEND` per magnet: `L` is the arc length of the reference orbit for a
+  sector bend, `ANGLE` the bend angle, `K1` $= (1/B\rho)\,\partial B_y/\partial x$
+  in m$^{-2}$. `K1` given in a bend is used in the thick bend transfer map,
+  "this is how a combined-function bend is made"; `K2` and `K1S` in a bend are
+  not in the map
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76]. So
+  `L` = 2.889612 m (the SYNCH length, 4 x 0.722403 m), `ANGLE` = $LB/(B\rho)$,
+  `K1` = $B'/(B\rho)$.
+- Sign of `K1`. Positive `K1` is horizontal focusing for either charge
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76, p. 79].
+  The F magnet focuses horizontally [booster_1973/01_p001-053 p. 11], so
+  `K1F` $> 0$ and `K1D` $< 0$; this follows from the role of the magnet, not
+  from the sign of $x$ in TM-405.
+- Weak focusing of the bend. The thick sector-bend map adds $h^2 = 1/\rho^2$
+  to the horizontal focusing, $K_x = K_1 + h^2$, $K_y = -K_1$ (convention of
+  this page; the recomputation of section 3.4 uses it). The MAD-X manual
+  pages in the wiki do not print the bend matrix; they state only that the
+  $1/\rho^2$ focusing of thin dipoles is switched on by `OPTION, THIN_FOC`
+  (default true)
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 45]. Do not add
+  $h^2$ to `K1` by hand.
+- Edges. The SYNCH CRD thin matrices with $a = \tan(\theta/2)/\rho$ are the
+  edge focusing of parallel end faces. In MAD-X: `E1` = `E2` = `ANGLE`/2 on
+  the `SBEND`; the manual states that `E1` = `E2` = half the bend angle gives
+  an `SBEND` with parallel faces (an `RBEND`)
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 77], which is
+  the Booster lamination geometry [booster_1973/01_p001-053 p. 11]. With the
+  defaults `FINT` = 0, `HGAP` = 0 the fringe field is the hard-edge
+  approximation [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 78],
+  as in SYNCH, whose CRD values equal $\tan(\theta/2)/\rho$ exactly (section
+  3.1). The edge matrix itself ($M_{21} = +\tan(E)/\rho$ in $x$,
+  $-\tan(E)/\rho$ in $y$ for $FINT = 0$) is not printed in the manual pages of
+  the wiki; it is the matrix used in the recomputation of section 3.4. Do not
+  also add `DIPEDGE` elements: a `DIPEDGE` is a thin edge for tracking that
+  belongs next to an `SBEND`, and `MAKETHIN` generates it from `E1`, `E2`
+  itself (`MAKEDIPEDGE` = true by default)
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 78-79],
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 172-173].
+- `RBEND` instead of `SBEND`. An `RBEND` is an `SBEND` with parallel faces
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 75, p. 77], so
+  `BF: RBEND, ANGLE:=ANGF, K1:=K1F, L=...;` without `E1`, `E2` describes the
+  same magnet. But the `L` of an `RBEND` is by default the straight chord
+  between entry and exit, converted internally to the arc length; with
+  `OPTION, RBARC=false` it is the arc length
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76],
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 45]. The Primer says
+  instead that "the length of a rectangular bending magnet is by default the
+  arc length" [madx_primer p. 5]; this contradicts the manual. Note (not in
+  source): the chords are $2\rho\sin(\theta/2)$ = 2.889009 m (F) and
+  2.889176 m (D); an `RBEND` with `L` = 2.889612 under the manual's default
+  would be 0.60 mm (F) and 0.44 mm (D) too long in arc length, and the ring
+  $48\times(0.60 + 0.44)$ = 49.8 mm too long. The `SBEND` form avoids the
+  question and keeps `L` equal to the SYNCH length, so it is used below.
+- Beam. `ENERGY` in `BEAM` is the total energy in GeV and must exceed the
+  rest mass; `PARTICLE` must be given as `PROTON` (the manual's default is
+  `POSITRON` [madx_users_guide/02_ch03-09_control_beam_seqedit p. 58-59]; the
+  Primer says the default is proton [madx_primer p. 9]; setting it
+  explicitly removes the conflict). A `BEAM` command must precede `USE`
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 58]. The strengths are
+  normalized (`ANGLE`, `K1`), so the optics do not depend on the `BEAM`
+  energy, except the PT-based columns (`DX`, `DPX`, `DQ1`, `DQ2`) through
+  $\beta_0$.
 
 ```madx
 ! Fermilab Booster, 1970 design lattice (SYNCH run 8004, 2/16/70),
@@ -584,6 +676,8 @@ K1F  :=  16.0761/296.500;        ! F gradient, +0.05421956 m^-2 (B' = 16.0761 kG
 K1D  := -17.1101/296.502;        ! D gradient, -0.05770652 m^-2 (B' = -17.1101 kG/m)
 
 ! combined-function sector magnets; parallel end faces: edge angle = angle/2
+! L = arc length (SBEND); K1 > 0 focuses in x; FINT = HGAP = 0 (hard edge,
+! as SYNCH). Do not add h^2 to K1: the bend map contains it.
 BF: SBEND, L:=LMAG, ANGLE:=ANGF, K1:=K1F, E1:=ANGF/2, E2:=ANGF/2;
 BD: SBEND, L:=LMAG, ANGLE:=ANGD, K1:=K1D, E1:=ANGD/2, E2:=ANGD/2;
 
@@ -596,15 +690,135 @@ MLS: MARKER;         ! centre of long straight: beta_x min, beta_y about max
 CELL:    LINE=(MSS, OSS, BF, OFD, BD, OLS, MLS, OLS, BD, OFD, BF, OSS);
 BOOSTER: LINE=(24*CELL);
 
+! ENERGY is the TOTAL energy in GeV: kinetic 8 GeV + proton mass.
+! (pmass is predefined in MAD-X; ENERGY = pmass + 8.0 is the same to 1e-7.)
 BEAM, PARTICLE=PROTON, ENERGY=0.938272+8.0;   ! total energy, GeV
-USE, PERIOD=BOOSTER;
+USE, PERIOD=BOOSTER;          ! expands the LINE into a sequence named BOOSTER
+! Optional: turn the expanded LINE into a real SEQUENCE (needed for SEQEDIT;
+! recommended by the manual). BARE writes only the sequence; the element
+! definitions above stay in memory.
+! SAVE, SEQUENCE=BOOSTER, FILE="booster_synch.seq", BARE;
+! CALL, FILE="booster_synch.seq";
+! USE, SEQUENCE=BOOSTER;
 SELECT, FLAG=TWISS, CLEAR;
 SELECT, FLAG=TWISS, COLUMN=NAME,S,BETX,ALFX,MUX,DX,DPX,BETY,ALFY,MUY;
-TWISS, FILE="booster_synch.tfs";
+TWISS, FILE="booster_synch.tfs";   ! periodic solution, rows at element exits
 ! expected: Q1 = 6.6998, Q2 = 6.7999, ALFA = 0.033718, GAMMATR = 5.4459;
 ! at MSS: BETX = 33.662, BETY = 5.2736, DX = 3.2067 (= 3.1890/0.994475);
 ! at MLS: BETX = 6.1217, BETY = 20.007, DX = 1.8516 (= 1.8414/0.994475).
+! DX is dx/dPT: multiply by beta0 = 0.994475 (BEAM above) to compare with
+! the SYNCH dispersion D = dx/(dp/p).
 ```
+
+Statement check (Note, not in source: my reading of the manual and the
+Primer against each statement of the block):
+
+| statement | rule in the sources | result |
+|---|---|---|
+| `LMAG := 2.889612;` and the other variables | `:=` makes a variable depend on its expression, `=` takes the value once [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 28], [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 72] | correct; `:=` lets a change of `LMAG` or of a field propagate to the elements |
+| `ANGF := LMAG*7.2588/296.500;` | $B$ in kG and $B\rho$ in kG m: the ratio is in m$^{-1}$, so the angle is in rad, the MAD-X unit [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76] | correct |
+| `K1F := 16.0761/296.500;` | `K1` in m$^{-2}$, positive = horizontal focusing [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76] | correct; kG/m over kG m gives m$^{-2}$ |
+| `BF: SBEND, L:=LMAG, ANGLE:=ANGF, K1:=K1F, E1:=ANGF/2, E2:=ANGF/2;` | attributes `L` (arc length), `ANGLE`, `K1`, `E1`, `E2` of `SBEND`; `E1` = `E2` = half angle gives parallel faces [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 75-77] | correct |
+| `OSS: DRIFT, L=0.6;` | [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 75] | correct |
+| `MSS: MARKER;` | [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 75] | correct |
+| `CELL: LINE=(...);` `BOOSTER: LINE=(24*CELL);` | `LINE` syntax and `n*` repetition [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 106-108] | correct; `USE` converts the line into a flat sequence of the same name [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 106] |
+| `BEAM, PARTICLE=PROTON, ENERGY=0.938272+8.0;` | `ENERGY` = total energy in GeV; `PARTICLE=PROTON` sets mass and charge [madx_users_guide/02_ch03-09_control_beam_seqedit p. 58-59]; `BEAM` before `USE` [madx_users_guide/02_ch03-09_control_beam_seqedit p. 58] | correct. `pmass` = 0.938272046 GeV in the manual's `VALUE` example [madx_users_guide/02_ch03-09_control_beam_seqedit p. 44], 0.93827208816 GeV in the 5.08.01 constant table [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 35] |
+| `USE, PERIOD=BOOSTER;` | `PERIOD` is an alias of `SEQUENCE` [madx_users_guide/02_ch03-09_control_beam_seqedit p. 46-47] | correct |
+| `SAVE, SEQUENCE=..., FILE=..., BARE;` then `CALL` | the manual's own recipe to turn a `LINE` into a "real" sequence [madx_users_guide/02_ch03-09_control_beam_seqedit p. 68-69] | optional; see the notes below |
+| `SELECT, FLAG=TWISS, CLEAR;` / `COLUMN=...` | [madx_users_guide/02_ch03-09_control_beam_seqedit p. 47-49] | correct |
+| `TWISS, FILE=...;` | without initial values, `TWISS` gives the periodic solution of the last `USE`d line or sequence [madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss p. 135] | correct |
+
+No syntax error, wrong attribute name or wrong unit was found in the block.
+The changes made in this revision are comments only (the `ENERGY`
+convention, the optional `SAVE`/`CALL` lines, the $\beta_0$ factor for `DX`).
+
+Comparing the MAD-X output with Table B-I (section 3.3):
+
+- Dispersion. SYNCH prints $D = \partial x/\partial\delta$. MAD-X `DX` is
+  $\partial x/\partial p_t$ [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 22],
+  and $p_t \approx \beta_0\delta$
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 272-273],
+  so the MAD-X dispersion "is divided by the relativistic beta"
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 269].
+  Multiply `DX` and `DPX` by $\beta_0$ before comparing with the SYNCH
+  columns XEQ, DXEQ. $\beta_0$ is that of the `BEAM` of the MAD-X run. The
+  SYNCH run is at $B\rho$ = 296.5 kG m, 8 GeV kinetic, $\beta_0$ = 0.994475;
+  with the block above, $D$ = 0.994475 x `DX` (`DX` = 3.2067 m at the short
+  straight centre gives $D$ = 3.1890 m). Note (not in source): the SYNCH $D$
+  is with respect to $\Delta p/p$ and is the same at every energy for fixed
+  normalized strengths; if MAD-X is run at 0.8 GeV, use $\beta_0$ = 0.841811
+  (`DX` = 3.7883 m at the short straight centre, section 3.4).
+- Chromaticity. `DQ1`, `DQ2` are $\partial Q/\partial p_t$; the usual
+  chromaticity is $\beta_0$ x `DQ1`
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 22-23].
+  `DDX`, `DDPX` are $\tfrac12\partial^2x/\partial p_t^2$
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 23],
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 269].
+- Momentum compaction. `ALFA` and `GAMMATR` in the SUMM table are called
+  "momentum compaction factor" and "transition energy", without a formula
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 23]; the
+  TWISS chapter gives no formula either
+  [madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss p. 134-135]. The
+  manual pages do not say whether `ALFA` is computed from `DX` or from
+  $\beta_0\,$`DX`. The expected values 0.033718 / 5.4459 assume the usual
+  $\alpha_c = \frac1C\oint D\,h\,ds$. Note (not in source): if MAD-X used
+  `DX` without the $\beta_0$ factor, it would print 0.033905 / 5.4308 at
+  8 GeV and 0.040054 / 4.9966 at 0.8 GeV. Test: run the block at
+  `ENERGY = 0.938272+0.8` as well; the linear optics do not depend on the
+  energy, so `ALFA` must stay 0.033718 if it is the usual $\alpha_c$.
+- Positions. `TWISS` rows are at the exit of each element unless `TWISS,
+  CENTRE` is used [madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss p. 133];
+  the SYNCH rows are at the entry of the named element (section 3.3). So the
+  MAD-X row of an element matches the SYNCH row of the next element: the
+  `$START` row and the `MSS` row ($s$ = 0) match SYNCH row 1; the row of the
+  first `BF` ($s$ = 3.48961 m, after the exit edge) matches SYNCH row 9; the
+  `MLS` row matches row 19.
+
+Choices that the manual leaves open (Note, not in source, except where cited):
+
+- Fringe fields. `FINT` = `HGAP` = 0 reproduces the SYNCH hard-edge model.
+  The real magnets have shaped ends and full gaps of 1.64 in (F) and 2.25 in
+  (D) at the centre (section 4.4). A more physical model would set `HGAP`
+  (half gap) = 0.0208 m (F) and 0.0286 m (D) and a `FINT` from the manual's
+  list (1/6 linear drop-off, 0.4 clamped Rogowski, 0.7 unclamped Rogowski,
+  0.45 square-edged non-saturating, 0.5 if `FINT` is given without value)
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 78]. No
+  source gives a measured fringe-field integral for the Booster magnets. A
+  non-zero `FINT` changes the vertical edge focusing, so the tunes move away
+  from the SYNCH values; it is not part of the 1970 design model.
+- Magnet length. `L` = 2.889612 m (SYNCH model) or the measured effective
+  lengths of Table B-II (section 3.6); the tunes differ by up to 0.2.
+- `SBEND` or `RBEND` (see above; `SBEND` used).
+- `LINE` or `SEQUENCE`. The manual keeps lines for backward compatibility,
+  recommends converting them to sequences (for example with `SAVE`) early in
+  the design, and strongly discourages sequence editing on a sequence
+  expanded from a line; only sequences can be saved
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 106].
+  `SEQEDIT` commands such as `CYCLE` (start the ring at another marker)
+  need a sequence [madx_users_guide/02_ch03-09_control_beam_seqedit p. 64-65].
+  `MAKETHIN` needs an active (`USE`d) sequence with the default positioning
+  `REFER=centre`
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 172];
+  whether a sequence expanded from a `LINE` meets this is not stated. The
+  `SAVE ... BARE` / `CALL` lines in the block give a real sequence; check
+  that the saved file uses `REFER=centre` (the default
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 110]) before
+  `MAKETHIN`. For `TWISS` and `MATCH` the line is enough: the manual's matching
+  examples use `USE, PERIOD=insert; MATCH, SEQUENCE=insert;` on a beam line
+  [madx_users_guide/05_ch21_ch23_match_aperture p. 145].
+- Start point. The line starts at the centre of the short straight (`MSS`).
+  To start at the centre of the long straight (as the commented start values
+  of the script suggest, section 9), write the period as
+  `CELL: LINE=(MLS, OLS, BD, OFD, BF, OSS, MSS, OSS, BF, OFD, BD, OLS);`, or
+  use `SEQEDIT` with `CYCLE, START=...`, which needs a marker as start
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 65].
+- Bend direction. All 96 bends have the same sign. Positive angles bend to
+  the right [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76],
+  that is clockwise seen from above (Note: follows from "to the right" with
+  $y$ up), and give `DX` > 0. The real beam circulates counterclockwise in
+  the Rookie Book plan view (section 2). This matters for `SURVEY`, not for
+  `TWISS`. A lattice written with negative angles gives `DX` < 0; this
+  would explain the script's `etax` plot axis from -3.5 to 0 (inference).
 
 Notes on this translation (not in source):
 - Centre positions for a `SEQUENCE` with `REFER=CENTRE` in one period
@@ -616,17 +830,32 @@ Notes on this translation (not in source):
   $1 + 1.5\times10^{-6}$.
 - The driver script `booster_simplified.madx` uses `use, sequence=booster`,
   `BOOSTER$START` and the variables `k1Lfs`, `k11dl`, `k2lfs`, `k2ldl`
-  (section 9). MAD-X converts a `LINE` into a sequence of the same name when
-  it is used; I would need to check that `match, sequence=booster` and
-  `makethin` accept it without writing an explicit `SEQUENCE`. The source
-  does not say what the four variables are. One assignment that makes the
-  script runnable (an illustration, not the real machine): `k1Lfs := K1F*LMAG;`
-  and `k1ldl := K1D*LMAG;` with `K1:=k1Lfs/LMAG` in BF and `K1:=k1ldl/LMAG`
+  (section 9). `USE` converts a `LINE` into a sequence of the same name
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 106], so
+  `use, sequence=booster`, `BOOSTER$START`, `twiss` and `match,
+  sequence=booster` work on it (matching on a `USE`d beam line is the
+  manual's own example [madx_users_guide/05_ch21_ch23_match_aperture p. 145]).
+  For `makethin` use the `SAVE ... BARE` / `CALL` route of the block above
+  (see "LINE or SEQUENCE"). The source does not say what the four variables
+  are. One assignment that makes the script runnable (an illustration, not
+  the real machine), written in the Primer's pattern of an immediate
+  variable that enters the element through a deferred expression
+  (`kqf = ...;` with `k1:=kqf` [madx_primer p. 19]): `k1Lfs = K1F*LMAG;`
+  and `k1ldl = K1D*LMAG;` with `K1:=k1Lfs/LMAG` in BF and `K1:=k1ldl/LMAG`
   in BD (and the script's `k11dl` corrected to `k1ldl`), plus thin
-  sextupoles `SXF: MULTIPOLE, KNL:={0,0,k2lfs};` at MSS and
-  `SXD: MULTIPOLE, KNL:={0,0,k2ldl};` at MLS. The real machine has its
-  chromaticity sextupoles in the odd short straights and in L4, L10, L18
-  [booster_rookie_book/02_p047-086 p. 52].
+  sextupoles `SXF: MULTIPOLE, KNL:={0,0,k2lfs};` next to MSS and
+  `SXD: MULTIPOLE, KNL:={0,0,k2ldl};` next to MLS (both markers then need a
+  `MULTIPOLE` beside them in `CELL`), with `k2lfs = 0; k2ldl = 0;` as start
+  values. `KNL` lists integrated strengths from order 0, so the third entry
+  is $K_2L$ in m$^{-2}$
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 82]. The
+  element strengths must be deferred (`:=`); otherwise `MATCH` computes the
+  variables but the elements do not use them [madx_primer p. 13]. The
+  earlier version of this note wrote `k1Lfs := K1F*LMAG;`; a variable that
+  `VARY` changes should be a plain value (`=`), as in the Primer; the manual
+  pages do not say what `VARY` does to a variable defined by an expression.
+  The real machine has its chromaticity sextupoles in the odd short
+  straights and in L4, L10, L18 [booster_rookie_book/02_p047-086 p. 52].
 - The commented-out start values in the script, $\beta_x = 6.138$ m,
   $\beta_y = 20.082$ m, $\alpha = 0$ [booster_simplified_madx l. 69-72],
   are close to the SYNCH long-straight centre (6.122 m, 20.007 m). So the
@@ -635,9 +864,13 @@ Notes on this translation (not in source):
   [booster_simplified_madx l. 41], which suggests negative bend angles in
   that file. Both are inferences.
 - Natural chromaticity: not printed in any source. Compute it in MAD-X from
-  this lattice; the real magnets have a sextupole component in the pole
-  shape and shaped ends [booster_1973/01_p001-053 p. 11], so the linear model
-  does not give the machine chromaticity.
+  this lattice (`DQ1`, `DQ2` times $\beta_0$, see above); the real magnets
+  have a sextupole component in the pole shape and shaped ends
+  [booster_1973/01_p001-053 p. 11], so the linear model does not give the
+  machine chromaticity. A `K2` given in the `SBEND` would not help: `K2` is
+  not used in the bend transfer map
+  [madx_users_guide/03_ch10-14_elements_beamlines_sequences p. 76]; a
+  sextupole component must be a thin `MULTIPOLE` or a `SEXTUPOLE`.
 
 ### 3.6 Variant built from the measured magnet data
 
@@ -1363,7 +1596,11 @@ stop ;
 - Beam (l. 2-12): `kinetic = 8.` (GeV); `etotal = pmass + kinetic`,
   `momentum`, `beta`, `betagamma` computed and printed; `Beam, particle =
   proton, energy = etotal`. No emittance, intensity or bunch length in the
-  `Beam` command [booster_simplified_madx l. 2-12]. Note (from the source
+  `Beam` command [booster_simplified_madx l. 2-12]. This is the correct use of
+  `BEAM`: `ENERGY` is the total energy in GeV, `PARTICLE=proton` sets mass
+  and charge [madx_users_guide/02_ch03-09_control_beam_seqedit p. 58-59], and
+  `pmass` is a predefined constant in GeV
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 44]. Note (from the source
   page): $E$ = 8.938272 GeV, $pc$ = 8.888889 GeV, $\beta_{rel}$ = 0.994475,
   $\gamma$ = 9.526312, $\beta\gamma$ = 9.473680, $B\rho$ = 29.650 T m.
 - Dispersion (l. 14-16): `etax := beta*table(twiss,dx)` and
@@ -1371,7 +1608,15 @@ stop ;
   These are deferred expressions evaluated row by row when listed as Twiss
   columns. MAD-X `DX` is $dx/dp_t$; $D = \beta_{rel}\,$`DX` is the dispersion
   with respect to $\Delta p/p$. The correction is 0.55 % at 8 GeV and 16 % at
-  0.8 GeV ($\beta_{rel}$ = 0.8418) [booster_simplified_madx l. 14-16].
+  0.8 GeV ($\beta_{rel}$ = 0.8418) [booster_simplified_madx l. 14-16]. The
+  manual confirms both points: `DX` is $\partial x/\partial p_t$ and must be
+  multiplied by $\beta$ to give the dispersion of the literature
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 22],
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 269];
+  a user variable defined with `:=` from `table(twiss, column)` and listed in
+  `SELECT, FLAG=twiss, COLUMN=...` is written row by row into the Twiss table
+  (manual example `sig1 := sqrt(beam->ex*table(twiss,betx));`)
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 49].
 - Base Twiss (l. 18-22): periodic Twiss of `booster` (closed solution, no
   initial conditions), columns name, s, betx, alfx, mux, etax, detax, bety,
   alfy, muy, written to `booster.outx` [booster_simplified_madx l. 18-22].
@@ -1390,11 +1635,21 @@ stop ;
 - Thin lattice (l. 48-60): the `select, flag=makethin` lines are all commented
   out; `makethin, sequence = booster, style = teapot;` then `use` and a Twiss
   of the thin lattice to `booster_thin.tfs`. With no active select, MAD-X uses
-  its default slicing (one slice per element, per the source page).
+  its default slicing (one slice per element, per the source page). The
+  manual gives the defaults: one thin slice at the element centre,
+  `THICK=false`, `STYLE=teapot`, `MAKEDIPEDGE=true`; the sliced sequence
+  replaces the original under the same name and needs a new `USE`
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 172-174].
+  The script's `makethin` and `use` lines follow this syntax.
 - Beam distribution (l. 63-83): "These are just example values -- no true
   significance": `e95n = 16e-6` (95 % normalized emittance), `e95 = e95n *
   pmass/momentum` (95 % geometric), `sigmap = 0.1/100` (not used later);
-  `bx0`, `by0` from `table(twiss, BOOSTER$START, betx/bety)`; commented
+  `bx0`, `by0` from `table(twiss, BOOSTER$START, betx/bety)` (the manual form
+  `table(table, element, column)`
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 32-34];
+  `<name>$START` is the marker MAD-X puts at the start of an expanded
+  sequence, as in the row `FIVECELL$START` of a manual example
+  [madx_users_guide/04_ch15_ch18-20_tfs_plot_survey_twiss p. 138-139]); commented
   fixed values `bx0 = 6.138`, `ax0 = 0`, `by0 = 20.082`, `ay0 = 0`;
   `sigmax = sqrt(bx0*e95/6)`, `sigmay = sqrt(by0*e95/6)`
   [booster_simplified_madx l. 63-83]. Note (from the source page): for a 2D
@@ -1404,7 +1659,11 @@ stop ;
   1.31 mm, $\sigma_y$ = 2.38 mm.
 - Tracking (l. 85-178): `track` with `update`, `onetable`, `dump`, `recloss`,
   `onepass`, `aperture` all true; an empty per-turn macro `tr$macro`; 10
-  protons, 10 turns; seed `eoption, seed = 32754`; truncation at 3.035
+  protons, 10 turns; seed `eoption, seed = 32754` (the `EOPTION` seed
+  initialises the MAD-X random generator used by `ranf()` and is shared with
+  `TRACK` and `COPTION`
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 182],
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 31]); truncation at 3.035
   $\sigma$ ("99 % value of Gaussian": $\sqrt{2\ln100} = 3.0349$); a `while`
   loop draws $r = \sigma\sqrt{-2\ln u_1}$, $\phi = 2\pi u_2$, sets
   $x = r\cos\phi$, $p_x = (r\sin\phi - \alpha_0 x)/\beta_0$, adds offsets
@@ -1427,19 +1686,39 @@ the source:
    one quadrupole family for two tunes. Not confirmable without the lattice
    file.
 3. `tab;e(...)` instead of `table(...)` (l. 74, 76): the `;` ends the
-   statement, so `ax0` and `ay0` are set to an undefined variable `tab` (zero
-   if MAD-X treats undefined variables as zero), and `e(twiss, ...)` is an
-   invalid statement. Effect: $\alpha_{x0} = \alpha_{y0} = 0$ in the
+   statement [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 26],
+   so `ax0` and `ay0` are set to an undefined variable `tab` (zero
+   if MAD-X treats undefined variables as zero; the manual pages do not say,
+   but `OPTION, VERIFY` "issues a warning if an undefined variable is used"
+   and is false by default, so no warning is printed
+   [madx_users_guide/02_ch03-09_control_beam_seqedit p. 45]), and
+   `e(twiss, ...)` is an invalid statement. Effect: $\alpha_{x0} = \alpha_{y0} = 0$ in the
    distribution, correct only if the sequence starts at a symmetry point (which
    the SYNCH-type lattice does at both straight centres).
-4. Line 46 is a row of `*` without `!` or `//`; whether MAD-X accepts it as a
-   comment needs checking.
+4. Line 46 is a row of `*` without `!` or `//`. MAD-X comments are only `!`
+   or `//` (rest of the line) and `/* ... */`
+   [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 26],
+   [madx_primer p. 3], so the row is not a comment. A statement ends only at
+   `;` and may span several lines
+   [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 26];
+   lines 48-53 are `!` comments, so the row of `*` and the `makethin` command
+   of l. 54 form one statement,
+   `****************************makethin, sequence = booster,style = teapot;`.
+   The manual does not say how MAD-X reacts; the likely result is an error
+   message for that statement and no `MAKETHIN`, so the following `use`,
+   `twiss` and `track` would run on the thick lattice, while MAD-X tracking
+   needs thin lenses [madx_primer p. 16]. Fix: put `!` in front of l. 46.
 5. The comment on l. 165-166 says the following plot is commented out, but
    `setplot` and `plot` (l. 168-176) are active.
-6. `e95n : = ...` and `nprotons : =10` write `:=` with a space; whether MAD-X
-   accepts this needs checking (MAD-X removes blanks in most statements).
+6. `e95n : = ...` and `nprotons : =10` (and `bx0 : = ...`, `sigmax : = ...`)
+   write `:=` with a space. The manual says blanks may act as separators
+   outside `{...}` [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 26]
+   and defines only `=` and `:=` for variables
+   [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 28];
+   whether `: =` is read as `:=` is not stated. Write `:=` without a blank.
 7. `x0`, `px0`, `y0`, `py0`, `pts` (l. 135, 136, 146, 147, 152) are not
-   defined; undefined MAD-X variables are taken as zero, so the beam is centred
+   defined; if undefined MAD-X variables are taken as zero (the manual pages
+   in the wiki do not say; see item 3), the beam is centred
    with $p_t = 0$.
 8. `sigmap` (l. 66) is defined but unused; there is no longitudinal
    distribution.
@@ -1451,6 +1730,27 @@ Further points (Note, not in source):
   and betas will then differ from the thick ones. Using the commented
   `select, flag=makethin, class=sbend, slice=...` lines with several slices is
   safer; compare `booster.outx` with `booster_thin.tfs` before tracking.
+  The manual's guidance for bends: `THICK=false`, `MAKEDIPEDGE=true` for
+  thin tracking (thin slices plus `DIPEDGE` edges); `THICK=true`,
+  `MAKEDIPEDGE=false` for optics studies with `TWISS` only; compare tunes
+  before and after slicing and rematch tunes and chromaticity
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 174-175].
+  The script's commented line `select, flag = makethin, class = sbend,
+  thick=true;` would keep the bends thick; "tracking generally requires full
+  slicing, with a possible exception for dipole and quadrupole magnets"
+  [madx_users_guide/06_ch24-26_ch37-39_makethin_errors_correction_pitfalls p. 173].
+  The script's `class = quadrupole` lines do nothing for the SYNCH-type
+  lattice, which has no `QUADRUPOLE` elements. Thin dipole slices keep the
+  $1/\rho^2$ weak focusing only with `OPTION, THIN_FOC` = true (the default)
+  [madx_users_guide/02_ch03-09_control_beam_seqedit p. 45].
+- `match` (l. 26-33) follows the Primer's form (`VARY`, `GLOBAL` with `Q1`,
+  `Q2`, `DQ1`, `DQ2`, `LMDIF`) [madx_primer p. 13]. The matched variables are
+  used by later `TWISS` runs only if the lattice file puts them into the
+  elements through deferred expressions (`K1:=...`) [madx_primer p. 13]. The
+  targets `dq1 = dq2 = 0` are zero in either convention ($\partial Q/\partial
+  p_t$ or $\partial Q/\partial\delta$); non-zero chromaticity targets would
+  need the factor $1/\beta_0$ (MAD-X `DQ1` = $\xi/\beta_0$,
+  [madx_users_guide/01_contents_ch01-02_conventions_command_format p. 22-23]).
 - The `plot` command sits inside the `track ... endtrack` block (l. 170-176).
   I would need to check whether MAD-X accepts `plot` there or only after
   `endtrack`.
@@ -1463,8 +1763,11 @@ Further points (Note, not in source):
 
 Note (not in source): load the MAD-X block of section 3.5 before this script
 (with `BOOSTER` defined, the matching variables tied to the magnet strengths
-or to sextupole families as described there, `k11dl` corrected and the
-`tab;e` typos fixed). The base Twiss should then reproduce the check values of
+or to sextupole families as described there, `k11dl` corrected, the
+`tab;e` typos fixed, `!` added in front of the row of `*` on l. 46, and
+`: =` written as `:=`). Remove the `BEAM` and `USE` of the section 3.5 block
+or keep them; the script issues its own `Beam` and `use`. General MAD-X
+syntax for the commands of the script is in `madx_reference.md`. The base Twiss should then reproduce the check values of
 section 3.4 ($Q_x$ = 6.6998, $Q_y$ = 6.7999, `etax` = 3.1890 m at the short
 straight centre). The match target 6.785 / 6.810 is close to the tunes used in
 the PIP-II painting simulation (6.8 / 6.81)
@@ -1619,5 +1922,12 @@ Requirement by requirement (numbers from `master_prompt.txt`):
 - The PIP-II proposal to shorten the gradient magnets by about 30 % does not
   say how their bending and focusing would be restored
   [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 179].
-- The MAD-X translation in section 3.5 has not been run in MAD-X; only an
-  independent matrix calculation checked it.
+- The MAD-X translation in section 3.5 has not been run in MAD-X; an
+  independent matrix calculation checked its optics, and its syntax was
+  checked against the MAD-X User's Guide 5.08.01 and the Primer. Points the
+  manual pages leave open and that only a run can settle: whether `ALFA` is
+  computed from `DX` or from $\beta_0\,$`DX`; whether a sequence expanded
+  from a `LINE` is accepted by `MAKETHIN`; how MAD-X reacts to the row of
+  `*` and to `: =` in `booster_simplified.madx`. The Primer and the manual
+  disagree on the default `BEAM` particle and on the default meaning of the
+  `RBEND` length (section 3.5).
