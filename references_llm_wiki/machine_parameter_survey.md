@@ -1,8 +1,8 @@
 ---
 topic: machine_parameter_survey
 scope: Side-by-side parameter tables (general, lattice, magnets, RF, beam) for every machine and design in the references, one row per machine, same units per column, origin of every cell; plus full copies of the survey tables printed in the review papers and design reports.
-sources: [tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, eldred_valishev_rcs, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/04_sec2.2.5b-2.2.7_rcs_space_charge_transport, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies, jparc_tdr/08_sec3.2.2_rcs_injection_collimation_extraction_hardware, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, booster_1973/02_p054-097, booster_1973/03_p098-122, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_simplified_madx, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, nagaitsev_lebdev_rcs, padidar_lattice_optimization, chou_rcs, teng_transition_design, trbojevic_transition_design, gupta_transition_design, alpha_c_tutorial, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/12_appendix_lattice_files]
-updated: 2026-12-08
+sources: [tang_ring_design, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, eldred_valishev_rcs, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/03_sec2.2.4-2.2.5a_rcs_rf_space_charge, jparc_tdr/04_sec2.2.5b-2.2.7_rcs_space_charge_transport, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies, jparc_tdr/08_sec3.2.2_rcs_injection_collimation_extraction_hardware, jparc_tdr/09_sec3.2.3-3.2.6_rcs_vacuum_instrumentation_transport, jparc_tdr/10_sec3.3_mr_components, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, booster_1973/01_p001-053, booster_1973/02_p054-097, booster_1973/03_p098-122, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_simplified_madx, bar_rf_booster_tunnel, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/04_ch06-12_loss_injection_civil, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, protondriver2_2002/06_ch17-21_mi_magnets_systems, nagaitsev_lebdev_rcs, padidar_lattice_optimization, chou_rcs, teng_transition_design, trbojevic_transition_design, gupta_transition_design, alpha_c_tutorial, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/07_ch3.2-3.3_vacuum_power_supplies, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/12_appendix_lattice_files, syphers_eldred_rcs_design, eldred_shiltsev_sc, johnson_pip2_injection, kapin_extraction]
+updated: 2026-12-10
 ---
 
 # Machine parameter survey
@@ -25,7 +25,13 @@ VI, IX; Eldred-Valishev Tables 1, 2, 3, 5, 6, 7; Proton Driver II Tables 1.1,
 of Table 14; Nagaitsev-Lebedev Tables I and III; PIP-II Tables 2.13, 2.20;
 the BAR tables; Booster Tables A-1, H-I and the Rookie Book parameter list;
 Main Injector Technical Design Handbook Tables 1-1 and 1-2, the straight
-section list and the MAD 8 ring summary of its lattice appendix).
+section list and the MAD 8 ring summary of its lattice appendix; the 2022
+Fermilab upgrade-path report (Ainsworth, ..., Syphers, ..., file
+Syphers_Eldred_RCS_Design) Tables II to VIII; Eldred-Lebedev-Seiya-Shiltsev
+Table I of the operating Booster in 2019).
+Table 6 collects the injector linacs (PIP-II and its 2 GeV extension, the
+400 MeV Booster linac), because their pulse length, current and emittance set
+the injection conditions of the ring.
 The J-PARC chapter 10 parameter lists are long; their main values are in
 Tables 1 to 5 here, and the hardware detail belongs to
 `reference_lattices.md`, `magnets_rapid_cycling.md` and
@@ -37,7 +43,7 @@ kinematics, so that every other row can be compared with it.
 Neighbouring topic pages hold the full treatment of each subject; this page
 only tabulates:
 - `requirements_checklist.md`: entry page, kinematics and requirement-by-requirement summary.
-- `reference_lattices.md`: element-by-element descriptions of PD2, Chou, Nagaitsev-Lebedev, Eldred-Valishev, Eldred-Padidar, J-PARC RCS and main ring.
+- `reference_lattices.md`: element-by-element descriptions of PD2, Chou, Nagaitsev-Lebedev, Eldred-Valishev, Eldred-Padidar, J-PARC RCS and main ring, and the 570 m upgrade-path RCS and accumulator ring (rows SE-RCS, SE-AR here).
 - `existing_booster_lattice_and_magnets.md` and `existing_booster_rf_injection_extraction.md`: the present Booster in full.
 - `transition_energy_and_momentum_compaction.md`, `transition_free_lattices.md`: gamma-t theory and transition-free constructions (Teng, Trbojevic, Gupta, missing bend).
 - `magnets_rapid_cycling.md`: magnet design, field limits, power supplies, full magnet tables.
@@ -109,6 +115,22 @@ only tabulates:
   `[main_injector_1994/12_appendix_lattice_files p. 529]`. All its
   emittances are 95 % normalized
   [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 7].
+- **Slides.** For `johnson_pip2_injection` the "page" is the slide number;
+  for `kapin_extraction` the PDF page equals the slide number.
+- **Upgrade-path report.** The source slug `syphers_eldred_rcs_design` is
+  the 2022 report "An Upgrade Path for the Fermilab Accelerator Complex"
+  (Ainsworth et al., TM-2754); its rows are SE-RCS (the 8 GeV RCS), SE-AR
+  (the 2 GeV accumulator ring) and MI-SE (the Main Injector in that
+  scenario). It does not state the sign convention of $\alpha_c$; its values
+  are positive [syphers_eldred_rcs_design p. 37]. Its space-charge tune shift
+  is printed "0.20" in Table IV and "-0.2" in the text (p. 32-33); same
+  quantity.
+- **Booster 2019.** `eldred_shiltsev_sc` (Eldred, Lebedev, Seiya, Shiltsev,
+  2020) gives the operating Booster in 2019 (0.4 GeV, 15 Hz); its values go
+  into row BST-400. Its emittances are rms normalized in "π µm" (= π mm mrad)
+  and it gives 12 π µm for 95 % [eldred_shiltsev_sc p. 2], so 95 % = 6 x rms
+  in that source. Its tune shift is a magnitude; the sign (negative) is
+  omitted [eldred_shiltsev_sc p. 9].
 - **Conflicts**: when two sources, or two places in one source, give
   different values, the cell lists all of them, each with its origin.
 - `Note (not in source):` lines hold my own arithmetic (unit conversions,
@@ -131,7 +153,12 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
    1.5 T dipoles, 10 T/m quadrupoles
    [protondriver2_2002/01_ch01-03_layout_optics p. 19, 25, 27]). PD2 is the
    only transition-free 474.2 m lattice in the references. No reference ring
-   combines 474.2 m, 0.8 to 8 GeV, 20 Hz and no transition crossing.
+   combines 474.2 m, 0.8 to 8 GeV, 20 Hz and no transition crossing. The
+   closest 20 Hz transition-free design is the 2022 upgrade-path RCS (SE-RCS):
+   2 to 8 GeV, 20 Hz, 570 m (at most 570 m in Table IV), 8 superperiods of
+   FODO arcs with missing dipoles between triplets, $\beta_{max}$ 19 m,
+   $D_{max}$ 0.7 m, $\alpha_c$ = 3.0e-3, 1.0 T dipoles, 14 T/m quadrupoles,
+   1.2 MV from 20 cavities [syphers_eldred_rcs_design p. 15, 32, 37, 38].
 2. Transition-free 8 GeV designs with real $\gamma_t$ above extraction:
    PD2 $\gamma_t$ = 13.8 ($\alpha_c$ = 0.00528)
    [protondriver2_2002/01_ch01-03_layout_optics p. 29]; Nagaitsev-Lebedev
@@ -139,7 +166,10 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
    $\gamma_t$ = 18.6 [chou_rcs p. 1-2]; Eldred-Valishev (11 GeV extraction)
    transition energy 12.5 GeV (Table 5) or 13 GeV (Table 1)
    [eldred_valishev_rcs p. 19, 7]; Eldred-Padidar constraint
-   $\alpha_c \le 5.5\times10^{-3}$ [padidar_lattice_optimization p. 3, 9].
+   $\alpha_c \le 5.5\times10^{-3}$ [padidar_lattice_optimization p. 3, 9];
+   SE-RCS $\alpha_c$ = 3.0e-3 [syphers_eldred_rcs_design p. 37] (Note:
+   $\gamma_t$ = 18.3), obtained by "tight focusing combined with the
+   'missing dipole' feature" [syphers_eldred_rcs_design p. 36].
    PD2 states the requirement as $\gamma_t > 9.5$, i.e. $\alpha_c < 0.011$
    [protondriver2_2002/01_ch01-03_layout_optics p. 23].
 3. Imaginary-$\gamma_t$ (negative $\alpha_c$) rings in the references: the
@@ -158,16 +188,24 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
    [nagaitsev_lebdev_rcs p. 4]; Eldred-Padidar 17.80 m after optimization
    (29.91 m before) [padidar_lattice_optimization p. 16]; Eldred-Valishev 13 m
    arc, 30 m straight [eldred_valishev_rcs p. 19]; J-PARC RCS 26.3 m
-   [jparc_tdr/12_ch10a_parameter_list p. 740]. The present Booster has
-   33.7/20.5 m [booster_rookie_book/01_p001-046 p. 3].
+   [jparc_tdr/12_ch10a_parameter_list p. 740]; SE-RCS 19/19 m with arc
+   FODO cells of about 8.7 m (fig.) in a 570 m ring
+   [syphers_eldred_rcs_design p. 36, 37]; SE accumulator ring 32/32 m
+   [syphers_eldred_rcs_design p. 37]. The present Booster has 33.7/20.5 m
+   [booster_rookie_book/01_p001-046 p. 3; eldred_shiltsev_sc p. 2].
 5. Peak dispersion: Eldred-Padidar about 0.37 m (fig.); Nagaitsev-Lebedev
-   about 0.6 m (fig.); Eldred-Valishev 1.2 m (about 1.0 m in the figure);
+   about 0.6 m (fig.); SE-RCS 0.7 m; SE accumulator ring 3.3 m
+   [syphers_eldred_rcs_design p. 37]; Eldred-Valishev 1.2 m (about 1.0 m in the figure);
    Chou 2.4 m; PD2 2.52 m; Booster 3.2 m; J-PARC main ring 3.0 m; J-PARC RCS
    5.555 m (origins in the lattice table).
 6. Peak dipole fields: PD2 1.5 T (1.49 T in Table 3.2.1), Chou 1.5 T,
    Eldred-Padidar 1.4 T bound, J-PARC RCS 1.1 T at 25 Hz (Wei prints 1.4 T),
    Nagaitsev-Lebedev 0.874 T at 10 Hz, J-PARC main ring 1.9 T at 0.3 Hz,
-   Booster about 0.67 to 0.73 T (origins in the dipole table). Field limits
+   Booster about 0.67 to 0.73 T (origins in the dipole table); SE-RCS 1.0 T
+   at 20 Hz (0.31 T at 2 GeV injection, 43 T/s peak $\dot B$, against 35 T/s
+   for the PIP-II Booster), and 1.4 T for its 12 GeV option, called "a
+   reasonable maximum dipole field in line with the maximum field of the
+   Main Injector dipole" [syphers_eldred_rcs_design p. 15, 37, 40]. Field limits
    stated by the reviews: about 1 T for linear inductance [tang_ring_design
    p. 19]; about 1.2 T and 50 T/s for RCS [wei_ring_design/01_p001-028
    p. 21]; laminated magnets with stranded coils up to 50 Hz and 1.5 T
@@ -181,9 +219,13 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
    290 to 410 mm bores [jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies
    p. 428]; J-PARC main ring 18 T/m with 130 mm bore
    [jparc_tdr/10_sec3.3_mr_components p. 523]; Eldred-Padidar bound
-   $K_1 \le 1.2$ m$^{-2}$ [padidar_lattice_optimization p. 4, 7].
+   $K_1 \le 1.2$ m$^{-2}$ [padidar_lattice_optimization p. 4, 7]; SE-RCS
+   14 T/m at 8 GeV, 20 T/m for the 12 GeV option, with a 7.0 cm beam pipe
+   [syphers_eldred_rcs_design p. 37, 40].
 8. Repetition rates: J-PARC RCS 25 Hz, CSNS 25 Hz, ISIS 50 Hz (RCS), SNS
-   60 Hz (accumulator, no ramp), PIP-II Booster 20 Hz, PD2 15 Hz,
+   60 Hz (accumulator, no ramp), PIP-II Booster 20 Hz, SE-RCS 20 Hz (30 Hz
+   option) [syphers_eldred_rcs_design p. 32, 40], PD2 15 Hz,
+   present Booster 15 Hz [eldred_shiltsev_sc p. 2],
    Eldred-Valishev 15 Hz (30 Hz said possible with ceramic pipe
    [eldred_valishev_rcs p. 13]), Nagaitsev-Lebedev 10 Hz.
 9. RF at 20 Hz in the 474.2 m Booster: 1.2 MV total required, 22 cavities
@@ -193,18 +235,28 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
    [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73]. PD2 at
    15 Hz: 1.05 MV with 20 modified Booster cavities
    [protondriver2_2002/02_ch04_beam_dynamics p. 51]. Booster harmonic number
-   84 [booster_rookie_book/01_p001-046 p. 3].
+   84 [booster_rookie_book/01_p001-046 p. 3; eldred_shiltsev_sc p. 2].
+   SE-RCS at 20 Hz (2 to 8 GeV, 570 m): 1.2 MV, 20 cavities at 60 kV, 2.5 m
+   flange to flange; up to 8 such cavities fit in each 20 m of
+   dispersion-free straight per superperiod; 30 Hz needs 1.9 MV and 32
+   cavities [syphers_eldred_rcs_design p. 37, 38, 40].
 10. Long straights: PD2 2 x 75.44 m (7 cells of 10.777 m, about 7.1 m free
     per cell); Chou 3 x 42.108 m with 24 free drifts of 7.55 m; J-PARC RCS
     3 insertions of about 44.7 m (fig.) with about 7 m between quadrupoles;
     J-PARC MR 3 x 116.1 m; SNS 12.5 m doublet drifts; Eldred-Valishev
-    longest insertion 6.5 m; Booster 24 x 6 m (about 5.7 m usable) (origins in
-    the lattice table).
+    longest insertion 6.5 m; Booster 24 x 6 m (about 5.7 m usable; 5.68 m),
+    with the PIP-II injection straight L11 lengthened to 6.82 m flange to
+    flange [johnson_pip2_injection p. 8, 10]; SE-RCS one injection insertion
+    of 12 m (Table V) or 10 m (text) plus 2 x 5.3 m per superperiod, about
+    20 m dispersion-free per superperiod; SE accumulator ring 17 m injection
+    straight [syphers_eldred_rcs_design p. 36, 37, 38] (other origins in the
+    lattice table).
 11. Superperiodicity: Tang recommends 3 or 4, preferring 4
     [tang_ring_design p. 7]; Wei 2 to 4 [wei_ring_design/01_p001-028 p. 6].
     Values in the references: Booster 24, PD2 2, Nagaitsev-Lebedev 2
     (racetrack), Chou 3, J-PARC RCS and MR 3, SNS and CSNS 4,
-    Eldred-Valishev 8, Eldred-Padidar 12, Main Injector (MI-94) 2 with 8
+    Eldred-Valishev 8, SE-RCS 8, SE accumulator ring 4
+    [syphers_eldred_rcs_design p. 37], Eldred-Padidar 12, Main Injector (MI-94) 2 with 8
     straights [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking
     p. 9].
 12. Acceptance chains: J-PARC RCS painted 216, collimator 324, physical
@@ -216,6 +268,12 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
     Eldred-Valishev: 24 (n, 95 %) beam, 79 (n) ring acceptance
     [eldred_valishev_rcs p. 15, 17]. PIP-II Booster: 16 mm mrad (n, 95 %)
     delivered [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52].
+    SE-RCS: 24 π mm mrad (n, 95 %); pipe sized for the $8\sigma$ beam at
+    $\beta$ = 30 m plus ±3 mm orbit (7.0 cm); collimator acceptance at
+    $3\sigma$ (+3 mm), collimator-to-pipe acceptance ratio 1.78 against 1.5 at
+    J-PARC [syphers_eldred_rcs_design p. 37]. Present Booster: vertical
+    acceptance limited by the collimators to $A_y \simeq$ 20 to 25 π mm mrad
+    [eldred_shiltsev_sc p. 10].
 13. Space-charge tune shift at injection: PIP-II Booster -0.17 at 0.8 GeV,
     6.7e12 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52];
     PD2 0.24 at 0.6 GeV, 2.8e13 injected
@@ -225,7 +283,15 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
     0.15 to 0.24 [jparc_tdr/12_ch10a_parameter_list p. 741;
     jparc_tdr/01_ch1_overview_and_contents p. 50]. Review guidance: about
     -0.2 for 0.5 to 1 MW RCS [tang_ring_design p. 9]; below 0.15 for a
-    low-loss design [wei_ring_design/01_p001-028 p. 5].
+    low-loss design [wei_ring_design/01_p001-028 p. 5]; operating RCSs
+    usually do not exceed 0.2 to 0.4 [eldred_shiltsev_sc p. 9]. SE-RCS:
+    0.20 at 2 GeV with 35e12 and 24 mm mrad (n, 95 %), and "an extreme
+    space-charge tune-shift of -0.62" for the same ring at 0.8 GeV
+    [syphers_eldred_rcs_design p. 32, 33]. The present Booster (0.4 GeV,
+    measured and computed with the measured bunching factor) peaks at about
+    0.65 about 1 ms after injection at 4.6e12 and about 0.75 at 6.2e12, with
+    O(5 %) intensity-dependent losses early in the cycle
+    [eldred_shiltsev_sc p. 4, 9].
 14. Downstream interface: Main Injector acceptance 40π mm mrad (n) at 8 GeV
     [protondriver2_2002/01_ch01-03_layout_optics p. 11]; PIP-II Main
     Injector requirement 20 mm mrad (n, 95 %)
@@ -264,6 +330,43 @@ $c = 299792458$ m/s, $B\rho\,[\mathrm{T\,m}] = p\,[\mathrm{GeV}/c]/0.299792458$.
     Booster-size FODO ring with $\nu_x$ near 7 would have $\gamma_t$ near 6,
     so plain FODO cannot meet the no-transition requirement at 474.2 m (the
     lattice appendix source page makes the same remark).
+17. The operating Booster in 2019 (row BST-400, Table I of Eldred et al.):
+    474.20 m, 0.4 to 8 GeV, 15 Hz (33.3 ms ramp, about 20,000 turns),
+    $h$ = 84, 37.77 to 52.81 MHz, 1.1 MV maximum RF voltage, transition at
+    4.2 GeV ($\gamma_{tr}$ = 5.478) at 17 ms, 24 FOFDOOD cells with 96
+    combined-function magnets and 96 deg per cell, 4.5e12 in 81 bunches,
+    2.0 π mm mrad rms normalized (12 for 95 %), $\beta_{max}$ 33.7/20.5 m,
+    $D_{max}$ 3.2 m [eldred_shiltsev_sc p. 2]; injection tunes 6.78/6.88,
+    injection chromaticity -4/-16 [eldred_shiltsev_sc p. 5]. These agree with
+    the Rookie Book except the RF voltage (0.86 MV there) and the tunes
+    (6.7/6.7 or 6.7/6.8 there). Transition losses stay below 0.5 % up to a
+    threshold near 6e12 and reach 7 % at 7e12 [eldred_shiltsev_sc p. 4].
+18. Present Booster magnet and straight geometry, cross-checked: magnets
+    2.89 m long with 0.50 m F-D gaps (Note on the source page, from the
+    extraction-region drawing) [kapin_extraction p. 11]; cross section
+    18 x 13 in with full vertical gaps 1.64 in (41.7 mm, F) and 2.25 in
+    (57.15 mm, D), 24 and 28 turns per coil [kapin_extraction p. 8, 22];
+    straights 0.88 m short and 5.68 m long, period 19.8 m, base tunes
+    6.78/6.81 [johnson_pip2_injection p. 5, 8]. The working specification
+    for a new gradient-magnet aperture is 2.5 to 3 in [kapin_extraction p. 4];
+    extraction losses need at least 5 mm larger half-gaps in the F and D
+    magnets upstream of the septum [kapin_extraction p. 20].
+19. Note (not in source): space-charge tune shift of the target beam
+    (8e12, 0.8 GeV, 16 mm mrad 95 % normalized) by three routes. (a)
+    Eq. (10) of [eldred_shiltsev_sc p. 9], $\Delta Q = N r_p B_f
+    R/(4\pi\varepsilon_{rms}\beta\gamma^2)$, has no circumference in it;
+    with $\varepsilon_{rms}$ = 16/6 = 2.67 mm mrad, $r_p$ = 1.535e-18 m,
+    $\beta\gamma^2$ = 2.889: $\Delta Q$ = 1.228e-5/(12.566 x 2.67e-6 x
+    2.889) $B_f R$ = 0.127 $B_f R$, i.e. 0.34 for the Booster injection
+    bunching factor 2.7 [eldred_shiltsev_sc p. 7] and $R$ = 1. (b) PIP-II
+    -0.17 at 6.7e12 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications
+    p. 52] scaled by 8/6.7: -0.20. (c) SE-RCS -0.62 at 0.8 GeV with 35e12 and
+    24 mm mrad [syphers_eldred_rcs_design p. 33] scaled by (8/35) x (24/16):
+    -0.21. Routes (b) and (c) agree; route (a) with $B_f$ = 2.7 gives a
+    larger value. The bunching factors behind the PIP-II and SE numbers are
+    not printed in their source pages, so the difference cannot be traced;
+    $B_f$ = 2.7 is the measured value of the present Booster during
+    adiabatic capture with RF near zero at injection, without painting.
 
 ## Table 0. Target ring (master_prompt.txt)
 
@@ -333,14 +436,17 @@ Note (not in source): further derived numbers for the target ring.
 | ID | machine or design | type | status in the source | source pages |
 |---|---|---|---|---|
 | BST-73 | Fermilab Booster, 1973 design report | RCS, 200 MeV to 8 GeV | design report (1973) | booster_1973/01-03 |
-| BST-400 | Fermilab Booster after the 1993 linac upgrade | RCS, 400 MeV to 8 GeV | operating (Rookie Book, December 1998; Tang; Wei) | booster_rookie_book/01-02, tang_ring_design, wei_ring_design, protondriver2_2002/01 |
+| BST-400 | Fermilab Booster after the 1993 linac upgrade | RCS, 400 MeV to 8 GeV | operating (Rookie Book, December 1998; Tang; Wei; Eldred et al. 2019 studies) | booster_rookie_book/01-02, tang_ring_design, wei_ring_design, protondriver2_2002/01, eldred_shiltsev_sc, kapin_extraction |
 | BST-U | "FNAL/Booster-U" upgrade | RCS | planned 2016 in Tang Table 1 | tang_ring_design |
-| BST-PIP2 | Booster after PIP-II | RCS, 800 MeV to 8 GeV, 20 Hz | planned (PIP-II CDR) | pip2_cdr/01-03, bar_rf_booster_tunnel, eldred_valishev_rcs |
+| BST-PIP2 | Booster after PIP-II | RCS, 800 MeV to 8 GeV, 20 Hz | planned (PIP-II CDR; injection design status October 2024) | pip2_cdr/01-03, bar_rf_booster_tunnel, eldred_valishev_rcs, johnson_pip2_injection, kapin_extraction, syphers_eldred_rcs_design |
 | BAR | Booster Accumulator Ring | accumulator, 800 MeV | proposal slides | bar_rf_booster_tunnel |
 | PD2 | Fermilab Proton Driver II 8 GeV synchrotron | RCS, 0.6 to 8 GeV, 474.2 m | design study 2002 | protondriver2_2002/01-04, eldred_valishev_rcs |
 | PD2-MM, PD2-IG | PD2 alternatives: missing magnet racetrack; triangular imaginary-$\gamma_t$ | RCS lattices | studied, not chosen | protondriver2_2002/01 |
 | PD1 | Fermilab Proton Driver I | RCS, 0.4 to 16 GeV | earlier design study | protondriver2_2002/01, wei_ring_design/02, nagaitsev_lebdev_rcs |
 | ICD-2 | Project X Initial Configuration Document 2 RCS | RCS, 2 to 8 GeV | design 2010 | eldred_valishev_rcs |
+| SE-RCS | 8 GeV, 20 Hz RCS of the 2022 Fermilab upgrade path (Ainsworth, ..., Eldred, ..., Syphers et al.), replacing the Booster; example lattice, not optimized | RCS, 2 to 8 GeV, 570 m (at most 570 m), transition-free | design report 2022 (TM-2754) | syphers_eldred_rcs_design |
+| SE-RCS-30, SE-RCS-12 | the same ring run at 8 GeV and 30 Hz, or at 12 GeV and 20 Hz (Table VII options) | RCS | options in the report | syphers_eldred_rcs_design |
+| SE-AR | 2 GeV accumulator ring of the same report, sharing the RCS tunnel, permanent or DC magnets possible | AR, 2 GeV, 570 m | example lattice | syphers_eldred_rcs_design |
 | NL | Nagaitsev-Lebedev cost-effective RCS | RCS, 2 to 8 GeV, 553.2 m | conceptual design | nagaitsev_lebdev_rcs |
 | EV | Eldred-Valishev RCS for multi-MW | RCS, 1 to 11 GeV, 600 m | conceptual design | eldred_valishev_rcs |
 | EP | Eldred-Padidar optimized integrable RCS | RCS, about 1 to 8 GeV, 637.05 m | optimization study | padidar_lattice_optimization |
@@ -354,6 +460,7 @@ Note (not in source): further derived numbers for the target ring.
 | PSR | LANSCE Proton Storage Ring | AR, 0.8 GeV | operating | tang_ring_design, wei_ring_design |
 | AGSB, AGS | BNL AGS Booster and AGS | RCS / synchrotron | operating | tang_ring_design, wei_ring_design |
 | MI, RR | Fermilab Main Injector and Recycler, as operated or upgraded (values quoted by PD2, PIP-II, the reviews) | synchrotron / storage ring, 8 GeV injection | operating | protondriver2_2002/05-06, pip2_cdr/03, eldred_valishev_rcs, tang_ring_design, wei_ring_design |
+| MI-SE | Main Injector in the 2.4 MW upgrade scenario (5 SE-RCS batches, no Recycler, no slip-stacking) | synchrotron, 8 to 120 GeV | design report 2022 | syphers_eldred_rcs_design |
 | MI-94 | Fermilab Main Injector, Technical Design Handbook (1994-95 design) | synchrotron, 8.9 to 150 GeV/c, 3319.419 m, crosses transition | design report (chapter 1 dated November 1995, chapter 2 August 1994; MAD 8.17 ring output run 9 September 1994) | main_injector_1994/01, 03, 04, 05, 07, 08, 12 |
 | TENG | Teng infinite-$\gamma_t$ example (NAL main ring) | example lattice, 400 GeV | paper example | teng_transition_design |
 | TRB | Trbojevic transition-free example | example lattice, 150 GeV | paper example | trbojevic_transition_design |
@@ -369,27 +476,32 @@ no source page prints the value.
 | ID | injection energy (GeV) | extraction energy (GeV) | circumference (m) | repetition rate (Hz) | intensity (ppp) | beam power (kW) |
 |---|---|---|---|---|---|---|
 | BST-73 | 0.2 [booster_1973/01_p001-053 p. 7] (linac "203 MeV" [booster_1973/01_p001-053 p. 3]) | 8 [booster_1973/01_p001-053 p. 7] | 474.203 = 24 x 19.75845 [booster_1973/01_p001-053 p. 14]; average radius 75.47 [booster_1973/01_p001-053 p. 7] | 15 [booster_1973/01_p001-053 p. 7] | 4e12 peak [booster_1973/01_p001-053 p. 7]; 3.8e12 design [booster_1973/01_p001-053 p. 5] | not given |
-| BST-400 | 0.4 [booster_rookie_book/01_p001-046 p. 3; tang_ring_design p. 3] | 8 [booster_rookie_book/01_p001-046 p. 3] | printed "2π x 74.47" [booster_rookie_book/01_p001-046 p. 3] (misprint, see note); 474.2 [protondriver2_2002/01_ch01-03_layout_optics p. 11] | 15 design [booster_rookie_book/01_p001-046 p. 3]; ran at 2.5, 7.5 planned for MiniBooNE [protondriver2_2002/01_ch01-03_layout_optics p. 18]; 7.5 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | 5e12 [protondriver2_2002/01_ch01-03_layout_optics p. 18; wei_ring_design/01_p001-028 p. 10]; 0.5e13 [wei_ring_design/02_p026-050 p. 41]; 0.45e13 [tang_ring_design p. 3] | 100 [protondriver2_2002/01_ch01-03_layout_optics p. 18]; 50 [wei_ring_design/02_p026-050 p. 41]; 43 [tang_ring_design p. 3]; 80 under PIP [pip2_cdr/01_ch1-2.1_goals_linac p. 6] |
+| BST-400 | 0.4 [booster_rookie_book/01_p001-046 p. 3; tang_ring_design p. 3; eldred_shiltsev_sc p. 2] | 8 [booster_rookie_book/01_p001-046 p. 3] | printed "2π x 74.47" [booster_rookie_book/01_p001-046 p. 3] (misprint, see note); 474.2 [protondriver2_2002/01_ch01-03_layout_optics p. 11]; 474.20 [eldred_shiltsev_sc p. 2] | 15 design [booster_rookie_book/01_p001-046 p. 3]; ran at 2.5, 7.5 planned for MiniBooNE [protondriver2_2002/01_ch01-03_layout_optics p. 18]; 7.5 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41]; 15 in 2019 (cycle 1/15 s, acceleration 33.3 ms, about 20,000 turns; magnets on a Q = 40 resonant network with a biased sine) [eldred_shiltsev_sc p. 2] | 5e12 [protondriver2_2002/01_ch01-03_layout_optics p. 18; wei_ring_design/01_p001-028 p. 10]; 0.5e13 [wei_ring_design/02_p026-050 p. 41]; 0.45e13 [tang_ring_design p. 3]; 4.5e12 in 81 bunches (2019) [eldred_shiltsev_sc p. 2]; record 7e12 injected with about 15 % cycle loss [eldred_shiltsev_sc p. 4] | 100 [protondriver2_2002/01_ch01-03_layout_optics p. 18]; 50 [wei_ring_design/02_p026-050 p. 41]; 43 [tang_ring_design p. 3]; 80 under PIP [pip2_cdr/01_ch1-2.1_goals_linac p. 6]; Note: 86 for 4.5e12 at 15 Hz (2019); administrative loss limit 525 W [eldred_shiltsev_sc p. 3] |
 | BST-U | 0.4 | 8 | not given | 15 | 0.9e13 | 86 (all [tang_ring_design p. 3]) |
-| BST-PIP2 | 0.8 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 8.0 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 474 [eldred_valishev_rcs p. 7]; 474.2 [bar_rf_booster_tunnel p. 10, 11] | 20 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 6.7e12 injected, 6.5e12 extracted [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 166 [pip2_cdr/01_ch1-2.1_goals_linac p. 6]; "available RCS power" 80 [eldred_valishev_rcs p. 7] |
+| BST-PIP2 | 0.8 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 8.0 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 474 [eldred_valishev_rcs p. 7]; 474.2 [bar_rf_booster_tunnel p. 10, 11]; 474.2, also printed "474 m" [johnson_pip2_injection p. 5, 8] | 20 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; "resonant rep rate" 15 to 20 [johnson_pip2_injection p. 8]; Booster 20 Hz, MI 0.83 Hz in PIP-II [syphers_eldred_rcs_design p. 18-19] | 6.7e12 injected, 6.5e12 extracted [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; linac 6.5e12 H- per pulse in LBNF mode [syphers_eldred_rcs_design p. 20] | 166 [pip2_cdr/01_ch1-2.1_goals_linac p. 6]; injected beam power 17 (4.5 at 400 MeV today) [johnson_pip2_injection p. 8]; "available RCS power" 80 [eldred_valishev_rcs p. 7] |
 | BAR | 0.8 [bar_rf_booster_tunnel p. 11] | 0.8, no acceleration [bar_rf_booster_tunnel p. 11] | 485.49 [bar_rf_booster_tunnel p. 10, 11] | not given (serves the 20 Hz Booster) | 6.7e12 per Booster batch [bar_rf_booster_tunnel p. 11]; 1.02e13 batch in the DS option [bar_rf_booster_tunnel p. 12] | not given |
 | PD2 | 0.6 [protondriver2_2002/01_ch01-03_layout_optics p. 19] | 8 [protondriver2_2002/01_ch01-03_layout_optics p. 19] | 474.2 [protondriver2_2002/01_ch01-03_layout_optics p. 19] | 15 [protondriver2_2002/01_ch01-03_layout_optics p. 18] | 2.5e13 extracted, 2.8e13 injected [protondriver2_2002/01_ch01-03_layout_optics p. 17, 18]; 25e12 [eldred_valishev_rcs p. 7] | 500 [protondriver2_2002/01_ch01-03_layout_optics p. 18]; "available RCS power" 350 [eldred_valishev_rcs p. 7] |
 | PD2-MM, PD2-IG | as PD2 | as PD2 | 474.2 (same ring) [protondriver2_2002/01_ch01-03_layout_optics p. 40] | as PD2 | as PD2 | as PD2 |
 | PD1 | 0.4 | 16 | 711.3 | 15 | 3e13 | 1200 (all [protondriver2_2002/01_ch01-03_layout_optics p. 10]; same in [wei_ring_design/02_p026-050 p. 41]) |
+| SE-RCS | 2 [syphers_eldred_rcs_design p. 15, 32] | 8 [syphers_eldred_rcs_design p. 15, 32] | 570 (Tables II, V) [syphers_eldred_rcs_design p. 15, 37]; at most 570 (Table IV) [syphers_eldred_rcs_design p. 32] | 20 [syphers_eldred_rcs_design p. 32] | 35e12 [syphers_eldred_rcs_design p. 15, 32] | "available RCS power" 650 concurrent with 60 GeV MI, 750 concurrent with 120 GeV MI [syphers_eldred_rcs_design p. 32]; "potential pulsed beam power at 8 GeV" 750 concurrent with 2.4 MW MI operation [syphers_eldred_rcs_design p. 15]; Note: full beam power 897 |
+| SE-RCS-30 | 2 (same ring) | 8 | 570 | 30 | 33.5e12 minimum for 2.4 MW | "available RCS power" 1200 (all [syphers_eldred_rcs_design p. 40]) |
+| SE-RCS-12 | 2 (same ring) | 12 | 570 | 20 | 35e12 | "available RCS power" 1100 (all [syphers_eldred_rcs_design p. 40]) |
+| SE-AR | 2 (from the 2 GeV linac) [syphers_eldred_rcs_design p. 33, 38-39] | 2, no acceleration | 570 [syphers_eldred_rcs_design p. 37] | accumulates during the 20 Hz RCS cycle; foil-temperature scenario with six 0.5 ms injections at 120 Hz per 20 Hz cycle (fig.) [syphers_eldred_rcs_design p. 34]; 60 or 120 Hz to a 2 GeV program only with laser stripping [syphers_eldred_rcs_design p. 7-8] | about 35e12 per pulse [syphers_eldred_rcs_design p. 7] | not given |
 | ICD-2 | 2.0 | 8 | 553 | 10 | 27e12 | "available RCS power" 200 (all [eldred_valishev_rcs p. 7]) |
 | NL | 2 [nagaitsev_lebdev_rcs p. 3] | 8 [nagaitsev_lebdev_rcs p. 3] | 553.2 = MI/6 [nagaitsev_lebdev_rcs p. 3] | 10 [nagaitsev_lebdev_rcs p. 3] | 2.6e13 [nagaitsev_lebdev_rcs p. 3] | 340 [nagaitsev_lebdev_rcs p. 3] |
 | EV | 1.0 [eldred_valishev_rcs p. 15] (0.8 also evaluated) | 11 [eldred_valishev_rcs p. 15] | 600 [eldred_valishev_rcs p. 15, 19] | 15 [eldred_valishev_rcs p. 15] | 26e12 [eldred_valishev_rcs p. 15]; 25e12 [eldred_valishev_rcs p. 11, 26] | "available RCS power" 440 [eldred_valishev_rcs p. 7] |
 | EP | about 1 [padidar_lattice_optimization p. 3, 4] | about 8 [padidar_lattice_optimization p. 3, 4] | 637.0468718545753 [padidar_lattice_optimization p. 3, 7] | not given | not given | not given (facility target 2.4 MW [padidar_lattice_optimization p. 1, 2]) |
 | CHOU | 2 [chou_rcs p. 1] | 8 [chou_rcs p. 1] | 505.294 [chou_rcs p. 1, 2] | not given | not given | not given |
 | JP-RCS | 0.181 initial, 0.4 final [jparc_tdr/12_ch10a_parameter_list p. 738] | 3.0 [jparc_tdr/12_ch10a_parameter_list p. 738] | 348.333 [jparc_tdr/12_ch10a_parameter_list p. 738]; 348.3 [jparc_tdr/13_ch10b_parameter_list p. 778] | 25 [jparc_tdr/12_ch10a_parameter_list p. 738] | 8.3e13 [jparc_tdr/12_ch10a_parameter_list p. 738]; 8e13 [wei_ring_design/02_p026-050 p. 41] | 1000 [jparc_tdr/01_ch1_overview_and_contents p. 49]; 1000 (300 achieved) [tang_ring_design p. 3] |
-| JP-MR | 3 [jparc_tdr/13_ch10b_parameter_list p. 766] | 50 [jparc_tdr/13_ch10b_parameter_list p. 766] (30 or 40 at most in phase I [jparc_tdr/01_ch1_overview_and_contents p. 34, 39, 52]) | 1567.5 [jparc_tdr/13_ch10b_parameter_list p. 766] | 0.3 [jparc_tdr/13_ch10b_parameter_list p. 766]; cycle 3.64 s [jparc_tdr/01_ch1_overview_and_contents p. 40]; 3.53 s [jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 244] | 3.3e14 [jparc_tdr/13_ch10b_parameter_list p. 766]; 32e13 [wei_ring_design/02_p026-050 p. 41] | 750 [jparc_tdr/01_ch1_overview_and_contents p. 52] |
+| JP-MR | 3 [jparc_tdr/13_ch10b_parameter_list p. 766] | 50 [jparc_tdr/13_ch10b_parameter_list p. 766] (30 or 40 at most in phase I [jparc_tdr/01_ch1_overview_and_contents p. 34, 39, 52]) | 1567.5 [jparc_tdr/13_ch10b_parameter_list p. 766] | 0.3 [jparc_tdr/13_ch10b_parameter_list p. 766]; cycle 3.64 s [jparc_tdr/01_ch1_overview_and_contents p. 40]; 3.53 s [jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 244] | 3.3e14 [jparc_tdr/13_ch10b_parameter_list p. 766]; 32e13 [wei_ring_design/02_p026-050 p. 41] | 750 [jparc_tdr/01_ch1_overview_and_contents p. 52]; 515 kW of 30 GeV beam reached [eldred_shiltsev_sc p. 1] |
 | SNS (AR) | 1.0 (no acceleration) [tang_ring_design p. 3] | 1.0 | 248 [wei_ring_design/01_p001-028 p. 5, 6] | 60 [tang_ring_design p. 3] | 14.6e13 [tang_ring_design p. 3]; 14e13 [wei_ring_design/02_p026-050 p. 41]; 2e14 [wei_ring_design/01_p001-028 p. 10] | 1400 (1000 achieved) [tang_ring_design p. 3]; 2000 in the Table II study [wei_ring_design/01_p001-028 p. 25] |
 | ISIS | 0.07 [tang_ring_design p. 3] | 0.8 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | not given | 50 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | 3.75e13 [tang_ring_design p. 3]; 2.5e13 [wei_ring_design/01_p001-028 p. 10; wei_ring_design/02_p026-050 p. 41] | 240 (200 achieved) [tang_ring_design p. 3]; 160 [wei_ring_design/02_p026-050 p. 41] |
 | CSNS-I / CSNS-II | 0.08 / 0.25 | 1.6 | not given (Note: about 4 x 57 = 228 m from the figure, see note) | 25 | 1.56e13 / 7.8e13 | 100 / 500 (all values except circumference [tang_ring_design p. 3]) |
 | ESS (AR, 2 rings) | 1.334 [wei_ring_design/02_p026-050 p. 41] | 1.334 | not given (Note: about 220 m, see note) | 50 [wei_ring_design/02_p026-050 p. 41] | 46.8e13 (2 rings) [wei_ring_design/02_p026-050 p. 41]; 2.3e14 [wei_ring_design/01_p001-028 p. 10] | 5000 [wei_ring_design/02_p026-050 p. 41] |
 | PSR (AR) | 0.8 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | 0.8 | not given | 20 [tang_ring_design p. 3; wei_ring_design/02_p026-050 p. 41] | 3.1e13 [tang_ring_design p. 3]; 2.5e13 [wei_ring_design/02_p026-050 p. 41]; 5e13 [wei_ring_design/01_p001-028 p. 10] | 80 [tang_ring_design p. 3]; 64 [wei_ring_design/02_p026-050 p. 41] |
 | AGSB | 0.2 [tang_ring_design p. 3] | 1.5 [tang_ring_design p. 3] | not given | 7.5 [tang_ring_design p. 3] | 1.5e13 [tang_ring_design p. 3]; 2.3e13 [wei_ring_design/01_p001-028 p. 10] | 27 [tang_ring_design p. 3] |
-| MI | 8 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] | 120 (60 to 120 under PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81] | 3319.419 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159] | cycle 1.33 s (NOvA) reducible to 1.2 s [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]; 1.867 s present, 1.533 s PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 144-145] | 7.7e13 injected, 7.45e13 extracted (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; 3e13 present, 1.5e14 PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] | 1000-1200 (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; 300 present, 1900 PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] |
+| MI | 8 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] | 120 (60 to 120 under PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81] | 3319.419 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159] | cycle 1.33 s (NOvA) reducible to 1.2 s [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]; 0.83 Hz in PIP-II [syphers_eldred_rcs_design p. 18-19]; 1.867 s present, 1.533 s PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 144-145] | 7.7e13 injected, 7.45e13 extracted (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; 3e13 present, 1.5e14 PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145] | 1000-1200 (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81]; 300 present, 1900 PD2 upgrade [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 145]; up to 766 at 120 GeV as operated in 2020 [eldred_shiltsev_sc p. 1] |
+| MI-SE | 8 (5 SE-RCS batches, box-car, no slip-stacking) [syphers_eldred_rcs_design p. 15, 32, 41] | 120; 60 and 80 also tabulated [syphers_eldred_rcs_design p. 32] | not printed ($h$ = 588 [syphers_eldred_rcs_design p. 41]) | cycle 1.4 s; 0.9 s with a 600 GeV/s ramp [syphers_eldred_rcs_design p. 15, 48] | 175e12 [syphers_eldred_rcs_design p. 15, 32] | 2400 at 120 GeV, 2000 at 80, 1850 at 60 [syphers_eldred_rcs_design p. 32]; 4000 "with ramp upgrade" [syphers_eldred_rcs_design p. 15]; 4200 at 120 GeV with the 0.9 s cycle [syphers_eldred_rcs_design p. 48] |
 | MI-94 | 8.9 GeV/c [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] (Note: 8.011 GeV kinetic) | 150 GeV/c peak [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] (Note: 149.06 GeV kinetic); 120 GeV cycles for antiproton production and slow or fast spill [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 10, 21] | 3319.419 = 7 x Booster [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 8, 9]; MAD total length 3319.390644, survey arc length 3319.418686 [main_injector_1994/12_appendix_lattice_files p. 529, 534] | slow ramp, not RCS: minimum cycle < 1.5 s at 120 GeV, 2.4 s at 150 GeV [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; cycles 1.467 s (antiproton), 1.867 / 2.867 s (fast / slow spill), 2.4 s (Tevatron fixed target), 4.0 s (collider) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 21]; filled by 6 Booster batches at 15 Hz in 0.4 s [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 11] | 3e13 in 498 bunches of 6e10 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 5e12 for the single-batch antiproton cycle [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 10] | not printed (Note: 309 kW on the 1.867 s, 120 GeV fast-spill cycle) |
 | RR (Recycler, AR) | 8 | 8 | not given | 0.83 | 16e13 | 267 (all [tang_ring_design p. 3]) |
 | TENG | 400 (example) [teng_transition_design p. 11] | 400 | 6207.83 (Note in source page: 6 x 1034.63862) [teng_transition_design p. 14] | not given | not given | not given |
@@ -410,6 +522,27 @@ Note (not in source): checks and conversions for Table 1.
   case, I read it as the power left for other users after the Main Injector
   fill. Full beam powers from intensity, energy and rate: PD2 2.5e13 x 8 GeV x 15 Hz = 481 kW;
   ICD-2 27e12 x 8 x 10 = 346 kW; EV 26e12 x 11 x 15 = 687 kW.
+  The 2022 upgrade-path report uses the same term and defines it: "Available
+  RCS Power" is the RCS power left concurrent with the MI program (60 or
+  120 GeV MI), and its Table II footnote says "Concurrent with 2.4 MW MI
+  operation" [syphers_eldred_rcs_design p. 15, 32]. This supports the reading
+  above.
+- SE-RCS full beam power: 35e12 x 8 GeV x 20 Hz x 1.602e-10 J/GeV =
+  897 kW; 5 of every 28 RCS pulses go to the MI on the 1.4 s cycle
+  (1.4 s x 20 Hz = 28), so 23/28 x 897 = 737 kW is left, close to the
+  printed 0.75 MW. SE-RCS-30: 33.5e12 x 8 x 30 x 1.602e-10 = 1288 kW.
+  SE-RCS-12: 35e12 x 12 x 20 x 1.602e-10 = 1346 kW.
+- MI-SE: 175e12 = 5 x 35e12. 175e12 x 120 GeV x 1.602e-10 / 1.4 s =
+  2.40 MW, matching the printed 2.4 MW.
+- BST-400 (2019): 4.5e12 x 8 GeV x 15 Hz x 1.602e-10 = 86.5 kW. The
+  administrative loss limit 525 W is 35 J per cycle at 15 Hz, about
+  1.1 W/m of circumference [eldred_shiltsev_sc p. 3, 10].
+- BST-PIP2: the PIP-II linac delivers 6.5e12 H- per pulse in LBNF mode
+  [syphers_eldred_rcs_design p. 20] while the PIP-II Booster table gives
+  6.7e12 injected [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications
+  p. 52]; both values are kept. 6.7e12 x 0.8 GeV x 20 Hz x 1.602e-10 =
+  17.2 kW, matching the 17 kW injected beam power [johnson_pip2_injection
+  p. 8].
 - ESS: superperiod 73.3 m (fig.) x 3 = 219.9 m [wei_ring_design/01_p001-028
   p. 8] and mean radius 35 m x 2π = 219.9 m [wei_ring_design/01_p001-028
   p. 19]; consistent.
@@ -440,12 +573,14 @@ dimensionless (natural unless stated); straight lengths in m.
 | ID | lattice type | superperiodicity | cells | long straights | other free drifts |
 |---|---|---|---|---|---|
 | BST-73 | combined-function FOFDOOD, 4 gradient magnets per period [booster_1973/01_p001-053 p. 3, 10] | 24 identical periods, no superperiod [booster_1973/01_p001-053 p. 10]; 24 [wei_ring_design/01_p001-028 p. 10] | 24 periods of 19.75845 m [booster_1973/01_p001-053 p. 14] | 24 x 6 m (between D magnets) [booster_1973/01_p001-053 p. 10] | 24 x 1.2 m short straights (between F magnets); F-D gap 0.5 m [booster_1973/01_p001-053 p. 10] |
-| BST-400 | FOFDOOD (DOODFOF) [booster_rookie_book/01_p001-046 p. 3] | 24 | 24 cells of 19.76 m [booster_rookie_book/01_p001-046 p. 3, 15] | 24 x 6 m [booster_rookie_book/01_p001-046 p. 15, 16] | 24 x 1.2 m [booster_rookie_book/01_p001-046 p. 15, 16] |
-| BST-PIP2 | FDooDFo, combined function [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53] | 24 | 24 | about 5.7 m; flange to flange 5.6804 m (Long 11) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53, 54] | short straights about 0.9 m [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53] |
+| BST-400 | FOFDOOD (DOODFOF) [booster_rookie_book/01_p001-046 p. 3]; FOFDOOD, 96 combined-function magnets [eldred_shiltsev_sc p. 2] | 24 | 24 cells of 19.76 m [booster_rookie_book/01_p001-046 p. 3, 15]; 24 cells [eldred_shiltsev_sc p. 2]; gradient magnets 2.89 m long, F-D gap 0.50 m (Note on source page, from the extraction-region drawing) [kapin_extraction p. 11] | 24 x 6 m [booster_rookie_book/01_p001-046 p. 15, 16]; extraction: 5 vertical kickers of about 1.1 m each in L02, 4 dogleg magnets, a corrector and a 60 in pulsed septum in L03 [kapin_extraction p. 3, 11, 22] | 24 x 1.2 m [booster_rookie_book/01_p001-046 p. 15, 16]; corrector package CPS02 in short straight 02 [kapin_extraction p. 11] |
+| BST-PIP2 | FDooDFo, combined function [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53]; D-F-O-F-D-OO-D-F-O [johnson_pip2_injection p. 8] | 24 | 24 periods of 19.8 m [johnson_pip2_injection p. 5] | about 5.7 m; flange to flange 5.6804 m (Long 11) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53, 54]; 5.68 m [johnson_pip2_injection p. 8] (6.0 m on an older cell drawing [johnson_pip2_injection p. 5]); PIP-II injection straight L11 lengthened by 1 m to 6.82 m flange to flange by shortening the adjacent combined-function magnets by about 0.75 m (GMDS about 2.1 m against about 2.9 m for GMF) [johnson_pip2_injection p. 9, 10] | short straights about 0.9 m [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53]; 0.88 m [johnson_pip2_injection p. 8] (1.2 m on the older drawing [johnson_pip2_injection p. 5]) |
 | PD2 | separated-function doublet; racetrack; arcs of 5 three-cell modules, two long dipoles B1 in the outer cells and one short dipole B2 in the central cell of each module; dispersion-free straights [protondriver2_2002/01_ch01-03_layout_optics p. 11, 19, 25] | 2 [protondriver2_2002/01_ch01-03_layout_optics p. 19] | 44 cells of 10.777 m: 15 per arc, 7 per straight [protondriver2_2002/01_ch01-03_layout_optics p. 19, 25] | 2 x 75.44 m, about 7.1 m free per cell, QF-QD gap 0.47 m, quad-dipole gap at least 0.85 m [protondriver2_2002/01_ch01-03_layout_optics p. 19, 24, 25] | total free length 222.728 m [protondriver2_2002/01_ch01-03_layout_optics p. 27] |
 | PD2-MM | racetrack, 90/90 deg cells, no short dipole [protondriver2_2002/01_ch01-03_layout_optics p. 40] | 2 | 12 per arc, 6 per straight [protondriver2_2002/01_ch01-03_layout_optics p. 40] | not given | total free length 273.401 m [protondriver2_2002/01_ch01-03_layout_optics p. 41] |
 | PD2-IG | triangle, imaginary $\gamma_t$, 90/90 deg cells [protondriver2_2002/01_ch01-03_layout_optics p. 40] | 3 | 4 cells per straight [protondriver2_2002/01_ch01-03_layout_optics p. 40] | not given | total free length 254.38 m [protondriver2_2002/01_ch01-03_layout_optics p. 41] |
 | PD1 | triangle, singlet [protondriver2_2002/01_ch01-03_layout_optics p. 11, 22] | 3 [protondriver2_2002/01_ch01-03_layout_optics p. 22] | not given | not given | not given |
+| SE-RCS | separated function; each superperiod an achromatic FODO arc with two "missing dipole" half-cells, bookended by focusing triplets that carry the beam through long dispersion-free inserts [syphers_eldred_rcs_design p. 35-36] | 8 [syphers_eldred_rcs_design p. 37] | per superperiod 8 dipoles and 17 quadrupoles (64 and 136 in the ring) [syphers_eldred_rcs_design p. 37]; arc FODO cell about 8.7 m, half-cell about 4.3 to 4.5 m (fig.) [syphers_eldred_rcs_design p. 36]; superperiod 71.25 m (Note) | injection insertion 12 m (Table V) or 10 m (text) [syphers_eldred_rcs_design p. 36, 37], about 10.3 m between triplet ends (fig.) [syphers_eldred_rcs_design p. 36]; 20 m of dispersion-free straight per superperiod [syphers_eldred_rcs_design p. 38] | 2 x 5.3 m additional straights per superperiod [syphers_eldred_rcs_design p. 37] (about 5.2 and 5.1 m, fig.); quadrupole-dipole gaps about 0.3 to 0.5 m (fig.) [syphers_eldred_rcs_design p. 36] |
+| SE-AR | triplets at the injection straight, regular cells with dipoles grouped in pairs, dispersion-free straights (fig.) [syphers_eldred_rcs_design p. 39] | 4 [syphers_eldred_rcs_design p. 37] | per superperiod 12 dipoles and 25 quadrupoles [syphers_eldred_rcs_design p. 37]; quadrupole spacing about 6 m (fig.) [syphers_eldred_rcs_design p. 39]; superperiod 142.5 m (Note) | injection straight 17 m, dispersion-free, $\beta_x\beta_y$ = 440 m$^2$ [syphers_eldred_rcs_design p. 37, 39] | 8 x 5.5 m additional straights per superperiod [syphers_eldred_rcs_design p. 37] |
 | NL | separated-function FODO, 102 deg per cell; racetrack [nagaitsev_lebdev_rcs p. 4] | 2 (two 7-cell straights) [nagaitsev_lebdev_rcs p. 4] | 66 cells of 8.38232 m [nagaitsev_lebdev_rcs p. 4, 5] | two 7-cell dispersion-free straights (Note: 7 x 8.38 = 58.7 m); injection drift Q4-Q5 10.43 m [nagaitsev_lebdev_rcs p. 4, 16] | not given |
 | EV | integrable-optics RCS, dispersion-free insertions [eldred_valishev_rcs p. 18-19] | 8 [eldred_valishev_rcs p. 19] | not given | insertions per superperiod 6.5, 2 x 4.4, 2 x 2.4, 2 x 1.3 m [eldred_valishev_rcs p. 19]; minimum insertion for injection or 4 RF cavities 6 m [eldred_valishev_rcs p. 18] | not given |
 | EP | integrable optics (nonlinear insert), 2 dipoles and 9 quads per half cell [padidar_lattice_optimization p. 3, 6] | 12 [padidar_lattice_optimization p. 3, 4] | 12 cells of 53.087 m (Note in source page) [padidar_lattice_optimization p. 7] | RF straight 6 to 7.5 m (3 to 3.75 m per half cell); nonlinear insert at least 1 m per half cell [padidar_lattice_optimization p. 8] | minimum gap 0.2 m between elements [padidar_lattice_optimization p. 4, 8] |
@@ -469,13 +604,15 @@ dimensionless (natural unless stated); straight lengths in m.
 |---|---|---|---|---|---|---|
 | Target | not set | must be > 9.53 or imaginary (Note) | < 0.0110 if positive (Note) | minimize (requirement 10) | not set | not set |
 | BST-73 | 6.7 / 6.8 [booster_1973/01_p001-053 p. 10] | 5.446 (5.445831) [booster_1973/01_p001-053 p. 11, 14] | Note: 0.0337 | 33.66 (mid-F) / 20.46 [booster_1973/01_p001-053 p. 14] | 3.189 (mid-F) [booster_1973/01_p001-053 p. 14] | not given |
-| BST-400 | 6.7 / 6.7 [booster_rookie_book/01_p001-046 p. 3]; 6.7 / 6.8 [booster_rookie_book/02_p047-086 p. 51; wei_ring_design/01_p001-028 p. 10]; "96 deg per cell" printed [booster_rookie_book/01_p001-046 p. 3] | 5.45 [booster_rookie_book/01_p001-046 p. 3; protondriver2_2002/01_ch01-03_layout_optics p. 12]; transition at about 4.2 GeV [booster_rookie_book/01_p001-046 p. 29] | Note: 0.0337 | 33.7 / 20.5 [booster_rookie_book/01_p001-046 p. 3; protondriver2_2002/01_ch01-03_layout_optics p. 12] | 3.2 [booster_rookie_book/01_p001-046 p. 3]; about 3.4 (fig.) [booster_rookie_book/01_p001-046 p. 20] | not given |
-| BST-PIP2 | 6.8 / 6.81 (painting simulation) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 61]; MAD-X match targets 6.785 / 6.810 [booster_simplified_madx line 31] | 5.47 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 78]; 5.4783 [bar_rf_booster_tunnel p. 11]; transition energy 4.2 GeV [eldred_valishev_rcs p. 7] | Note: 0.0334 | $\beta_x$ about 33 in short straight, $\beta_y$ 20 in long straight [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53] | 2.2 short straight, about 1.2 long straight [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53]; 2.18 at foil [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 60] | 0 target in the MAD-X match [booster_simplified_madx line 31] |
+| BST-400 | 6.7 / 6.7 [booster_rookie_book/01_p001-046 p. 3]; 6.7 / 6.8 [booster_rookie_book/02_p047-086 p. 51; wei_ring_design/01_p001-028 p. 10]; "96 deg per cell" printed [booster_rookie_book/01_p001-046 p. 3]; 96 deg per cell [eldred_shiltsev_sc p. 2]; nominal at injection 6.78 / 6.88 [eldred_shiltsev_sc p. 5]; over the cycle 6.73 to 6.82 / 6.82 to 6.90 (fig.) [eldred_shiltsev_sc p. 3]; vertical about 6.8, 0.283 x 2π = 101.88 deg per cell (1979 report quoted) [kapin_extraction p. 22] | 5.45 [booster_rookie_book/01_p001-046 p. 3; protondriver2_2002/01_ch01-03_layout_optics p. 12]; transition at about 4.2 GeV [booster_rookie_book/01_p001-046 p. 29]; 5.478, transition at 4.2 GeV, 17 ms into the cycle [eldred_shiltsev_sc p. 2] | Note: 0.0337 (0.0333 from 5.478) | 33.7 / 20.5 [booster_rookie_book/01_p001-046 p. 3; protondriver2_2002/01_ch01-03_layout_optics p. 12; eldred_shiltsev_sc p. 2] | 3.2 [booster_rookie_book/01_p001-046 p. 3; eldred_shiltsev_sc p. 2]; about 3.4 (fig.) [booster_rookie_book/01_p001-046 p. 20] | natural not given; operational at injection -4 / -16, ramped through zero near transition to about +17 / +12 late in the cycle (fig.) [eldred_shiltsev_sc p. 3, 5] |
+| BST-PIP2 | 6.8 / 6.81 (painting simulation) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 61]; MAD-X match targets 6.785 / 6.810 [booster_simplified_madx line 31]; base tunes about 6.78 / 6.81 [johnson_pip2_injection p. 8] | 5.47 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 78]; 5.4783 [bar_rf_booster_tunnel p. 11]; transition energy 4.2 GeV [eldred_valishev_rcs p. 7] | Note: 0.0334 | $\beta_x$ about 33 in short straight, $\beta_y$ 20 in long straight [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53]; about 33 to 34.5 / 20 to 20.5 (fig., MAD-X ring plot) [johnson_pip2_injection p. 8]; at the foil in L11 $\beta_x$ 6.17, $\alpha_x$ -0.09, $\beta_y$ 20.3, $\alpha_y$ -0.022 [johnson_pip2_injection p. 11] | 2.2 short straight, about 1.2 long straight [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53]; 2.18 at foil [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 60]; about 2.2 at the foil in L11 [johnson_pip2_injection p. 8] | 0 target in the MAD-X match [booster_simplified_madx line 31] |
 | BAR | not given | 6.36 [bar_rf_booster_tunnel p. 11] | Note: 0.0247 | not given | not given | not given |
 | PD2 | 11.747 / 8.684 [protondriver2_2002/01_ch01-03_layout_optics p. 19, 28]; 11.7 / 7.34 [protondriver2_2002/02_ch04_beam_dynamics p. 44]; 11.415 / 7.303 [protondriver2_2002/04_ch06-12_loss_injection_civil p. 94] | 13.8 [protondriver2_2002/01_ch01-03_layout_optics p. 19]; 13.758 [protondriver2_2002/01_ch01-03_layout_optics p. 40]; 13.82 [protondriver2_2002/02_ch04_beam_dynamics p. 48; protondriver2_2002/03_ch05_technical_systems p. 55]; "13 GeV" transition energy [eldred_valishev_rcs p. 7] | 0.00528 [protondriver2_2002/01_ch01-03_layout_optics p. 29]; 0.0053 [protondriver2_2002/01_ch01-03_layout_optics p. 40]; 5.251e-3, second order $\alpha_1$ = -8.46e-3 [protondriver2_2002/02_ch04_beam_dynamics p. 51] | 15.14 / 20.33 (15.141 / 20.332) [protondriver2_2002/01_ch01-03_layout_optics p. 19, 40]; minima 4.105 / 4.57 | 2.52 (2.523) in arcs, 0 in straights [protondriver2_2002/01_ch01-03_layout_optics p. 19, 40] | -13.6 / -11.9 [protondriver2_2002/01_ch01-03_layout_optics p. 19]; -13.61 / -11.88 [protondriver2_2002/01_ch01-03_layout_optics p. 29] |
 | PD2-MM | 9.048 / 8.784 | 12.349 | 0.0066 | 19.225 / 20.695 (Table 3.4.2); about 26 / 30 in the text [protondriver2_2002/01_ch01-03_layout_optics p. 42] | 4.334 (min -0.061) (Table 3.4.2); about 3 in the text [protondriver2_2002/01_ch01-03_layout_optics p. 42] | not given (table values [protondriver2_2002/01_ch01-03_layout_optics p. 40]) |
 | PD2-IG | 8.366 / 7.805 | "N/A" (imaginary) | -0.006 | 41.363 / 36.120 | 2.809 max, -3.819 min | not given (all [protondriver2_2002/01_ch01-03_layout_optics p. 40]) |
 | ICD-2 | not given | "12 GeV" transition energy [eldred_valishev_rcs p. 7] | not given | not given | not given | not given |
+| SE-RCS | not given | Note: 18.3 (from $\alpha_c$), never crossed [syphers_eldred_rcs_design p. 36] | 3.0e-3 [syphers_eldred_rcs_design p. 37] | 19 / 19 [syphers_eldred_rcs_design p. 37]; about 18.5 / 19 at the insertion triplet, about 14.5 to 15 in the arc (fig.) [syphers_eldred_rcs_design p. 36]; aperture sized for 30 [syphers_eldred_rcs_design p. 37] | 0.7 [syphers_eldred_rcs_design p. 37]; 0.70 and 0.65 at the arc peaks (fig.) [syphers_eldred_rcs_design p. 36] | not given (space reserved for chromaticity correctors) [syphers_eldred_rcs_design p. 36] |
+| SE-AR | not given | Note: 11.0 | 8.2e-3 [syphers_eldred_rcs_design p. 37] | 32 / 32 [syphers_eldred_rcs_design p. 37]; about 35.5 / 36 at the triplet (fig.) [syphers_eldred_rcs_design p. 39] | 3.3 [syphers_eldred_rcs_design p. 37]; about 3.1 (fig.) [syphers_eldred_rcs_design p. 39] | not given |
 | NL | 18.42 / 18.44 [nagaitsev_lebdev_rcs p. 3] | transition at 13.3 GeV kinetic [nagaitsev_lebdev_rcs p. 3] (Note: $\gamma_t$ = 15.17) | Note: 4.34e-3 | about 15 regular cells (fig.) [nagaitsev_lebdev_rcs p. 4]; $\sqrt{\beta_x\beta_y}$ = 20.5 at foil [nagaitsev_lebdev_rcs p. 3] | about 0.60 (fig.) [nagaitsev_lebdev_rcs p. 4] | about -25 both planes [nagaitsev_lebdev_rcs p. 5] |
 | EV | 16.8 / 17.9 [eldred_valishev_rcs p. 19] | "12.5 GeV" transition energy [eldred_valishev_rcs p. 19]; "13 GeV" [eldred_valishev_rcs p. 7] | not given | 13 in arc, 30 in straight [eldred_valishev_rcs p. 19] | 1.2 [eldred_valishev_rcs p. 19]; about 1.0 (fig.) [eldred_valishev_rcs p. 19] | -24.5 (one value printed) [eldred_valishev_rcs p. 19] |
 | EP | equal tunes required ($\lvert\nu_x-\nu_y\rvert \le$ 1e-4), values not given [padidar_lattice_optimization p. 9] | Note: > 13.5 at the bound | bound $\le$ 5.5e-3 [padidar_lattice_optimization p. 3, 9]; about 0.6e-3 at the optimum (Note in source page, from figures) [padidar_lattice_optimization p. 17, 19] | 29.91 initial, 17.80 optimized (larger of the two planes) [padidar_lattice_optimization p. 16] | about 0.37 (fig.) [padidar_lattice_optimization p. 16] | $\lvert C_x - C_y\rvert \le$ 0.1 required [padidar_lattice_optimization p. 9] |
@@ -487,7 +624,7 @@ dimensionless (natural unless stated); straight lengths in m.
 | CSNS | not given | not given | not given | about 26.5 (fig.) [tang_ring_design p. 6] | about 3.85 (fig.) [tang_ring_design p. 6] | not given |
 | ESS (AR) | 4.19 / 4.31 [wei_ring_design/01_p001-028 p. 10] | not given | not given | $\beta_H$ about 19, $\beta_V$ about 24.5 (fig.) [wei_ring_design/01_p001-028 p. 8] | about 6.2 (fig.) [wei_ring_design/01_p001-028 p. 8] | not given |
 | AGS, AGSB, PSB, PS, SPS, IPNS, KEK PSB, KEK PS, PSR, U1.5, U70 | see Wei Table I (reproduced below) | not given | not given | not given | not given | not given |
-| MI | 26.425 / 25.415 [wei_ring_design/01_p001-028 p. 10; protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 149] | 21.6 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 174; pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88] | Note: 0.00214 | not given | not given | not given |
+| MI | 26.425 / 25.415 [wei_ring_design/01_p001-028 p. 10; protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 149] | 21.6 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 174; pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 88]; 21.6, raised to about 22.2 and lowered to about 21.1 by the PIP-II first-order $\gamma_t$ jump (4 sets of pulsed triplets), fig. [syphers_eldred_rcs_design p. 45, 47] | Note: 0.00214 | not given | not given | not given |
 | MI-94 | 26.425 / 25.415 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; MAD 26.425002 / 25.414999 [main_injector_1994/12_appendix_lattice_files p. 529] | 21.8 (Table 1-1) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130]; 21.599969 (MAD) [main_injector_1994/12_appendix_lattice_files p. 529]; real, crossed on every cycle (Note: at about 19.5 GeV kinetic) | MAD "alfa" 0.214335E-02 [main_injector_1994/12_appendix_lattice_files p. 529]; Note: 2.10e-3 from $\gamma_t$ = 21.8 | 57 (Table 1-1, single value, plane not stated) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 58 in the cells (text) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 14]; MAD 60.00 / 63.08 (60.004873 / 63.077526) [main_injector_1994/12_appendix_lattice_files p. 529]; < 65 with errors, 70 assumed for aperture studies [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 29]; minima 5.62 / 5.75 in the suppressors [main_injector_1994/12_appendix_lattice_files p. 508, 517] | 1.9 in the normal cells [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9, 14]; MAD 1.972 (r.m.s. 1.204), $D_y$ = 0, $\lvert D_x\rvert \le$ 0.098 in the straights [main_injector_1994/12_appendix_lattice_files p. 507, 529] | -33.6 / -33.9 (Table 1-1) [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; MAD -33.68 / -32.87 [main_injector_1994/12_appendix_lattice_files p. 529]; -33.65 / -32.87 [main_injector_1994/05_ch3.1b_magnets p. 200]; effective -77 (H, 150 GeV) / -55 (V, near 20 GeV) with saturation and eddy currents [main_injector_1994/05_ch3.1b_magnets p. 200] |
 | TENG | 17.772 / 17.818 [teng_transition_design p. 12, 14] | $\gamma_t^2$ = -1811 (mid-D insertion), -4778 (mid-F) [teng_transition_design p. 12, 14, 16]; normal-cell ring $\gamma_t^2$ = 204.27 [teng_transition_design p. 13, 15] | Note: -5.52e-4, -2.09e-4 | 179.86 / 281.45 (mid-D); 282.08 / 179.88 (mid-F) [teng_transition_design p. 14, 16] | 44.53 (mid-D), 45.62 (mid-F) [teng_transition_design p. 14, 16] | not given |
 | TRB | "slightly higher than 18" [trbojevic_transition_design p. 3] | 18.27 i [trbojevic_transition_design p. 3] | Note: about -3.0e-3 | 75 / 78 [trbojevic_transition_design p. 3] | -2.7 to +2.7 [trbojevic_transition_design p. 3] | -35.5 / -26.8 [trbojevic_transition_design p. 3] |
@@ -503,6 +640,29 @@ values are total energies, 12.5 GeV → 13.32 and 13 GeV → 13.86. Teng:
 $\gamma_t = i\sqrt{1811} = 42.6\,i$ and $i\sqrt{4778} = 69.1\,i$; normal
 ring $\gamma_t = \sqrt{204.27} = 14.29$. J-PARC MR: $i/\sqrt{0.001} = 31.6\,i$.
 Target ring: $\gamma$ at 8 GeV is 9.526, so $\alpha_c < 1/9.526^2 = 0.01102$.
+SE-RCS: $1/\sqrt{3.0\times10^{-3}}$ = 18.26 (transition at 16.2 GeV
+kinetic, above both the 8 GeV and the 12 GeV options, $\gamma$ = 9.53 and
+13.8); SE-AR: $1/\sqrt{8.2\times10^{-3}}$ = 11.04, above $\gamma$ = 3.13 at
+2 GeV. Present Booster: $1/5.478^2$ = 0.0333.
+
+Note (not in source): SE-RCS against the target ring. The SE-RCS reaches
+$\beta_{max}$ = 19 m with arc FODO half-cells of about 4.3 to 4.5 m (fig.),
+i.e. $\beta_{max}/L_{half}$ about 4.3; its source states that peak beta in a
+FODO cell is proportional to cell length and uses many alternating
+quadrupoles for that reason [syphers_eldred_rcs_design p. 36]. Its
+$\alpha_c$ = 3.0e-3 is 3.7 times below the 0.0110 limit of the target ring.
+Scaled to 474.2 m with the same 8 superperiods, the superperiod would be
+474.2/8 = 59.3 m instead of 71.25 m; this scaling is mine, the source treats
+only 570 m. Its dipoles at 1.0 T need $2\pi \times 29.65$ = 186.3 m of bend
+(39 % of 474.2 m); at the 1.4 T limit 133.1 m.
+
+Note (not in source): the PIP-II injection foil sits in L11 at
+$D_x \approx$ 2.2 m [johnson_pip2_injection p. 8], while the PIP-II CDR
+gives about 1.2 m in the long straights and 2.18 m at the foil
+[pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 53, 60]; the
+foil value agrees in both sources. The present ring therefore injects at
+non-zero dispersion; requirement 14 asks for $D_x'$ = 0 at the centre of
+the new injection section.
 
 Note (not in source): the two MI-94 lattice versions. Table 1-1 (chapter 1,
 dated November 1995) prints $\beta_{max}$ = 57 m and $\gamma_t$ = 21.8; the
@@ -539,11 +699,15 @@ parentheses.
 |---|---|---|---|---|---|
 | Target | not set | peak below 1.4 (requirement 2) | Note: at least 21.18 at 1.4 T | not set | Note: total dipole length at least 133.1 m at 1.4 T |
 | BST-73 | 96 combined-function (48 F + 48 D) x 2.889612 (lattice model); effective $L_B$ 2.917 / 2.916 (F / D) [booster_1973/01_p001-053 p. 3, 14, 15]; 10 ft physical [booster_1973/01_p001-053 p. 3] | 0.0488 / 0.67 (printed 488 G / 6.7 kG) [booster_1973/01_p001-053 p. 7]; design peak F / D 0.72588 / 0.61727 (printed 7.2588 / 6.1727 kG) [booster_1973/01_p001-053 p. 14] | 41.211 (F) / 48.488 (D) at 8 GeV [booster_1973/01_p001-053 p. 15] | vertical F 41.7 / D 57.2 (printed 1.64 / 2.25 in) at magnet centre [booster_1973/01_p001-053 p. 12] | good-field width F 109 / D 76 (printed 4.3 / 3 in) [booster_1973/01_p001-053 p. 12]; gradient F / D 1.608 / -1.711 T/m (printed 16.0761 / -17.1101 kG/m), $k$ = 2.20 / -2.76 m$^{-1}$ [booster_1973/01_p001-053 p. 11, 14] |
-| BST-400 | 96 x 2.9 (4 per cell) [booster_rookie_book/01_p001-046 p. 3]; physical length 10 ft [booster_rookie_book/01_p001-046 p. 20] | about 0.074 / 0.70 (printed 740 G / 7000 G) [booster_rookie_book/01_p001-046 p. 3] | not given (Note in source page: 44.31 if all 96 bend equally) | F 1.64 in high, D 2.25 in high (good field, 4.3 and 3.0 in wide) [booster_rookie_book/01_p001-046 p. 17]; "vertical 1.6 in (D magnet) / 2.2 in (F magnet)" [protondriver2_2002/01_ch01-03_layout_optics p. 12] | laminations inside vacuum, no separate chamber [booster_rookie_book/01_p001-046 p. 20] |
-| BST-PIP2 | 96 x 2.89 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 69] | not given | not given | half-gap F 21 / D 29 (impedance model) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 69]; D pole-tip separation 2.25 in (±28.6 mm) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 55] | 20 Hz needs about 3.9 % more magnet power [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 77] |
+| BST-400 | 96 x 2.9 (4 per cell) [booster_rookie_book/01_p001-046 p. 3]; physical length 10 ft [booster_rookie_book/01_p001-046 p. 20]; 2.89 m in the extraction-region drawing (Note on source page) [kapin_extraction p. 11]; 96 magnets [eldred_shiltsev_sc p. 2] | about 0.074 / 0.70 (printed 740 G / 7000 G) [booster_rookie_book/01_p001-046 p. 3] | not given (Note in source page: 44.31 if all 96 bend equally) | F 1.64 in high, D 2.25 in high (good field, 4.3 and 3.0 in wide) [booster_rookie_book/01_p001-046 p. 17]; "vertical 1.6 in (D magnet) / 2.2 in (F magnet)" [protondriver2_2002/01_ch01-03_layout_optics p. 12]; full gap at beam centre 1.64 in = 41.7 mm (F), 2.25 in = 57.15 mm (D), half-gaps 20.8 / 28.6 mm [kapin_extraction p. 7, 8, 22] | laminations inside vacuum, no separate chamber [booster_rookie_book/01_p001-046 p. 20]; outer cross section 18.0 x 13.0 in (457 x 330 mm), coil spacing 6.50 in (F) / 6.0 in (D), 24 (F) / 28 (D) turns per coil, tapered (hyperbolic-like) poles [kapin_extraction p. 8]; 1968 design magnets 24 x 16 in with 2.0 / 2.5 in gaps [kapin_extraction p. 7]; resonant network Q = 40, 15 Hz biased sine [eldred_shiltsev_sc p. 2] |
+| BST-PIP2 | 96 x 2.89 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 69]; the combined-function magnets next to the L11 injection straight shortened by about 0.75 m (short D "BGDS"/GMDS about 2.1 m) [johnson_pip2_injection p. 9, 10, 24] | not given; peak $\dot B$ 35 T/s [syphers_eldred_rcs_design p. 37] | not given | half-gap F 21 / D 29 (impedance model) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 69]; D pole-tip separation 2.25 in (±28.6 mm) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 55] | 20 Hz needs about 3.9 % more magnet power [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 77]; three D types (standard, short, wide-gap) modelled with 2D field maps and 3D OPERA [johnson_pip2_injection p. 23]; working specification for a new gradient-magnet aperture 2.5 to 3 in; extraction-region F and D magnets need at least 5 mm larger half-gaps (+10 mm full gap) [kapin_extraction p. 4, 20]; extraction-region radiation about 600 mR at 1 ft at 15 Hz, about 33 % more expected at 20 Hz [kapin_extraction p. 5] |
 | PD2 | B1 20 x 5.646 [protondriver2_2002/01_ch01-03_layout_optics p. 19, 27] (5.72 in Table 5.2.1 [protondriver2_2002/03_ch05_technical_systems p. 64]); B2 10 x 1.188 [protondriver2_2002/01_ch01-03_layout_optics p. 19] ("approximately 1 m (1.06 m)" [protondriver2_2002/03_ch05_technical_systems p. 74]) | 0.2 / 1.5 [protondriver2_2002/01_ch01-03_layout_optics p. 19]; peak 1.49 [protondriver2_2002/01_ch01-03_layout_optics p. 27] | 19.77 [protondriver2_2002/01_ch01-03_layout_optics p. 19] (Note: 124.8/2π = 19.86; 29.65/1.49 = 19.90) | good field 101.6 x 152.4 (V x H, printed 4 in x 6 in); physical aperture 101.6 x 273.1 [protondriver2_2002/03_ch05_technical_systems p. 64] | dipoles fill 26.32 % of C [protondriver2_2002/01_ch01-03_layout_optics p. 27]; 0.35 mm laminations; 5170 A peak [protondriver2_2002/03_ch05_technical_systems p. 64] |
 | PD2-MM | 16 x 7.780 | 1.49 peak | not given | not given | (all [protondriver2_2002/01_ch01-03_layout_optics p. 41]) |
 | PD2-IG | 18 x 7.88 + 12 x 2.95 | 1.26 peak | not given | not given | (all [protondriver2_2002/01_ch01-03_layout_optics p. 41]) |
+| SE-RCS | 64 (8 per superperiod) [syphers_eldred_rcs_design p. 37]; length not printed (about 2.4 to 2.5, fig. [syphers_eldred_rcs_design p. 36]; Note: 2.91 needed at 1.0 T) | 0.31 / 1.0 [syphers_eldred_rcs_design p. 15, 37] | Note: 29.65 | vertical aperture 4.4 to 6.2 cm [syphers_eldred_rcs_design p. 32]; beam pipe 7.0 cm diameter, printed "7.0 cm or 2.25"" [syphers_eldred_rcs_design p. 37] | peak $\dot B$ 43 T/s, about 25 % above the PIP-II Booster (35 T/s) [syphers_eldred_rcs_design p. 37]; ceramic pipe with a 10 µm Fe or Ni inner layer and brazed metal flanges, eddy heating below 15 °C up to 30 Hz [syphers_eldred_rcs_design p. 38]; "aperture and field strengths comparable to the Main Injector" [syphers_eldred_rcs_design p. 37] |
+| SE-RCS-30 | as SE-RCS | 1.0 peak | as SE-RCS | as SE-RCS | 65 T/s (all [syphers_eldred_rcs_design p. 40]) |
+| SE-RCS-12 | as SE-RCS | 1.4 peak | as SE-RCS | as SE-RCS | 49 T/s printed (Note on source page: about 72 T/s for a sine from 0.31 T) (all [syphers_eldred_rcs_design p. 40]) |
+| SE-AR | 48 (12 per superperiod) [syphers_eldred_rcs_design p. 37] | 0.31 (DC or permanent) [syphers_eldred_rcs_design p. 37, 39] | not given | not given | SmCo permanent magnets suggested (about 5e9 rad before 1 % degradation); DC magnets in the injection straight [syphers_eldred_rcs_design p. 39] |
 | NL | 100 x 2.13216 (effective) [nagaitsev_lebdev_rcs p. 5, 28] | 0.2184 / 0.87375 [nagaitsev_lebdev_rcs p. 28] (injection value inconsistent with 2 GeV, Note: should be 0.274) | 33.9 [nagaitsev_lebdev_rcs p. 10] | 44; good field 40 diameter [nagaitsev_lebdev_rcs p. 28] | 24 turns per pole, 667 A peak, 0.35 mm M17 [nagaitsev_lebdev_rcs p. 28] |
 | EV | not given | not given (Note: 1.134 at 11 GeV from $\rho$ = 35 m); ferrite-dipole saturation about 1.4 quoted [eldred_valishev_rcs p. 11] | 35 [eldred_valishev_rcs p. 19] | beampipe 50.2 diameter (5.02 cm baseline), 0.45 mm Inconel [eldred_valishev_rcs p. 16]; 5 cm arcs, 7.6 cm straights [eldred_valishev_rcs p. 18] | |
 | EP | 48 (2 per half cell, Note in source page) [padidar_lattice_optimization p. 6]; length $\le$ 5 [padidar_lattice_optimization p. 7] | 1.4 peak bound [padidar_lattice_optimization p. 4] | $\ge$ 21.2 [padidar_lattice_optimization p. 4, 8] | not given | |
@@ -567,16 +731,27 @@ B_{min})$. Target ring at 1.4 T and 20 Hz: $B_{inj}$ = 0.2305 T, $\dot B$ =
 π x 20 x 1.1695 = 73.5 T/s, above Wei's 50 T/s guidance. At 1.2 T: 0.1975 T
 injection, 63.0 T/s. J-PARC RCS: π x 25 x (1.1 - 0.27) = 65.2 T/s. PD2:
 π x 15 x (1.5 - 0.2) = 61.3 T/s (sine only; the source uses a dual-harmonic
-ramp).
+ramp). SE-RCS: π x 20 x (1.0 - 0.31) = 43.4 T/s, matching the printed
+43 T/s [syphers_eldred_rcs_design p. 37]. PIP-II Booster: the printed
+35 T/s [syphers_eldred_rcs_design p. 37] corresponds to a swing of
+35/(π x 20) = 0.56 T; with a peak near 0.7 T [booster_rookie_book/01_p001-046
+p. 3] and the 0.8/8 GeV rigidity ratio 1/6.075, π x 20 x 0.7 x (1 - 0.165)
+= 36.7 T/s, consistent. Target ring at 20 Hz from 0.8 GeV: 52.5 T/s at
+1.0 T peak, 63.0 T/s at 1.2 T, 73.5 T/s at 1.4 T, i.e. 1.2 to 1.7 times
+the SE-RCS value and 1.5 to 2.1 times the PIP-II Booster value. The larger
+swing comes from the lower injection energy (rigidity ratio 6.07 against
+3.19 for 2 to 8 GeV).
 
 ### Table 3b. Quadrupoles and sextupoles
 
 | ID | quadrupoles: number x length (m) | peak gradient (T/m) | bore | families | sextupoles |
 |---|---|---|---|---|---|
-| BST-73, BST-400 | none (combined-function gradient magnets); correction packages in every straight [booster_rookie_book/02_p047-086 p. 48] | gradient in dipoles, see Table 3a | | | sextupoles in long and short straights [booster_rookie_book/02_p047-086 p. 52] |
+| BST-73, BST-400 | none (combined-function gradient magnets); correction packages in every straight [booster_rookie_book/02_p047-086 p. 48] | gradient in dipoles, see Table 3a | | | sextupoles in long and short straights [booster_rookie_book/02_p047-086 p. 52]; sextupole and octupole currents programmed over the cycle; injection chromaticity -4 / -16 in operation [eldred_shiltsev_sc p. 2, 5] |
 | PD2 | QF 44 x 1.262 (1.261 in Table 2.2), QD 44 x 1.126 [protondriver2_2002/01_ch01-03_layout_optics p. 19, 27]; steel length 1.2 [protondriver2_2002/03_ch05_technical_systems p. 71]; trims QFT, QDT 48 x 0.200 [protondriver2_2002/01_ch01-03_layout_optics p. 27] | ±10.02 [protondriver2_2002/01_ch01-03_layout_optics p. 27]; 10 [protondriver2_2002/01_ch01-03_layout_optics p. 19]; 9.5626 [protondriver2_2002/03_ch05_technical_systems p. 71] | inscribed radius 88 (printed 8.8 cm), pole tip 0.84 T [protondriver2_2002/03_ch05_technical_systems p. 71] | 2 main-bus types (QF, QD equal and opposite) plus trims [protondriver2_2002/01_ch01-03_layout_optics p. 27] | SF, SD 20 + 20 x 0.300 m, $B''$ = 49.10 / -71.05 T/m² [protondriver2_2002/01_ch01-03_layout_optics p. 27] |
 | PD2-MM | QF, QD 36 + 36 x 1.059 | 10.29 / -10.07 | not given | 2 | not given (all [protondriver2_2002/01_ch01-03_layout_optics p. 41]) |
 | PD2-IG | 102 quads of 0.50 to 1.00 m plus 42 trims of 0.24 m | ±8.13 (trims ±2.03) | not given | 7 main + 2 trim | HS1, VS1, HS2, VS2: 60 x 0.25 m, 16.86 / 24.70 T/m² (all [protondriver2_2002/01_ch01-03_layout_optics p. 41]) |
+| SE-RCS | 136 (17 per superperiod) [syphers_eldred_rcs_design p. 37] | 14 at 8 GeV; 20 for the 12 GeV option [syphers_eldred_rcs_design p. 37, 40] | not given (beam pipe 7.0 cm) [syphers_eldred_rcs_design p. 37] | not given | not given; space left for dipole, tune and chromaticity correctors [syphers_eldred_rcs_design p. 36] |
+| SE-AR | 100 (25 per superperiod) [syphers_eldred_rcs_design p. 37] | 4.2 [syphers_eldred_rcs_design p. 37] | not given | not given | not given |
 | NL | 130 [nagaitsev_lebdev_rcs p. 4] or 132 [nagaitsev_lebdev_rcs p. 26]; 0.659 (Table II) [nagaitsev_lebdev_rcs p. 5] vs 0.612 effective (Table V) [nagaitsev_lebdev_rcs p. 29] | 17.675 / -17.634 (printed 1.7675 / -1.7634 kG/cm) [nagaitsev_lebdev_rcs p. 5]; 17.43 [nagaitsev_lebdev_rcs p. 29] | pole radius 25; 45 for Q3-Q6 and Q11-Q14 [nagaitsev_lebdev_rcs p. 16, 23, 29] | not given | not given |
 | EV | not given | not given | not given | not given | not given |
 | EP | 216 (9 per half cell, Note in source page) [padidar_lattice_optimization p. 6]; length $\le$ 5 [padidar_lattice_optimization p. 7] | bound $K_1 \le$ 1.2 m$^{-2}$ [padidar_lattice_optimization p. 4, 7] (Note: 35.6 T/m at 8 GeV) | not given | not given | not given |
@@ -614,11 +789,14 @@ cavity"); cavity length in m.
 |---|---|---|---|---|---|---|
 | Target | not set | Note: 44.705 to 52.812 if $h$ = 84 | Note: at least 738 kV/turn energy gain at 20 Hz; 1044 at $\phi_s$ = 45 deg | not set | | |
 | BST-73 | 84 (1113 in Main Ring) [booster_1973/02_p054-097 p. 85] | 30.067 to 52.812 [booster_1973/02_p054-097 p. 85] | 810 kV/turn peak, just before mid-acceleration [booster_1973/02_p054-097 p. 74] | 16, two per 6 m straight in 8 straights [booster_1973/02_p054-097 p. 85] | 54 across 2 gaps [booster_1973/02_p054-097 p. 86] | 2.4; 38.4 m total [booster_1973/02_p054-097 p. 85]; aperture 2.25 in [booster_1973/01_p001-053 p. 13] |
-| BST-400 | 84 [booster_rookie_book/01_p001-046 p. 3] | 37.77 [booster_rookie_book/01_p001-046 p. 3] or 37.86 [booster_rookie_book/01_p001-046 p. 26] to 52.81 | 860 [booster_rookie_book/01_p001-046 p. 3] | 17 [booster_rookie_book/01_p001-046 p. 3, 30] | not given | bore 2 1/4 in [booster_rookie_book/01_p001-046 p. 30] |
-| BST-PIP2 | 84 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 71; bar_rf_booster_tunnel p. 10] | 44.7 to 52.8 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 44.705 at injection [bar_rf_booster_tunnel p. 10] | 1200 required [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; about 1250 installed with one cavity off; 1180 in simulations [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64]; max accelerating 738 kV/turn [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73]; at least 1200 for 20 Hz [eldred_valishev_rcs p. 17] | 22 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64; bar_rf_booster_tunnel p. 5, 16] | > 50 [bar_rf_booster_tunnel p. 5]; 60 [eldred_valishev_rcs p. 17] | 2.35 flange to flange [bar_rf_booster_tunnel p. 5, 6]; 2.25 with 5.7 cm full aperture [eldred_valishev_rcs p. 17, 18] |
+| BST-400 | 84 [booster_rookie_book/01_p001-046 p. 3] | 37.77 [booster_rookie_book/01_p001-046 p. 3] or 37.86 [booster_rookie_book/01_p001-046 p. 26] to 52.81; 37.77 to 52.81 [eldred_shiltsev_sc p. 2] | 860 [booster_rookie_book/01_p001-046 p. 3]; 1100 maximum (2019) [eldred_shiltsev_sc p. 2]; about 1.1 MV for the first 8 ms, about 0.75 MV near transition (fig.) [eldred_shiltsev_sc p. 2]; bunch rotation: raised to 650, dropped to 130 about 2 ms before extraction [eldred_shiltsev_sc p. 2-3] | 17 [booster_rookie_book/01_p001-046 p. 3, 30] | not given | bore 2 1/4 in [booster_rookie_book/01_p001-046 p. 30] |
+| BST-PIP2 | 84 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 71; bar_rf_booster_tunnel p. 10] | 44.7 to 52.8 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 44.705 at injection [bar_rf_booster_tunnel p. 10] | 1200 required [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; about 1250 installed with one cavity off; 1180 in simulations [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64]; max accelerating 738 kV/turn [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73]; at least 1200 for 20 Hz [eldred_valishev_rcs p. 17] | 22 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 64; bar_rf_booster_tunnel p. 5, 16]; RF1 to RF20 and future RF21, RF22 in periods 14 to 24 on the ring map [johnson_pip2_injection p. 5] | > 50 [bar_rf_booster_tunnel p. 5]; 60 [eldred_valishev_rcs p. 17; syphers_eldred_rcs_design p. 37-38] | 2.35 flange to flange [bar_rf_booster_tunnel p. 5, 6]; 2.25 with 5.7 cm full aperture [eldred_valishev_rcs p. 17, 18]; 2.5 flange to flange [syphers_eldred_rcs_design p. 37-38] |
 | BAR | 86; second system 4 or 5 | 44.705; 2.079 or 2.599 | 200; 20 | 4 Booster-type; 2 Recycler-type | 50; 10 | not given (all [bar_rf_booster_tunnel p. 11, 12]) |
 | PD2 | 84 [protondriver2_2002/02_ch04_beam_dynamics p. 51] | 42 to 53 [protondriver2_2002/02_ch04_beam_dynamics p. 51]; 42.0828 to 52.52 [protondriver2_2002/03_ch05_technical_systems p. 55] | 1050 max [protondriver2_2002/02_ch04_beam_dynamics p. 51]; about 1000 at 5 ms [protondriver2_2002/03_ch05_technical_systems p. 57] | 20 (22 for a pure sine ramp) [protondriver2_2002/02_ch04_beam_dynamics p. 51] | 50 effective [protondriver2_2002/03_ch05_technical_systems p. 57]; prototype 55, about 65 expected [protondriver2_2002/03_ch05_technical_systems p. 58-59] | 2.35 [protondriver2_2002/01_ch01-03_layout_optics p. 24]; bore 5 in [protondriver2_2002/03_ch05_technical_systems p. 58] |
 | PD1 | not given | 53 [protondriver2_2002/01_ch01-03_layout_optics p. 10] | not given | not given | not given | not given |
+| SE-RCS | 101, if the 53 MHz structure is kept [syphers_eldred_rcs_design p. 33] | 50.326 to 52.812 [syphers_eldred_rcs_design p. 38]; slew 248 MHz/s max [syphers_eldred_rcs_design p. 38] | 1200 [syphers_eldred_rcs_design p. 15, 38]; maximum acceleration rate 380 GeV/s (Table VI) or 381 (Table VII) [syphers_eldred_rcs_design p. 38, 40]; average beam current 3.0 A [syphers_eldred_rcs_design p. 38] | 20 at 60 kV (20 to 22 in the text) [syphers_eldred_rcs_design p. 38] | 60 [syphers_eldred_rcs_design p. 37-38] | 2.5 flange to flange (existing Booster cavity); perpendicular-biased cavities give the same voltage in half the length [syphers_eldred_rcs_design p. 37-38] |
+| SE-RCS-30 | 101 | 50.326 to 52.812; slew 372 MHz/s | 1900; 572 GeV/s | 32 | 60 | (all [syphers_eldred_rcs_design p. 40]) |
+| SE-RCS-12 | 101 | 50.326 to 52.965; slew 325 MHz/s | 2100; 633 GeV/s | 35 | 60 | (all [syphers_eldred_rcs_design p. 40]) |
 | NL | 98; second harmonic 196 [nagaitsev_lebdev_rcs p. 3, 13] | 50.33 to 52.81; 100.66 to 105.62 [nagaitsev_lebdev_rcs p. 13] | 1600 max, 1200 used; second harmonic 700 [nagaitsev_lebdev_rcs p. 12, 13] | 16; 10 [nagaitsev_lebdev_rcs p. 13] | Note: 100; 70 | not given |
 | EV | not given | not given | up to 2000 with beam loading [eldred_valishev_rcs p. 17] | not given | not given | perpendicular-biased cavity: similar voltage over half the length of the Booster cavity [eldred_valishev_rcs p. 17] |
 | EP | not given | not given | not given | not given | not given | RF straight 6 to 7.5 m [padidar_lattice_optimization p. 8] |
@@ -629,6 +807,7 @@ cavity"); cavity length in m.
 | CSNS | not given | not given | not given | 9 [tang_ring_design p. 5] | not given | not given |
 | ISIS upgrade | 2 and 4 | not given | not given | six h = 2 plus four h = 4 [tang_ring_design p. 16] | not given | not given |
 | MI | 588 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 152, 159] | 52.813 to 53.104 [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159] | 4400, 18 stations at up to 240 kV (PIP-II) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84]; 4700 with 20 cavities (PD2 upgrade) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 159, 161] | 18 (PIP-II) / 20 (PD2 upgrade), origins as left | up to 240 per station [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 84] | not given |
+| MI-SE | 588 [syphers_eldred_rcs_design p. 41] | 52.617 to 53.104; slew 1.6 MHz/s; range extended for 6 GeV injection [syphers_eldred_rcs_design p. 42-43] | 4800 peak, 2700 accelerating for 240 GeV/s [syphers_eldred_rcs_design p. 15, 43]; at least 6750, 7500 total for a 600 GeV/s ramp [syphers_eldred_rcs_design p. 48] | at least 31 stations at 240 kV for 600 GeV/s, up to 33 fit in MI-60 [syphers_eldred_rcs_design p. 48] | 240 [syphers_eldred_rcs_design p. 48] | not given; peak beam power 7.1 MW, average 3.6 MW, average beam current 2.7 A [syphers_eldred_rcs_design p. 43] |
 | MI-94 | 588 = 7 x 84 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9; main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303] | 52.8 to 53.1 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9] | 4000 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9]; 4.0 MV at the transition frequency with one cavity off [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; 400 kV assumed in the instability calculations [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 116]; tracking used 18 x 21.8 kV at 8.9 GeV and 18 x 55.5 kV at 120 GeV [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 27]; acceleration 240 GeV/s [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 13] | 18 recycled Main Ring 53 MHz cavities, all in straight MI-60 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 13; main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303] | at most 150 at injection (tuner sparking), at most 240 at the transition frequency [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]; 112 kW RF power per cavity at 240 GeV/s [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 306] | overall cavity length printed 71 1/4, unit not printed [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 307] (Note: 1.810 m if inches); centre spacing 2.823 m = $\lambda_{RF}/2$ [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 305]; MAD cavity pitch 2.8225 m, 18 cavities in 69 m [main_injector_1994/12_appendix_lattice_files p. 507, 528-529]; bore not given |
 
 Review guidance on cavity gradient (not a machine row): ferrite cavities
@@ -668,11 +847,12 @@ p/p$.
 | ID | transverse beam emittance | ring acceptance (physical or dynamic) | collimator acceptance | space-charge tune shift | longitudinal emittance (eV s) | momentum acceptance |
 |---|---|---|---|---|---|---|
 | BST-73 | linac 10π mm mrad (?) at 203 MeV; at 8 GeV 0.725π (from 10π) or 6.5π (from 90π) [booster_1973/01_p001-053 p. 12] | 90π H / 40π V mm mrad (?) [booster_1973/01_p001-053 p. 12] | not given | limit 8e12 protons for $\Delta\nu$ = 1/4 with 40π filled [booster_1973/01_p001-053 p. 13] | not given | not given |
-| BST-400 | 12π "mm rad" (n) [booster_rookie_book/01_p001-046 p. 3]; 15π mm mrad (n) [protondriver2_2002/01_ch01-03_layout_optics p. 18] | physical 24.3π [tang_ring_design p. 8] | 15.0π [tang_ring_design p. 8] | not given | 0.25 [booster_rookie_book/01_p001-046 p. 3]; 0.1 [protondriver2_2002/01_ch01-03_layout_optics p. 18] | about 2.5 MeV at 400 MeV [bar_rf_booster_tunnel p. 12] |
-| BST-PIP2 | 16 mm mrad (n, 95 %) delivered [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 15 mm mrad (n) [eldred_valishev_rcs p. 7]; MAD-X example 16e-6 m (n, 95 %) [booster_simplified_madx line 63]; linac 0.3 mm mrad (n, rms) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 49] | not given | not given | -0.17 max required [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 0.1 (97 %) delivered per bunch [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 4.8 meV s rms (instability model) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 78] | about 4.5 MeV at 800 MeV [bar_rf_booster_tunnel p. 12]; bucket height 2.2e-3 at injection [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 57] |
+| BST-400 | 12π "mm rad" (n) [booster_rookie_book/01_p001-046 p. 3]; 15π mm mrad (n) [protondriver2_2002/01_ch01-03_layout_optics p. 18]; 2.0π mm mrad (n, rms), 12 for 95 % [eldred_shiltsev_sc p. 2]; linac H- 1 ± 0.2 (n, rms), 1.2 ± 0.2 after injection; extracted (n, rms) about 2.1 at 4.5e12, fit 1.7 + 2.1 (N/7e12)^4 [eldred_shiltsev_sc p. 7, 8] | physical 24.3π [tang_ring_design p. 8] | 15.0π [tang_ring_design p. 8]; vertical $A_y \simeq$ 20 to 25π mm mrad, collimator limited [eldred_shiltsev_sc p. 10] | about 0.65 peak about 1 ms after injection at 4.6e12, about 0.75 at 6.2e12, above 0.3 until about 6 ms (magnitude, vertical, computed from measured emittance and bunching factor) [eldred_shiltsev_sc p. 9]; bunching factor about 2.7 at injection, about 15 at transition (fig.) [eldred_shiltsev_sc p. 7] | 0.25 [booster_rookie_book/01_p001-046 p. 3]; 0.1 [protondriver2_2002/01_ch01-03_layout_optics p. 18]; about 0.08 (95 %) at injection, growing somewhat [eldred_shiltsev_sc p. 2] | about 2.5 MeV at 400 MeV [bar_rf_booster_tunnel p. 12] |
+| BST-PIP2 | 16 mm mrad (n, 95 %) delivered [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 15 mm mrad (n) [eldred_valishev_rcs p. 7]; MAD-X example 16e-6 m (n, 95 %) [booster_simplified_madx line 63]; linac 0.3 mm mrad (n, rms) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 49]; painted 16π (n, 95 %) = 10.259π (u, 95 %) at 0.8 GeV, both planes; linac 0.3 (n, rms) = 0.19236 (u, rms), 1.1541 (u, 95 %) [johnson_pip2_injection p. 11]; 16π (n, 95 %) at 8 GeV in the extraction tracking [kapin_extraction p. 6, 10] | not given; extraction tracking: rms / 95 % / 100 % vertical beam half-size 2.4 / 5.9 / 9.0 mm at the extraction D magnet [kapin_extraction p. 9] | not given | -0.17 max required [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] | 0.1 (97 %) delivered per bunch [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52]; 4.8 meV s rms (instability model) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 78] | about 4.5 MeV at 800 MeV [bar_rf_booster_tunnel p. 12]; bucket height 2.2e-3 at injection [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 57] |
 | PD2 | injected 3π mm mrad (n, 95 %); circulating 40π (n, 100 %) [protondriver2_2002/01_ch01-03_layout_optics p. 19]; 40π (n, 95 %) used for tune shift [protondriver2_2002/02_ch04_beam_dynamics p. 43]; 40 mm mrad (n, 95 %) [eldred_valishev_rcs p. 7] | dynamic aperture > 120π [protondriver2_2002/01_ch01-03_layout_optics p. 19]; 250π advertised [protondriver2_2002/02_ch04_beam_dynamics p. 53]; good field 4 x 6 in [protondriver2_2002/01_ch01-03_layout_optics p. 19] | not given here (see `collimation_and_beam_loss.md`) | 0.24 max [protondriver2_2002/01_ch01-03_layout_optics p. 19]; -0.140 (x) / -0.234 (y) [protondriver2_2002/02_ch04_beam_dynamics p. 44] | 0.1 injected, 0.2 circulating (95 %) [protondriver2_2002/01_ch01-03_layout_optics p. 19] | ±1 % [protondriver2_2002/01_ch01-03_layout_optics p. 19] |
 | PD1 | 60π mm mrad (n) [protondriver2_2002/01_ch01-03_layout_optics p. 10] | not given | not given | not given | not given | ±2.5 % [protondriver2_2002/01_ch01-03_layout_optics p. 23] |
 | ICD-2 | 25 mm mrad (n) [eldred_valishev_rcs p. 7] | not given | not given | not given | not given | not given |
+| SE-RCS | 24 mm mrad (n, 95 %) (Table IV); 24π mm mrad (p. 37) [syphers_eldred_rcs_design p. 32, 37] | beam pipe 7.0 cm from the 8σ beam at 2 GeV and $\beta$ = 30 m plus ±3 mm orbit [syphers_eldred_rcs_design p. 37] | at 3σ (with ±3 mm); collimator-to-pipe acceptance ratio 1.78 (J-PARC 1.5) [syphers_eldred_rcs_design p. 37] | 0.20 (Table IV), -0.2 (text) at 2 GeV with 35e12; -0.62 for the same ring at 0.8 GeV [syphers_eldred_rcs_design p. 32, 33] | not given | not given |
 | NL | 22 mm mrad (n, 95 %) at injection [nagaitsev_lebdev_rcs p. 3] | 40 mm mrad (n) [nagaitsev_lebdev_rcs p. 3] | not given | 0.07 (KV-like, bunching factor 2.2) [nagaitsev_lebdev_rcs p. 3] | 0.35 to 0.4 (up to 0.6) [nagaitsev_lebdev_rcs p. 12]; bucket 0.38 at injection [nagaitsev_lebdev_rcs p. 3] | not given |
 | EV | 24 mm mrad (n, 95 %) [eldred_valishev_rcs p. 15] | 79 mm mrad (n) ring acceptance [eldred_valishev_rcs p. 17] | not given | 0.35 at 1 GeV; 0.44 at 0.8 GeV; 0.044 per superperiod [eldred_valishev_rcs p. 15] | not given | $\delta_{max}$ = 0.5e-3 used in aperture example [eldred_valishev_rcs p. 15] |
 | CHOU | not given | dynamic aperture 350π (units not printed) [chou_rcs p. 2] | not given | 0.15 at injection [chou_rcs p. 2] | not given | ±1 % used for chromatic checks [chou_rcs p. 2] |
@@ -712,6 +892,68 @@ Note (not in source): conversions for Table 5.
   9.2 mm. The MI's -0.086 incoherent tune shift at 8.9 GeV/c is not
   transferable: the target ring injects at 0.8 GeV, where $\beta^2\gamma^3$
   is 4.506 against 858 at 8.011 GeV.
+
+Note (not in source): further conversions for Table 5 (new sources).
+- SE-RCS: at 2 GeV ($\beta\gamma$ = 2.97) 24 mm mrad (n, 95 %) is 8.1 mm
+  mrad (u, 95 %); the printed $8\sigma$ = 6.4 cm at $\beta$ = 30 m implies
+  $\sigma \approx$ 8 mm (the source page does this check and notes that the
+  source does not state its rms-to-95 % conversion). The pipe acceptance at
+  0.8 GeV for the same 7.0 cm pipe would hold a larger geometric emittance;
+  the source states that below 1.2 GeV the geometric emittance is limited by
+  the beampipe aperture [syphers_eldred_rcs_design p. 17].
+- SE-RCS tune shift ratio: 0.62/0.20 = 3.1, against the ratio of
+  $\beta\gamma^2$ between 2 GeV (9.29) and 0.8 GeV (2.89), 3.2 (the source
+  page does this check).
+- BST-400 (2019): 2.0π (n, rms) x 6 = 12π (n, 95 %), the ratio used by
+  [eldred_shiltsev_sc p. 2]; 12π (n, 95 %) is also the Rookie Book value. At
+  0.4 GeV ($\beta\gamma$ = 1.017) 12π (n) = 11.8π (u). If the 20 to 25π
+  collimator acceptance [eldred_shiltsev_sc p. 10] is normalized like the
+  other emittances in that paper, it lies close to Tang's 24.3π physical and
+  15.0π collimator values for the Booster [tang_ring_design p. 8]; neither
+  source states the convention of its acceptance, so this comparison is my
+  reading.
+- BST-PIP2 painting: 16/1.5596 = 10.259 (u, 95 %) at 0.8 GeV, as printed
+  [johnson_pip2_injection p. 11]. At 8 GeV ($\beta\gamma$ = 9.474), 16π (n,
+  95 %) is 1.69π (u, 95 %), 0.28 (u, rms) with 95 % = 6 x rms; the printed
+  $\sigma_y$ = 2.4 mm at the extraction D magnet then implies $\beta_y
+  \approx$ 20 m there (the source page does this check)
+  [kapin_extraction p. 9].
+- The PIP-II beam (16π n, 95 %) has 1.33 times the 95 % emittance of the
+  present Booster beam (12π), at twice the injection energy.
+
+## Table 6. Injector linacs
+
+The linac sets the injection pulse length, the number of turns and the
+injected emittance. Units: energy in MeV; current in mA; pulse length in ms;
+emittance in π mm mrad.
+
+| linac | energy (MeV) | average current (mA) | pulse length (ms) | rate (Hz) | particles per pulse | beam power | emittance | origin |
+|---|---|---|---|---|---|---|---|---|
+| Booster linac (present) | 400 H- | about 25 (typical) | 2.2 µs per turn; 14 turns give 4.8e12 | 15 | 0.34e12 per turn | 4.5 kW injected [johnson_pip2_injection p. 8] | 1 ± 0.2 (n, rms) [eldred_shiltsev_sc p. 7] | [eldred_shiltsev_sc p. 2] unless stated |
+| PIP-II linac, LBNF mode | 800 (HB650 reaches 833) | 2 | 0.5 (0.55 ms, 292 turns, in the Booster table) | 20 | 6.5e12 H- | 17 kW | 0.3 (n, rms) [johnson_pip2_injection p. 11; pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 49] | Table III [syphers_eldred_rcs_design p. 20, 21]; pulse 0.55 ms [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52] |
+| PIP-II linac, multi-user mode | 800 | 2 | programmable, CW | adjustable | programmable; up to 4e8 H- per bunch, 162.5 MHz bunch rate | up to 1.6 MW (CW) | not given | Table III [syphers_eldred_rcs_design p. 20] |
+| PIP-II with 2 HB650 cryomodules added | 1000 to 1050 (in the existing tunnel) | 2 | | | | | | [syphers_eldred_rcs_design p. 21, 23-24] |
+| PIP-II extension to 2 GeV | 2000 (about 2500 with all 16 extra cryomodules) | 2 | 3 | 20 (RCS) | 35e12 into the RCS over nearly 3 ms | up to 4 MW CW at 2 GeV | not given | Table II [syphers_eldred_rcs_design p. 15, 24, 33] |
+
+Further PIP-II linac data [syphers_eldred_rcs_design p. 19-22]: H- source,
+RFQ to 2.1 MeV at 162.5 MHz, HWR (162.5 MHz, to 10 MeV), SSR1 and SSR2
+(325 MHz, to 32 and 177 MeV), LB650 (to 516 MeV) and HB650 (to 833 MeV);
+minimum bunch spacing 6.2 ns, bunch length 4 ps; the MEBT chopper removes up
+to about 60 % of the bunches so that the 162.5 MHz pattern lands inside the
+44.7 MHz Booster buckets, and "similar functionality will be required in the
+case of the RCS"; the BTL is about 300 m long with two achromatic arcs,
+designed for 1 GeV, with a 25 kW dump. Raising the average current to 4 to
+5 mA is called feasible with more amplifier power; 10 to 20 mA needs a new
+front end and more [syphers_eldred_rcs_design p. 27-30]. Details of the
+injection matching (BTL Twiss at the foil, painting) are in
+`injection_straight_and_h_minus_injection.md`.
+
+Note (not in source): 2 mA x 0.5 ms / 1.602e-19 C = 6.24e12 H-, matching
+the 6.5e12 per pulse within the rounding of the pulse length (0.55 ms gives
+6.9e12). At 2 GeV, 35e12 needs 35e12 x 1.602e-19 / 2e-3 A = 2.8 ms, the
+"nearly 3 ms" of the source [syphers_eldred_rcs_design p. 33]. For the
+target ring, 8e12 at 2 mA needs 0.64 ms, i.e. 341 turns of 1.879 µs at
+0.8 GeV.
 
 ## Reproduced survey tables
 
@@ -1638,6 +1880,183 @@ p. 12]: $h$ = 4 or 5, 2.079 or 2.599 MHz, 2 Recycler-type cavities at 10 kV
 (20 kV), bucket area 2.35 or 1.68 eV s, batch 1.02e13. The BAR uses
 $\eta = 1/\gamma_T^2 - 1/\gamma^2$ (negative below transition).
 
+### Upgrade-path report Table II (p. 15): general parameters (rows SE-RCS, MI-SE)
+
+[syphers_eldred_rcs_design p. 15]
+
+| Parameter | Value | Unit |
+|---|---|---|
+| Linac final energy (kinetic) | 2 | GeV |
+| Linac ave. current | 2 | mA |
+| Linac pulse length | 3 | ms |
+| Linac extension length | 120 | m |
+| Potential CW beam power at 0.8 GeV | 1.6 | MW |
+| Potential CW beam power at 2 GeV | 4 | MW |
+| RCS final energy (kinetic) | 8 | GeV |
+| RCS intensity | 35 | 10^12 |
+| RCS batches to MI | 5 | |
+| RCS circumference | 570 | m |
+| RCS bend field (inj/ext) | 0.31/1.0 | T |
+| RCS RF frequency (ext) | 52.8 | MHz |
+| RCS RF voltage | 1.2 | MV |
+| Potential pulsed beam power* at 8 GeV | 0.75 | MW |
+| MI intensity | 175 | 10^12 |
+| MI cycle time | 1.4 | s |
+| MI RF peak voltage | 4.8 | MV |
+| MI beam power (120 GeV) | 2.4 | MW |
+| Potential beam power with ramp upgrade | 4 | MW |
+
+\* Concurrent with 2.4 MW MI operation. Potential beam powers are for
+dedicated operation at that energy, assuming a CW linac extension
+[syphers_eldred_rcs_design p. 14-15].
+
+Note (not in source): 1.0 T on $\rho$ = 29.65 m at 8 GeV; at 2 GeV
+($B\rho$ = 9.29 T m) the same radius gives 0.313 T, consistent with the
+printed 0.31 T (the source page does this check).
+
+### Upgrade-path report Table III (p. 20): PIP-II linac, LBNF and multi-user modes
+
+[syphers_eldred_rcs_design p. 20]
+
+| Parameter | LBNF Mode | Multi-User Mode | comment |
+|---|---|---|---|
+| Beam Energy (MeV) | 800 | 800 | upgradable, see III D |
+| Ave. current (mA) | 2 | 2 | limited by amplifiers, see III F |
+| Pulse length (ms) | 0.5 | Programmable, CW | |
+| Bunch rep. rate (MHz) | ~70 | Up to 162.5 | |
+| Min. Bunch spacing (ns) | 6.2 | 6.2 | |
+| Bunch length (ps) | 4 | 4 | |
+| H- per bunch | 1.9e8 | Up to 4e8 | |
+| H- per pulse | 6.5e12 | Programmable | |
+| Pulse rep. rate (Hz) | 20 | Adjustable | |
+| Beam power (kW) | 17 | Up to 1600 | |
+
+### Upgrade-path report Table IV (p. 32): RCS general parameters
+
+[syphers_eldred_rcs_design p. 32]. The "$\le$" before 570 is printed in the table and lost in
+the text layer (source page caveat).
+
+| Parameter | Value | Unit |
+|---|---|---|
+| RCS Intensity | 35 | 10^12 |
+| RCS Injection Energy | 2 | GeV |
+| RCS Extraction Energy | 8 | GeV |
+| RCS Normalized Emittance (95%) | 24 | mm mrad |
+| RCS Tune-Shift | 0.20 | |
+| RCS Vertical Aperture | 4.4-6.2 | cm |
+| RCS Circumference | $\le$ 570 | m |
+| Number of RCS batches | 5 | |
+| RCS Ramp-Rate | 20 | Hz |
+| Available RCS Power (concurrent with 60 GeV MI) | 0.65 | MW |
+| Available RCS Power (concurrent with 120 GeV MI) | 0.75 | MW |
+| MI Intensity | 175 | 10^12 |
+| MI Power (60 GeV MI) | 1.85 | MW |
+| MI Power (80 GeV MI) | 2.00 | MW |
+| MI Power (120 GeV MI) | 2.40 | MW |
+
+### Upgrade-path report Table V (p. 37): RCS and accumulator ring lattices
+
+[syphers_eldred_rcs_design p. 37]
+
+| Lattice Parameter | RCS | AR | Unit |
+|---|---|---|---|
+| Circumference | 570 | 570 | m |
+| Superperiodicity | 8 | 4 | |
+| Maximum Beta functions (x,y) | 19, 19 | 32, 32 | m |
+| Maximum Dispersion functions | 0.7 | 3.3 | m |
+| Momentum compaction factor | 3.0 | 8.2 | 10^-3 |
+| Injection insertion length | 12 | 17 | m |
+| Additional straights per superperiod | 2 x 5.3 | 8 x 5.5 | m |
+| Number of dipoles per superperiod | 8 | 12 | |
+| Number of quadrupoles per superperiod | 17 | 25 | |
+| Dipole Field | 1.0 | 0.31 | T |
+| Quadrupole Field | 14 | 4.2 | T/m |
+
+The text gives the injection insertion as 10 m [syphers_eldred_rcs_design p. 36]; the source page
+reads about 10.3 m between triplet ends from Fig. 16 and about 20.6 m of
+dispersion-free straight per superperiod (10.3 + 5.2 + 5.1), consistent with
+the "20 m" of p. 38. Quadrupole field means gradient (T/m).
+
+### Upgrade-path report Table VI (p. 38): RCS RF for 8 GeV, 20 Hz
+
+[syphers_eldred_rcs_design p. 38]
+
+| Parameter | Value | Unit |
+|---|---|---|
+| RF Frequency Range | 50.326-52.812 | MHz |
+| Max RF Frequency Slew Rate | 248 | MHz/s |
+| Total RF Voltage | 1.2 | MV |
+| Required num. RF cavities (at 60kV) | 20 | |
+| Max Acc. Rate | 380 | GeV/s |
+| Average Beam Current | 3.0 | A |
+
+Note (not in source, from the source page): $h$ = 101 on 570 m gives
+50.34 MHz at 2 GeV and 52.83 MHz at 8 GeV; a sine ramp gives $\pi \cdot
+20 \cdot 6$ GeV = 377 GeV/s; 0.73 MeV per turn at $f_{rev}$ = 523 kHz, so
+$\sin\phi_s \approx$ 0.61 at 1.2 MV; 35e12 x e x 523 kHz = 2.9 A.
+
+### Upgrade-path report Table VII (p. 40): RCS ramp options
+
+[syphers_eldred_rcs_design p. 40]
+
+| | 8 GeV, 20 Hz | 8 GeV, 30 Hz | 12 GeV, 20 Hz | unit |
+|---|---|---|---|---|
+| Min. RCS Intensity for 2.4 MW | 35 | 33.5 | 35 | 10^12 |
+| Available RCS Power* | 0.75 | 1.2 | 1.1 | MW |
+| RF Frequency Range | 50.326-52.812 | 50.326-52.812 | 50.326-52.965 | MHz |
+| Max RF Frequency Slew Rate | 248 | 372 | 325 | MHz/s |
+| Total RF Voltage | 1.2 | 1.9 | 2.1 | MV |
+| Required num. RF cavities (at 60kV) | 20 | 32 | 35 | |
+| Max Acc. Rate | 381 | 572 | 633 | GeV/s |
+| Max Dipole Field | 1.0 | 1.0 | 1.4 | T |
+| Max Dipole Slew Rate | 43 | 65 | 49 | T/s |
+| Max Quad Field | 14 | 14 | 20 | T/m |
+
+\* concurrent with 120 GeV MI operations. The 49 T/s of the 12 GeV column
+does not follow from a sine ramp from 0.31 T to 1.45 T (about 72 T/s); the
+other columns do (source page check). 12 GeV needs $B\rho$ = 43.0 T m, i.e.
+1.45 T on 29.65 m; the table prints 1.4 T.
+
+### Upgrade-path report Table VIII (p. 43): new Main Injector RF (row MI-SE)
+
+[syphers_eldred_rcs_design p. 43]
+
+| Parameter | Value | Unit |
+|---|---|---|
+| Frequency | 52.617-53.104 | MHz |
+| Max. Acc. Rate | 240 | GeV/s |
+| Frequency Slew Rate | 1.6 | MHz/sec |
+| Acceleration Voltage | 2.7 | MV |
+| Peak Beam Power | 7.1 | MW |
+| Average Beam Power | 3.6 | MW |
+| Peak Voltage | 4.8 | MV |
+| Average Beam Current | 2.7 | A |
+| Fundamental RF Current | 4.6-5.2 | A |
+
+### Eldred-Lebedev-Seiya-Shiltsev Table I (p. 2): operating Booster, 2019 (row BST-400)
+
+[eldred_shiltsev_sc p. 2]
+
+| Parameter | Value | Comments |
+|---|---|---|
+| Circumference, $C$ | 474.20 m | |
+| Inj. energy (kin.), $E_i$ | 400 MeV | $\beta_i=0.701$, $\gamma_i=1.426$ |
+| Extr. energy (kin.), $E_f$ | 8 GeV | $\beta_f=0.994$, $\gamma_f=9.526$ |
+| Cycle time, $T_0=1/f_0$ | 1/15 s | 20,000 turns |
+| Harmonic number, $h$ | 84 | |
+| RF frequency, $f_{RF}$ | 37.77-52.81 MHz | inj.-extr. |
+| Max. RF voltage, $V_{RF}$ | 1.1 MV | |
+| Trans. energy, $E_{tr}$ | 4.2 GeV | $\gamma_{tr}=5.478$, at $t=17$ ms |
+| No. of cells, magnets | 24, 96 | FOFDOOD, 96°/cell |
+| Total intensity, $N_p$ | $4.5\cdot10^{12}$ | $N_b=81$ bunches |
+| Rms norm. emitt., $\varepsilon_{x,y}$ | 2.0 $\pi$ $\mu$m | 12 $\pi$ $\mu$m for 95% |
+| $\beta$-functions, $\beta_{x,y}$ | 33.7/20.5 m | max. |
+| Dispersion, $D_x$ | 3.2 m | max. |
+
+Note (not in source, from the source page): 400 MeV gives $\beta$ = 0.713,
+not the printed 0.701; $\gamma_{tr}$ = 5.478 gives 4.20 GeV kinetic and
+$\alpha_c$ = 0.0333; 84 x 0.9945c/474.2 m = 52.8 MHz.
+
 ## Consequences for the Booster replacement
 
 Requirement by requirement (master_prompt.txt), what the survey shows.
@@ -1651,7 +2070,14 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    is a downstream argument, not a lattice limit. The MI design fixes the
    ratio: 3319.419 m = 7 x 474.203 m and $h$ = 588 = 7 x 84; six Booster
    batches fill the MI [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking
-   p. 8, 9].
+   p. 8, 9]. The 2022 upgrade-path RCS uses 570 m (at most 570 m) with
+   $h$ = 101 to keep the 53 MHz structure, and asks that the RCS be a
+   sub-harmonic of the MI ($h$ = 588) for box-car injection
+   [syphers_eldred_rcs_design p. 33, 41]; Note (not in source): 588/101 =
+   5.82 is not an integer, while 588/84 = 7 for the 474.2 m ring, so the
+   Booster circumference keeps the exact 1:7 ratio that the 570 m ring gives
+   up. The present ring measures 474.20 m [eldred_shiltsev_sc p. 2] and
+   24 x 19.8 m [johnson_pip2_injection p. 5].
 2. **Peak dipole below 1.4 T.** At 8 GeV, $\rho \ge$ 21.18 m and total bend
    length $\ge$ 133.1 m (28.1 % of C) (Note above). For comparison: PD2 uses
    124.8 m at 1.49 to 1.5 T [protondriver2_2002/01_ch01-03_layout_optics
@@ -1669,24 +2095,55 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    ramped (about 3 to 4.5 T/s)
    [main_injector_1994/04_ch3.1a_magnets p. 142, 159;
    main_injector_1994/05_ch3.1b_magnets p. 187]; they do not show what is
-   possible at 20 Hz.
+   possible at 20 Hz. The 20 Hz SE-RCS uses 1.0 T and 14 T/m at 43 T/s, and
+   calls 1.4 T and 20 T/m (its 12 GeV option) reasonable, "in line with the
+   maximum field of the Main Injector dipole"
+   [syphers_eldred_rcs_design p. 37, 40]. Note (not in source): the target
+   ring at 1.4 T and 20 Hz from 0.8 GeV needs 73.5 T/s, against 43 T/s
+   (SE-RCS), 49 T/s printed or about 72 T/s computed (SE-RCS-12), 65 T/s
+   (SE-RCS-30) and 35 T/s (PIP-II Booster)
+   [syphers_eldred_rcs_design p. 37, 40].
 3. **Stable Twiss in MAD-X.** The references give complete cell data for PD2
    (Table 3.2.1 plus the 10.777 m cell), NL (Table II cell), Chou (cell and
-   drift list), J-PARC RCS (element positions from figures); see
+   drift list), J-PARC RCS (element positions from figures); the SE-RCS
+   gives only an element sequence read from its superperiod figure and no
+   strengths [syphers_eldred_rcs_design p. 35-36]; the present Booster has a
+   maintained MAD-X model used by PyORBIT and Synergia
+   [johnson_pip2_injection p. 6]; see
    `reference_lattices.md` and `lattice_optimization_and_madx_validation.md`.
 4. **Reasonable spacing.** Values in use: PD2 0.47 m QF-QD and at least
    0.85 m quad-dipole [protondriver2_2002/01_ch01-03_layout_optics p. 24];
    Eldred-Padidar 0.2 m minimum [padidar_lattice_optimization p. 4]; Booster
-   F-D gap 0.5 m [booster_1973/01_p001-053 p. 10]. See
+   F-D gap 0.5 m [booster_1973/01_p001-053 p. 10] (0.50 m between 2.89 m
+   magnets in the extraction-region drawing, Note on source page
+   [kapin_extraction p. 11]); SE-RCS quadrupole-dipole gaps about 0.3 to
+   0.5 m (fig.) [syphers_eldred_rcs_design p. 36]. See
    `vacuum_chambers_and_component_spacing.md`.
 5. **0.8 to 8 GeV.** No reference ring has this exact range except the
    PIP-II Booster. Rigidity ratio 6.07 (PD2 7.29, J-PARC 4.0, NL 3.19).
    Laslett factor $\beta\gamma^2$ at 0.8 GeV is 2.889, versus 2.130 for PD2
-   at 0.6 GeV and 9.29 for NL at 2 GeV.
+   at 0.6 GeV and 9.29 for NL at 2 GeV. The SE-RCS designers chose 2 GeV
+   injection because the same ring at 0.8 GeV with 35e12 would see -0.62
+   [syphers_eldred_rcs_design p. 33]; they state that the Booster cannot take
+   an injection energy above 0.8 GeV, and that "the length required for an
+   appropriate H- injection straight (at least 1.4 GeV) cannot be
+   accommodated by the Booster magnet layout or even the tunnel geometry"
+   [syphers_eldred_rcs_design p. 9]. Their intensity at equal tune spread
+   falls from 35e12 at 2 GeV to about 12.8e12 at 1.0 GeV (fig.)
+   [syphers_eldred_rcs_design p. 18]; the source page extrapolates roughly
+   8e12 at 0.8 GeV (its own extrapolation). Raising Booster injection from
+   0.4 to 0.8 GeV is estimated to allow +41 % intensity, +31 % with the
+   change to 20 Hz [eldred_shiltsev_sc p. 11].
 6. **No transition crossing.** Real-$\gamma_t$ solutions in the references
    with $\gamma_t$ between 12.3 and 18.6: PD2 13.8, PD2-MM 12.35, NL 15.2,
    EV about 14.3 (if kinetic), Chou 18.6; all need $\alpha_c$ from 0.0029 to
-   0.0066, against 0.0337 for the present Booster. J-PARC RCS has
+   0.0066, against 0.0337 for the present Booster; SE-RCS 3.0e-3 (Note:
+   $\gamma_t$ = 18.3) from tight focusing plus missing dipoles
+   [syphers_eldred_rcs_design p. 36-37]. The cost of crossing in the
+   present Booster is documented: transition at 4.2 GeV, 17 ms, no
+   $\gamma_t$-jump system; losses below 0.5 % up to about 6e12, then 7 %
+   at 7e12; bunching factor peaks near 15 at transition; emittance spikes
+   [eldred_shiltsev_sc p. 2, 4, 7, 8]. J-PARC RCS has
    $\gamma_t$ = 9.14, which would not be enough here ($\gamma$ = 9.53 at
    8 GeV). Imaginary-$\gamma_t$ examples (J-PARC MR, PD2-IG, Teng,
    Trbojevic) have peak beta 35 to 280 m. The MI-94 90 deg FODO lattice
@@ -1711,7 +2168,18 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    53 MHz cavities (4 MV) in one dispersion-free straight, at 2.8225 m
    ($\lambda_{RF}/2$) pitch over 69 m
    [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303, 305;
-   main_injector_1994/12_appendix_lattice_files p. 507].
+   main_injector_1994/12_appendix_lattice_files p. 507]. The SE-RCS needs
+   1.2 MV from 20 Booster-type cavities (60 kV, 2.5 m flange to flange) for
+   2 to 8 GeV at 20 Hz, and states that each 20 m of dispersion-free
+   straight holds up to 8 parallel-biased or 16 perpendicular-biased
+   cavities, so 3 of its 8 superperiods suffice for RF
+   [syphers_eldred_rcs_design p. 37-38]. The present Booster runs up to
+   1.1 MV [eldred_shiltsev_sc p. 2]. Note (not in source): for 0.8 to 8 GeV
+   at 20 Hz the peak energy gain per turn is 738 kV (above); at $\phi_s$ =
+   45 deg, 1.044 MV / 60 kV = 18 cavities, 45 m at 2.5 m each; at the 1.2 MV
+   of PIP-II, 20 cavities, 50 m. The cavity length is printed as 2.25 m
+   [eldred_valishev_rcs p. 17], 2.35 m [bar_rf_booster_tunnel p. 5] and
+   2.5 m flange to flange [syphers_eldred_rcs_design p. 37].
 8. **Injection straight at least 8 m.** Values in the references: NL
    10.43 m [nagaitsev_lebdev_rcs p. 16]; SNS 12.5 m
    [wei_ring_design/01_p001-028 p. 6]; J-PARC about 6.9 m between
@@ -1722,7 +2190,15 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    [chou_rcs p. 2]; present Booster 5.68 m flange to flange
    [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 54]; EV 6.5 m
    [eldred_valishev_rcs p. 19]. Only NL and SNS meet 8 m directly in a
-   single drift. (The MI injects into a 69 m, 2-cell straight, MI-10, with
+   single drift. The PIP-II Booster lengthens L11 to 6.82 m flange to flange
+   by shortening the adjacent magnets by about 0.75 m, with the foil at
+   $\beta_x$ 6.17 m, $\beta_y$ 20.3 m, $D_x$ about 2.2 m
+   [johnson_pip2_injection p. 8, 9, 10, 11]. The SE-RCS uses a 10 to 12 m
+   insertion assuming transfer from an accumulator ring or laser stripping;
+   direct foil injection at 2 GeV needs a 17 m chicane straight and larger
+   beta [syphers_eldred_rcs_design p. 34-37]; its accumulator ring has a
+   17 m straight with $\beta_x\beta_y$ = 440 m$^2$
+   [syphers_eldred_rcs_design p. 39]. (The MI injects into a 69 m, 2-cell straight, MI-10, with
    17.29 m quadrupole spacing
    [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 18]; at
    3.3 km this scale does not transfer.) See `injection_straight_and_h_minus_injection.md`.
@@ -1734,7 +2210,12 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
    p. 429] in a 7.0 m wide arc tunnel
    [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 603]. PD2 is placed in
    a new tunnel 27 ft deep (present Booster 13.5 ft)
-   [protondriver2_2002/01_ch01-03_layout_optics p. 12, 13]. See
+   [protondriver2_2002/01_ch01-03_layout_optics p. 12, 13]. The present
+   gradient magnets are 18.0 x 13.0 in (457 x 330 mm) outside; the 1968
+   design used 24 x 16 in [kapin_extraction p. 7, 8]. The SE-RCS report
+   does not address tunnel width; its site plan places the new ring away
+   from the Booster tunnel (reading of the drawing on the source page)
+   [syphers_eldred_rcs_design p. 14]. See
    `booster_tunnel_and_footprint.md`.
 10. **Minimize peak beta.** Transition-free 8 GeV designs reach peak beta
     15 to 20 m (Chou 16.2, PD2 20.33, NL about 15 regular, EP 17.80); the
@@ -1747,10 +2228,127 @@ Requirement by requirement (master_prompt.txt), what the survey shows.
     main_injector_1994/12_appendix_lattice_files p. 529]; Note (not in
     source): $\beta_{max}$ is about 3.3 to 3.6 times the half-cell length at
     90 deg, so peak beta below 20 m in a FODO arc needs half-cells shorter
-    than about 6 m.
+    than about 6 m. The SE-RCS reaches 19 m with arc half-cells of about
+    4.3 to 4.5 m (fig.) and triplets at the insertions; its stated rule is
+    that FODO peak beta scales with cell length, so many alternating
+    quadrupoles minimize beta [syphers_eldred_rcs_design p. 36, 37]. Its
+    accumulator ring, with a 17 m straight, reaches 32 m
+    [syphers_eldred_rcs_design p. 37].
 
-Beam parameters that the target ring must deliver but master_prompt.txt does
-not set: 6.5e12 at 20 Hz, 16 mm mrad (n, 95 %), 0.1 eV s (97 %), Laslett
+11. **Realistic magnet designs with 2D cross section and FEA over the
+    ramp.** The survey gives the parameter envelope against which a new
+    magnet can be checked; no reference in the survey gives a full 2D/FEA
+    study of a 20 Hz main dipole for this ring. Values for comparison
+    (Tables 3a and 3b): present Booster gradient magnets, 18 x 13 in, full
+    gaps 41.7 mm (F) and 57.15 mm (D), 24 and 28 turns per coil, peak about
+    0.7 T, 15 Hz on a Q = 40 resonant network [kapin_extraction p. 8;
+    eldred_shiltsev_sc p. 2; booster_rookie_book/01_p001-046 p. 3]; new
+    PIP-II D magnets (standard, short, wide-gap) modelled in 2D and 3D OPERA,
+    random errors of 50 and 100 units compensable with the Booster correctors
+    [johnson_pip2_injection p. 23]; working aperture specification for new
+    gradient magnets 2.5 to 3 in [kapin_extraction p. 4]; SE-RCS 1.0 T,
+    14 T/m, 43 T/s, ceramic pipe with 10 µm metal coating, eddy heating below
+    15 °C up to 30 Hz [syphers_eldred_rcs_design p. 37, 38]; PD2 1.5 T,
+    10 T/m with 88 mm pole radius, 0.35 mm laminations
+    [protondriver2_2002/03_ch05_technical_systems p. 64, 71]; J-PARC RCS
+    1.1 T at 25 Hz with 210 mm gap [jparc_tdr/12_ch10a_parameter_list
+    p. 742]; NL 0.874 T, 44 mm gap, 17.4 T/m with 25 mm pole radius
+    [nagaitsev_lebdev_rcs p. 28, 29]. Note (not in source): $\dot B$ for the
+    target ring from 0.8 GeV at 20 Hz is 52.5 to 73.5 T/s for 1.0 to 1.4 T
+    peak, the highest in the survey; eddy-current field distortion over the
+    ramp is therefore the critical FEA case. For a small pulsed magnet the
+    PIP-II painting-magnet study shows an Inconel pipe giving about ±10 %
+    field distortion against below 1 % without pipe
+    [johnson_pip2_injection p. 19]; details in `magnets_rapid_cycling.md`.
+12. **2D and 3D mock-up within the tunnel and spacing.** Survey magnet
+    envelopes: Booster 457 x 330 mm cross section, 2.89 m long, 0.50 m F-D
+    gap [kapin_extraction p. 8, 11]; PD2 dipole laminations 1270 x 830 mm
+    [protondriver2_2002/03_ch05_technical_systems p. 65]; J-PARC RCS dipole
+    1530 x 1240 mm [jparc_tdr/07_sec3.2.1_rcs_magnets_power_supplies p. 429].
+    The magnet height under the rising extraction line is limited:
+    $L_{new} \le L_{old} - (h_{new} - H_{old})/\tan 2.5°$, so a 3 m D magnet
+    raised from 13 to 16 in would shrink to 1.3 m [kapin_extraction p. 20].
+    The present Booster is being modelled in 3D in site coordinates from the
+    MAD-X survey output [johnson_pip2_injection p. 6]. See
+    `booster_tunnel_and_footprint.md`.
+13. **Emittance no worse than the PIP-II Booster; 8e12 at 0.8 GeV with
+    reasonable tune spread and aperture.** Benchmarks: PIP-II Booster
+    delivers 16 mm mrad (n, 95 %) with a Laslett tune shift of -0.17 at
+    6.7e12 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 52];
+    painting to 16π (n, 95 %) = 10.259π (u) at 0.8 GeV
+    [johnson_pip2_injection p. 11]; the present Booster delivers 12π (n,
+    95 %), 2.0 rms [eldred_shiltsev_sc p. 2] and peaks at about 0.65 tune
+    shift at 4.6e12 with O(5 %) early losses [eldred_shiltsev_sc p. 4, 9];
+    operating RCSs stay below 0.2 to 0.4 [eldred_shiltsev_sc p. 9]; MI
+    requirement 20 mm mrad (n, 95 %) [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems
+    p. 81]. Note (not in source): short answer 19 gives about -0.20 to -0.21
+    for 8e12 at 0.8 GeV with 16 mm mrad, from the PIP-II and SE-RCS numbers.
+    Aperture rules in the survey: SE-RCS pipe from the $8\sigma$ beam at the
+    maximum beta plus ±3 mm, collimator at $3\sigma$, ratio 1.78
+    [syphers_eldred_rcs_design p. 37]; J-PARC 1.5 per step
+    [jparc_tdr/12_ch10a_parameter_list p. 741]; present Booster vertical
+    acceptance 20 to 25π, collimator limited [eldred_shiltsev_sc p. 10].
+    Tune-space data for tracking: present Booster low-loss region above
+    fractional tunes of about 0.62 to 0.67 (x) and 0.64 to 0.74 (y), best
+    near 0.74 to 0.80 / 0.87 to 0.90 at high intensity, losses rising as
+    about $Q'^{1.9}$ [eldred_shiltsev_sc p. 5]. Details in
+    `space_charge_apertures_and_beam_parameters.md`.
+14. **$D_x'$ = 0 at the injection centre, symmetric 4-bump chicane within
+    the H- stripping limit, painting, BTL matching.** Survey values: PIP-II
+    Booster injection in L11 at $D_x \approx$ 2.2 m, four ORBUMP magnets,
+    97 mm vertical bump plus 16 mm vertical and 6 mm horizontal painting,
+    eight painting magnets outside the straight with 0.0046 T m and a 70 mm
+    gap, eight BTL quadrupoles and six correctors to match the foil Twiss
+    ($\beta_x$ 3.24 m, $\beta_y$ 10.7 m from the ring values 6.17 and
+    20.3 m) [johnson_pip2_injection p. 8, 10, 11, 14, 18, 20]; SE-RCS
+    four-magnet chicane over 17 m at 2 GeV with 0.17 T inner chicane and
+    inflector (stripping well below 1e-6 /m) and 0.34 T outer magnets, 6 m
+    for painting magnets, 58.2 cm linac-beam clearance
+    [syphers_eldred_rcs_design p. 34]. The 0.17 T value is stated for 2 GeV
+    only; the field limit at 0.8 GeV is not in these source pages and is
+    treated in `injection_straight_and_h_minus_injection.md`. Dispersion at
+    the injection point: PD2, NL, J-PARC RCS, SE-RCS and SE-AR place
+    injection in dispersion-free straights (Tables 2a, 2b); the present
+    Booster injects at about 2.2 m.
+15. **Sextupoles: realistic designs, zero chromaticity, no harmful
+    third-order resonances.** Survey values (Table 3b): PD2 SF/SD 20 + 20 x
+    0.30 m, 49.10 / -71.05 T/m$^2$ for natural $\xi$ = -13.6 / -11.9
+    [protondriver2_2002/01_ch01-03_layout_optics p. 27, 29]; J-PARC RCS 18
+    in 3 families; J-PARC MR 72, 0.7 m, 230 T/m$^2$; MI-94 108 at
+    120 T/m$^2$, 0.457 m; Chou 24 + 24; PD2-IG 60 x 0.25 m; the SE-RCS only
+    leaves space for chromaticity correctors [syphers_eldred_rcs_design
+    p. 36]. Natural chromaticities printed for the RCS designs in Table 2b lie
+    between -8.5 (J-PARC RCS) and about -25 (NL, EV). The present Booster operates at
+    -4 / -16 at injection, not zero, because a lower limit on chromaticity
+    is set by coherent stability at high intensity, while losses grow as
+    about $Q'^{1.9}$ [eldred_shiltsev_sc p. 5]. The SE report recommends a
+    superperiodic lattice to enhance dynamic aperture
+    [syphers_eldred_rcs_design p. 33], and Eldred et al. list "enforcing
+    perfect periodicity of the focusing optics" as a loss reduction path
+    [eldred_shiltsev_sc p. 11].
+16. **Extraction kicker and septum without high-field losses.** Present
+    Booster: 5 vertical kickers in L02 (5.23 µrad/kV, 48 kV nominal, 60 kV
+    maximum, about 1.0 to 1.26 mrad total), about 90 to 102 deg of vertical
+    phase to a 44 mrad Lambertson-type pulsed septum in L03 (plate 4.75 mm,
+    bottom about 12 mm above axis), kicked beam 20 to 25 mm above axis at
+    the septum; at present gaps the F and D magnets just upstream of the
+    septum intercept up to about 8 % and 3 % of the kicked beam in MAD-X
+    tracking, removed only with at least 5 mm larger half-gaps
+    [kapin_extraction p. 6, 11-20, 22-26]; kicker rise time about 70 ns
+    needs a gap of 3 of 84 bunches, cleared by a notcher, 1.4 % loss
+    [eldred_shiltsev_sc p. 4]. The SE-RCS puts kicker and septum in the
+    dispersion-free straights between arcs "giving clean separation without
+    enlarged dipole apertures" [syphers_eldred_rcs_design p. 36]. Survey
+    rule (Note, not in source): the target lattice should give the kicked
+    beam its displacement inside a straight, not inside the downstream
+    magnets, so that the 20 to 25 mm offset needed at the septum does not
+    pass through gradient-magnet poles. Details in
+    `extraction_and_downstream_requirements.md`.
+
+Beam parameters. master_prompt.txt requirement 13 sets 8e12 injected at
+0.8 GeV and an emittance at the Recycler no worse than the PIP-II era
+Booster; it gives no number for that emittance. The PIP-II values are
+6.5e12 at 20 Hz, 16 mm mrad (n, 95 %), 0.1 eV s (97 %), Laslett
 -0.17 (PIP-II Booster) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications
 p. 52]; MI acceptance 40π (n) [protondriver2_2002/01_ch01-03_layout_optics
 p. 11] and PIP-II MI requirement 20 mm mrad (n, 95 %)
@@ -1758,7 +2356,11 @@ p. 11] and PIP-II MI requirement 20 mm mrad (n, 95 %)
 design admittance > 40π mm mrad (n) and > 0.5 eV s, bucket at least 0.2 eV s
 for the Booster beam
 [main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking p. 9;
-main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303].
+main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]. The SE-RCS, which
+feeds the MI directly with 35e12, uses 24 mm mrad (n, 95 %)
+[syphers_eldred_rcs_design p. 32]. Note (not in source): 8e12 is 1.23 times
+the PIP-II 6.5e12; with the same 16 mm mrad this raises the tune shift in
+proportion (short answer 19).
 
 ## Open points and gaps in the references
 
@@ -1783,6 +2385,23 @@ Not covered by any source page:
   appendix prints no element lengths, gradients or bend angles, so
   quadrupole strengths per cell type cannot be recovered; the plane of the
   Table 1-1 $\beta_{max}$ = 57 m is not stated.
+- SE-RCS (2022 upgrade path): no tunes, chromaticities, $\gamma_t$ (only
+  $\alpha_c$), dipole or quadrupole lengths, quadrupole bores, sextupole
+  data, longitudinal emittance or momentum acceptance; the element sequence
+  exists only as a figure reading; the report states that the lattice is
+  an example "in lieu of a full optimization" and that an operating point
+  and dynamic aperture study are still required [syphers_eldred_rcs_design
+  p. 35-36]. Nothing in it addresses 474.2 m, 0.8 GeV injection (beyond the
+  -0.62 tune shift) or the Booster tunnel.
+- SE-AR: tunes, chromaticity, magnet lengths not given.
+- Present Booster: natural chromaticity still not given; the RF voltage of
+  the 2019 machine (1.1 MV) and the PIP-II cavity length are given in
+  several versions (see conflicts).
+- None of the new sources gives a 2D/FEA study of a 20 Hz main dipole for a
+  0.8 to 8 GeV ring (requirement 11), a sextupole layout for a
+  transition-free 474.2 m ring (requirement 15), or an extraction design for
+  a new lattice (requirement 16); the Kapin study is for the present
+  lattice only [kapin_extraction p. 9, 20].
 
 Conflicts between and within sources (both values are in the tables):
 - J-PARC RCS: $\gamma_t$ 9.14 / 9.17 / 8.95; $\alpha_c$ 0.012 / 0.0125;
@@ -1802,9 +2421,30 @@ Conflicts between and within sources (both values are in the tables):
   Booster-U); tunes 6.7/6.7 vs 6.7/6.8; phase advance 96 deg vs 100.5 deg
   implied by the tune; normalized emittance 12π / 15π / 16; longitudinal
   emittance 0.25 / 0.1 eV s; injection RF frequency 37.77 / 37.86 MHz;
-  RF voltage 810 kV (1973) / 0.86 MV (1998) / 1.2 MV (PIP-II); cavities 16 /
-  17 / 22; long straight 6 m / about 5.7 m; acceptance 90π/40π (1973) vs
-  24.3/15.0 (Tang).
+  RF voltage 810 kV (1973) / 0.86 MV (1998) / 1.1 MV (2019,
+  [eldred_shiltsev_sc p. 2]) / 1.2 MV (PIP-II); cavities 16 / 17 / 22; long
+  straight 6 m / about 5.7 m / 5.68 m (6.0 m on an older drawing, 5.68 m in
+  the text [johnson_pip2_injection p. 5, 8]); short straight 1.2 m / 0.9 m /
+  0.88 m; acceptance 90π/40π (1973) vs 24.3/15.0 (Tang) vs vertical 20 to
+  25π collimator limited [eldred_shiltsev_sc p. 10]; $\gamma_t$ also 5.478
+  [eldred_shiltsev_sc p. 2]; injection tunes 6.78/6.88
+  [eldred_shiltsev_sc p. 5] vs base tunes 6.78/6.81
+  [johnson_pip2_injection p. 8]; phase advance per cell 96 deg
+  [eldred_shiltsev_sc p. 2; booster_rookie_book/01_p001-046 p. 3] vs
+  101.88 deg (0.283 x 2π, 1979 report quoted [kapin_extraction p. 22]);
+  Eldred et al. print $\beta_i$ = 0.701 at 400 MeV (0.713 by calculation)
+  [eldred_shiltsev_sc p. 2]; Booster RF cavity length 2.25 m
+  [eldred_valishev_rcs p. 17] / 2.35 m [bar_rf_booster_tunnel p. 5] / 2.5 m
+  flange to flange [syphers_eldred_rcs_design p. 37]; injected intensity
+  for PIP-II 6.7e12 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications
+  p. 52] vs 6.5e12 H- per linac pulse [syphers_eldred_rcs_design p. 20];
+  long-straight dispersion about 1.2 m [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications
+  p. 53] vs about 2.2 m at the foil in L11 [johnson_pip2_injection p. 8;
+  pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 60]; painting
+  linac Twiss at the foil 3.24 / 10.7 m (specified) vs 3.0003 / 9.7401 m
+  (plotted) [johnson_pip2_injection p. 11]; extraction septum deflection
+  44 mrad (1973 to 2004 references) vs "100 mrad" copied from the 1968
+  design [kapin_extraction p. 8, 22].
 - PD2: $\gamma_t$ 13.8 / 13.758 / 13.82; tunes (11.747, 8.684) /
   (11.7, 7.34) / (11.415, 7.303); $\rho$ 19.77 printed vs 19.86 from
   geometry; peak field 1.5 / 1.49 T; quad gradient 10 / 10.02 / 9.5626 T/m;
@@ -1835,6 +2475,24 @@ Conflicts between and within sources (both values are in the tables):
   main_injector_1994/01, 04, 05, 07, 12). Against the operating MI quoted by
   PD2 (row MI): dipole gap 50.8 mm (MI-94) / pole gap 53.1 mm (PD2);
   $\gamma_t$ 21.6 of PD2 and PIP-II equals the MAD value, not Table 1-1.
+- SE-RCS (upgrade-path report): circumference 570 m (Tables II, V) vs at
+  most 570 m (Table IV); injection insertion 12 m (Table V) vs 10 m (text);
+  beam pipe "7.0 cm or 2.25"" (2.25 in = 5.7 cm); aperture example at
+  $\beta$ = 30 m vs 19 m lattice maximum; maximum acceleration rate 380
+  (Table VI) vs 381 GeV/s (Table VII); 12 GeV dipole slew 49 T/s printed vs
+  about 72 T/s for a sine ramp; 12 GeV peak 1.4 T printed vs 1.45 T needed
+  on the 29.65 m radius; dipole length about 2.5 m (figure) vs 2.91 m needed
+  for 64 dipoles at 1.0 T; tune shift "0.20" vs "-0.2"; emittance "mm mrad"
+  vs "24π mm mrad"; RF cavities 20 (Table VI) vs 20 to 22 (text); "the other
+  three superperiods" in an 8-superperiod ring; Fig. 14 legend 37e12 and
+  30 Hz vs caption 35e12 and 20 Hz [syphers_eldred_rcs_design p. 15, 32-40].
+- Eldred et al. 2019 Booster study: chromaticity of the high-intensity scan
+  -4/-16 (figure caption) vs -12/-12 (Table II and text); the combined +44 %
+  intensity gain is not the product of the stated +32 % and +31 % factors
+  [eldred_shiltsev_sc p. 5, 11].
+- Kapin extraction slides: DMAGU03 end read as 48.40 m (gives 4.89 m) vs
+  2.89 m for the other magnets; the 0.9 in / 24.0 mm label; variants 3 and 4
+  both print 23.5 mm at the septum [kapin_extraction p. 9, 11, 16, 18].
 - SNS tunes (6.23, 6.20) / (6.40, 6.30); SNS intensity 14e13 / 14.6e13 /
   2e14; ISIS 2.5e13 / 3.75e13 and 0.16 / 0.24 MW; PSR 2.5e13 / 3.1e13 /
   5e13.

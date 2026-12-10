@@ -10,6 +10,16 @@ It should meet the following requirements.
 5) It should transport protons from 0.8 GeV to 8 GeV.
 6) It should not cross transition-energy.
 7) It should adequate real-estate for RF to reach a ramp rate of at least 20 Hz.
-8) It should contain at least one straight section for injection of at least 8m.
+8) It should contain at least one straight section for injection of at least 8m (magnet-edge-to-magnet-edge).
 9) The machine should fit within the 10' wide Booster circular tunnel, and the installed components should leave aisle space to bring in/out components.
 10) All else being equal, it should minimize the peak beta functions.
+
+Further Design Objectives:
+11) Validate that the magnet designs are realistic with a 2D cross-section design and a FEA analysis of the field quality throughout the machine ramp. 
+12) Provide a 2D birds-eye and 3D mockup of the main magnets, and show that geometry fits within the tunnel and the assumed spacing between components.
+13) The beam has to be transferred to the Fermilab Recycler with no worse emittance than the PIP-II era Booster. Show that 8e12 can be injected at 0.8 GeV with a reasonable space-charge tune-spread and reasonable machine aperture.
+-- Perform a (single-particle) tracking analysis that shows the operable tune-space is compatible with your scenario.
+14) Dx' = 0 at center of injection foil location section, and complete a injection design with 4-bump chicane with magnetic fields that obey H- Lorentz stripping limit. Okay to relax 8~m requirement if the injection optics can be validated.
+-- Add painting magnets with a realistic parameters, describe how the PIP-II BTL will be matched to the ring beta functions with reasonable modifications, and the injection painted to achieve a reasonable beam emittance.
+15) Show that the sextupole designs and placements are realistic, control chromaticity to zero, and do not excite unacceptable third-order resonances.
+16) Provide a realistic extraction kicker and septum scenario that evaluates the optics to show that it avoids high-field losses. 

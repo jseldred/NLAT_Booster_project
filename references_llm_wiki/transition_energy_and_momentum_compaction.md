@@ -1,8 +1,8 @@
 ---
 topic: transition_energy_and_momentum_compaction
 scope: Momentum compaction, transition gamma and slip factor (definitions, formulas, sign conventions); what happens at transition crossing and what it costs (measured and simulated); the gamma-t jump; numerical conditions for a 0.8 to 8 GeV, 474.2 m ring not to cross transition.
-sources: [alpha_c_tutorial, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_1973/01_p001-053, booster_1973/02_p054-097, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, tang_ring_design, teng_transition_design, trbojevic_transition_design, gupta_transition_design, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, eldred_valishev_rcs, padidar_lattice_optimization, chou_rcs, nagaitsev_lebdev_rcs, bar_rf_booster_tunnel, booster_simplified_madx, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/12_appendix_lattice_files]
-updated: 2026-12-08
+sources: [alpha_c_tutorial, protondriver2_2002/01_ch01-03_layout_optics, protondriver2_2002/02_ch04_beam_dynamics, protondriver2_2002/03_ch05_technical_systems, protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump, pip2_cdr/01_ch1-2.1_goals_linac, pip2_cdr/02_sec2.2-2.3_transport_booster_modifications, pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems, booster_rookie_book/01_p001-046, booster_rookie_book/02_p047-086, booster_1973/01_p001-053, booster_1973/02_p054-097, wei_ring_design/01_p001-028, wei_ring_design/02_p026-050, tang_ring_design, teng_transition_design, trbojevic_transition_design, gupta_transition_design, jparc_tdr/01_ch1_overview_and_contents, jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction, jparc_tdr/05_sec2.3.1-2.3.2_mr_optics, jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities, jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout, jparc_tdr/12_ch10a_parameter_list, jparc_tdr/13_ch10b_parameter_list, eldred_valishev_rcs, padidar_lattice_optimization, chou_rcs, nagaitsev_lebdev_rcs, bar_rf_booster_tunnel, booster_simplified_madx, main_injector_1994/01_ch1-2.3_intro_lattice_cycles_tracking, main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities, main_injector_1994/04_ch3.1a_magnets, main_injector_1994/05_ch3.1b_magnets, main_injector_1994/08_ch3.4-3.5_rf_extraction, main_injector_1994/12_appendix_lattice_files, eldred_shiltsev_sc, syphers_eldred_rcs_design]
+updated: 2026-12-10
 ---
 
 # Transition energy and momentum compaction
@@ -26,6 +26,16 @@ parameter list and 21.60 in the MAD output, MR (Main Ring) operating
 experience, simulations of a 0.2 eV s bunch through transition, and the
 $\gamma_t$-jump requirements) and the later PD2 and PIP-II studies of the same
 ring. They are kept apart where their numbers differ.
+
+The measured cost of transition crossing in the present Booster comes mainly
+from the 2019 beam studies of Eldred, Lebedev, Seiya and Shiltsev (slug
+`eldred_shiltsev_sc`: existing Booster at 0.4 GeV injection and 15 Hz,
+fractional loss at transition versus intensity, bunching factor over the
+cycle, loss-power budget). The 2022 Fermilab upgrade-path memo (slug
+`syphers_eldred_rcs_design`: a 570 m, 2 to 8 GeV, 20 Hz RCS with
+$\alpha_c = 3.0\times10^{-3}$, and a section on Main Injector transition
+crossing with the PIP-II $\gamma_t$ jump) adds one more transition-free
+8 GeV design and later MI jump numbers.
 
 Neighbouring pages (other topic files of this wiki):
 
@@ -101,6 +111,8 @@ How the sources write it (converted to the page convention in the text below):
 | Main Injector handbook, sec. 2.9 | $\eta = \gamma_t^{-2} - \gamma^{-2}$, "positive above transition" | same [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 130] |
 | Main Injector handbook, MAD 8.17 summary | prints "alfa" = 0.214335E-02 and "gamma(tr)" = 21.599969; $1/21.599969^2 = 2.1434\times10^{-3}$ equals alfa | alfa is $\alpha_c$; gamma(tr) is $\gamma_t$, printed real and positive for $\alpha_c > 0$ [main_injector_1994/12_appendix_lattice_files p. 529] |
 | Main Injector handbook, RF figures | $\phi_s$ about 40 to 55 deg before transition, about 120 to 135 deg after, 180 deg at flat top | sine convention, same as page [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 304; main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 91] |
+| Eldred-Shiltsev (Booster studies 2019) | "transition energy $E_{tr}$ = 4.2 GeV, $\gamma_{tr} = 5.478$"; bunching factor $B_f$ = peak over average current; $\eta$ used for the collimation efficiency, not the slip factor | $E_{tr}$ is kinetic ($(5.478-1)\times0.938272 = 4.20$ GeV); $B_f$ is the inverse of Wei's $B_f$ (average over peak); on this page the collimation efficiency is written $\eta_{coll}$ [eldred_shiltsev_sc p. 2, p. 7, p. 11] |
+| Syphers-Eldred upgrade memo (RCS) | "momentum compaction factor 3.0 [$10^{-3}$]"; sign convention not stated, value positive | same as page ($\alpha_c > 0$, real $\gamma_t = 18.26$) [syphers_eldred_rcs_design p. 37] |
 
 ## Short answers for the designer
 
@@ -118,7 +130,11 @@ How the sources write it (converted to the page convention in the text below):
    (13.758 in the optics table), "comfortably larger than 9.5"
    [protondriver2_2002/02_ch04_beam_dynamics p. 48;
    protondriver2_2002/01_ch01-03_layout_optics p. 29, p. 40]; Chou
-   $\gamma_t = 18.6$ [chou_rcs p. 2]; Nagaitsev-Lebedev kinetic transition
+   $\gamma_t = 18.6$ [chou_rcs p. 2]; the 2022 Fermilab example RCS
+   (570 m, 2 to 8 GeV, 20 Hz) $\alpha_c = 3.0\times10^{-3}$, i.e.
+   $\gamma_t = 18.26$ (my arithmetic), from "tight focusing combined with the
+   missing dipole feature" [syphers_eldred_rcs_design p. 36-37];
+   Nagaitsev-Lebedev kinetic transition
    energy 13.3 GeV ($\gamma_t = 15.17$, my arithmetic) [nagaitsev_lebdev_rcs p. 3];
    Padidar imposes $\alpha_c \le 5.5\times10^{-3}$ ($\gamma_t \ge 13.5$) as
    "necessary to avoid a loss of longitudinal focusing" from about 1 to about
@@ -167,12 +183,29 @@ How the sources write it (converted to the page convention in the text below):
    15 % dilution in crossing
    [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 93-94, p. 113-114].
    There is a window in bunch area, not just a limit.
+   Measured in the present Booster (2019, 0.4 GeV injection, 15 Hz,
+   $\gamma_t = 5.478$, crossing at 17 ms): loss at transition below about
+   0.5 % up to a threshold near $6\times10^{12}$ protons per pulse, then
+   rising quickly to 7 % at $7\times10^{12}$; attributed most likely to
+   longitudinal beam loading and the voltage induced by the large
+   longitudinal impedance of the laminated vacuum chamber; above that
+   intensity transition loss dominates the cycle
+   [eldred_shiltsev_sc p. 3-4]. The 2022 upgrade memo names "prohibitive
+   losses at transition crossing" above the $6.5\times10^{12}$ of PIP-II as
+   one reason the Booster must be replaced [syphers_eldred_rcs_design p. 5, p. 9].
+   The 8e12 of requirement 13 is above the measured threshold.
 8. At transition $\eta = 0$: the synchrotron frequency goes to zero, the bunch
    becomes very short with a very large momentum spread
    [trbojevic_transition_design p. 1; booster_1973/02_p054-097 p. 88]. In the
    PIP-II Booster simulation the bunching factor (peak over average) peaks at
    about 21 and the rms momentum spread spikes to about $2.2\times10^{-3}$
    (read from figures) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65, p. 73].
+   Measured in the present Booster: $B_f$ (peak over average) about 2.7 at
+   injection, peak about 15 at transition, about 6 at the end of the cycle
+   (read from figure); after transition the horizontal beam size at a
+   high-dispersion monitor ($D_x = 1.8$ m) oscillates by about $\pm20$ % at
+   twice the synchrotron frequency because of the longitudinal mismatch
+   across transition, more with higher intensity [eldred_shiltsev_sc p. 7].
 9. Crossing needs a 180 deg RF phase jump ($\phi_s \to \pi - \phi_s$) at the
    right turn [alpha_c_tutorial p. 26]; PIP-II needs its timing within
    $\pm5$ turns, and delaying it by 70 turns reduces emittance growth
@@ -187,6 +220,11 @@ How the sources write it (converted to the page convention in the text below):
     [eldred_valishev_rcs p. 6]. Peak RF about 1.2 MV is used, above the
     738 kV/turn needed for acceleration, mainly to limit growth at transition
     [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 73].
+    Measured loss at transition at the 15 Hz, 0.4 GeV Booster: < 0.5 % up
+    to about $6\times10^{12}$, 7 % at $7\times10^{12}$
+    [eldred_shiltsev_sc p. 4]. The administrative loss limit (525 W)
+    corresponds to 13 % at injection, 1.2 % at transition and 0.6 % at
+    extraction for $4.5\times10^{12}$ at 15 Hz [eldred_shiltsev_sc p. 3].
 11. Second-order slip factor matters at crossing: PIP-II optimum
     $\eta' = -0.041$ ($\alpha' = -0.09$), tolerance $\pm0.02$; set by the timing of
     the sextupole polarity flip [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 74-75].
@@ -206,6 +244,12 @@ How the sources write it (converted to the page convention in the text below):
     pipe for the pulsed quads may be lacking and that a jump does not remove
     the space-charge focusing discontinuity
     [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 94].
+    The 2022 memo describes the MI PIP-II jump as 4 sets of pulsed triplets
+    crossing "almost 10 times faster" [syphers_eldred_rcs_design p. 45]
+    (conflicts with the 8 triplets and 16 to 17 times of PD2 and PIP-II; see
+    Open points). The present Booster has "no dedicated $\gamma_t$-jump
+    system" according to the 2020 study [eldred_shiltsev_sc p. 2], unlike
+    the Gamma-T system described in the rookie book.
 13. Hardt negative-mass threshold scales as bunch area
     $S_{th} \propto N_b^{4/5}\dot\gamma^{-7/15}$: five times the bunch charge
     needs 3.6 times the area or 15.8 times faster crossing
@@ -293,6 +337,22 @@ How the sources write it (converted to the page convention in the text below):
     [main_injector_1994/12_appendix_lattice_files p. 529]. The references show
     only the case $\alpha_c > 0$; how MAD or MAD-X print $\gamma_t$ when
     $\alpha_c < 0$ is not in the sources. Check the sign of alfa.
+25. Loss-power budget: allowed fractional loss at kinetic energy $E_k$ is
+    $\Delta N_p/N_p = W/((1-\eta_{coll})N_pE_kf_0)$, with $W$ typically about
+    1 W per metre of circumference, $\eta_{coll}$ the collimation efficiency
+    and $f_0$ the cycle rate [eldred_shiltsev_sc p. 10-11]. Loss at a mid-cycle
+    energy (where a crossing ring loses beam at transition) costs several
+    times more of the budget than loss at injection. Note (not in source):
+    for 474.2 W, $8\times10^{12}$, 20 Hz, $\eta_{coll} = 0$: 2.3 % at
+    0.8 GeV, 0.44 % at 4.2 GeV, 0.23 % at 8 GeV (arithmetic in the section on
+    measured cost).
+26. Transition-free 8 GeV designs in the references now number five with
+    real $\gamma_t$ (PD2 13.8, Nagaitsev-Lebedev 15.2, Chou 18.6, the 2022
+    Fermilab RCS 18.26, Padidar $\ge 13.5$) and one rejected imaginary one
+    (PD2 IG). The 2022 RCS keeps $\beta_{max} = 19$ m and $D_{max} = 0.7$ m
+    with 8 superperiods of FODO arcs with two missing-dipole half-cells each
+    [syphers_eldred_rcs_design p. 36-37]; it lists "transition-free
+    acceleration" among its loss-control measures [syphers_eldred_rcs_design p. 33].
 
 ## Definitions
 
@@ -445,6 +505,7 @@ $R = 75.47$ m:
 | 13.5 (Padidar limit) | 0.00549 | 0.414 |
 | 13.8 (PD2) | 0.00525 | 0.396 |
 | 15 | 0.00444 | 0.335 |
+| 18.26 (2022 Fermilab RCS, $\alpha_c = 3.0\times10^{-3}$) | 0.00300 | 0.226 |
 | 18.6 (Chou value) | 0.00289 | 0.218 |
 | $\infty$ | 0 | 0 |
 | $31.6\,i$ ($\alpha_c = -0.001$) | $-0.001$ | $-0.075$ |
@@ -455,6 +516,32 @@ on the Eldred-Valishev page (about 0.47 to 0.53 m for their 600 m ring)
 [eldred_valishev_rcs p. 19, note in source page], and Chou's
 $\gamma_t = 18.6$ corresponds to $\langle D\rangle_{dip} = 0.232$ m in a
 505.3 m ring (note in the Chou source page) [chou_rcs p. 2].
+
+Second worked example, the 2022 Fermilab example RCS (570 m, 8
+superperiods, 64 dipoles of 1.0 T at 8 GeV, $\alpha_c = 3.0\times10^{-3}$,
+$D_{max} = 0.7$ m) [syphers_eldred_rcs_design p. 37]. Dispersion read from
+its Fig. 16 (approx.): zero in the straights; inside each arc of 8 dipoles
+and two empty half-cells it peaks at 0.70 m at the focusing quads next to
+the empty half-cells and 0.65 m at the inner focusing quads, with minima of
+0.30 to 0.32 m at the defocusing quads; the first and last dipole of the arc
+sit where $D$ rises from or falls to zero [syphers_eldred_rcs_design p. 36].
+
+Note (not in source): checks on this example.
+- $R = 570/2\pi = 90.72$ m, so the printed $\alpha_c$ needs
+  $\langle D\rangle_{dip} = 3.0\times10^{-3}\times90.72 = 0.272$ m.
+- From the figure reading, the six inner dipoles see about 0.3 to 0.7 m
+  (mean about 0.5 m) and the two end dipoles about 0 to 0.3 m (mean about
+  0.15 m); bend-weighted mean $(6\times0.5 + 2\times0.15)/8 = 0.41$ m, i.e.
+  $\alpha_c \approx 4.5\times10^{-3}$, $\gamma_t \approx 14.9$. The printed
+  value and the figure differ by about a factor 1.5. The figure is small and
+  read approximately; the source gives no tune and no element strengths, so
+  the discrepancy cannot be resolved. Either value keeps $\gamma_t$ well
+  above 9.53.
+- Scaled to 474.2 m: the same $\langle D\rangle_{dip}$ of 0.272 m would give
+  $\alpha_c = 0.272/75.47 = 3.6\times10^{-3}$, $\gamma_t = 16.7$; 0.41 m
+  would give $5.4\times10^{-3}$, $\gamma_t = 13.6$. A shorter ring with the
+  same cell has fewer cells and a lower tune, so these are upper bounds on
+  what the cell type gives without re-matching.
 
 Worked example with a printed MAD result, the Main Injector ring (MAD 8.17,
 beam line MI_19): circumference 3319.390644 m, alfa = $2.14335\times10^{-3}$,
@@ -540,6 +627,8 @@ Check of $\gamma_t \approx \nu_x$ against the sources:
 | Ring | $\nu_x$ | $\gamma_t$ | Ratio $\gamma_t/\nu_x$ (Note) | Origin |
 |---|---|---|---|---|
 | Fermilab Booster (present) | 6.7 | 5.446 | 0.81 | [booster_1973/01_p001-053 p. 10-11, p. 14] |
+| Fermilab Booster (2019 operation, nominal injection tunes) | 6.78 | 5.478 | 0.81 | [eldred_shiltsev_sc p. 2, p. 5] |
+| 2022 Fermilab example RCS | not given | 18.26 (from $\alpha_c$) | n/a | [syphers_eldred_rcs_design p. 37] |
 | PD2 base | 11.747 | 13.758 | 1.17 | [protondriver2_2002/01_ch01-03_layout_optics p. 40] |
 | PD2 missing magnet (MM) | 9.048 | 12.349 | 1.36 | [protondriver2_2002/01_ch01-03_layout_optics p. 40] |
 | PD2 IG | 8.366 | imaginary ($\alpha=-0.006$) | n/a | [protondriver2_2002/01_ch01-03_layout_optics p. 40] |
@@ -592,6 +681,16 @@ Other statements on what sets $\gamma_t$:
 - Eldred-Valishev: splitting the achromatic arcs into many FODO bends
   minimizes $\alpha_c$; the bending radius is maximized to reduce $\alpha_c$
   within the circumference [eldred_valishev_rcs p. 18].
+- 2022 Fermilab RCS: "The tight-focusing combined with the 'missing
+  dipole' feature minimizes the momentum compaction factor to avoid
+  transition crossing"; in a FODO cell the peak beta is proportional to the
+  cell length, so many alternating quads (arc FODO cell about 8.7 m, read
+  from figure) also minimize beta [syphers_eldred_rcs_design p. 36]. Each
+  of the 8 superperiods is an achromatic FODO arc (8 dipoles, two empty
+  half-cells of about 3.3 m near the arc ends) bookended by triplets and
+  about 20 m of dispersion-free straights; element layout on
+  `reference_lattices.md` and `transition_free_lattices.md`
+  [syphers_eldred_rcs_design p. 35-38].
 - J-PARC RCS: a missing-bend middle cell in each 3-cell arc module puts the
   dispersion maximum (5.555 m) where there is no dipole and raises
   $\gamma_t$ to 9.14 "compared to normal FODO lattices for an easier RF
@@ -633,6 +732,7 @@ $\gamma_t$ at five kinetic energies of the cycle:
 | 13.5 | 0.00549 | $-0.2859$ | | | | $-0.00553$ |
 | 13.82 (PD2) | 0.00524 | $-0.2861$ | $-0.0967$ | $-0.0309$ | $-0.0131$ | $-0.0058$ |
 | 15.17 (Nagaitsev-Lebedev) | 0.00435 | $-0.2870$ | $-0.0976$ | $-0.0318$ | $-0.0139$ | $-0.0067$ |
+| 18.26 (2022 Fermilab RCS) | 0.00300 | $-0.2884$ | $-0.0990$ | $-0.0331$ | $-0.0153$ | $-0.0080$ |
 | 18.6 (Chou) | 0.00289 | $-0.2885$ | $-0.0991$ | $-0.0332$ | $-0.0154$ | $-0.0081$ |
 | $\infty$ | 0 | $-0.2914$ | $-0.1020$ | $-0.0361$ | $-0.0183$ | $-0.0110$ |
 | $31.6\,i$ (J-PARC MR) | $-0.001$ | $-0.2924$ | $-0.1030$ | $-0.0371$ | $-0.0193$ | $-0.0120$ |
@@ -662,6 +762,9 @@ $T_t = (\gamma_t - 1)m_pc^2$, $E_t = \gamma_t m_pc^2$):
 | Machine | $\gamma_t$ | Kinetic $T_t$ (GeV) | Total $E_t$ (GeV) | As printed |
 |---|---|---|---|---|
 | Booster | 5.446 / 5.47 | 4.17 / 4.19 | 5.11 / 5.13 | "about 4.2 GeV" [booster_1973/01_p001-053 p. 10-11; booster_rookie_book/01_p001-046 p. 29]; 4.2 GeV [eldred_valishev_rcs p. 7] |
+| Booster (2019 operation) | 5.478 | 4.20 | 5.14 | "$E_{tr}$ = 4.2 GeV, $\gamma_{tr}$ = 5.478, at $t$ = 17 ms" of the 33.3 ms 15 Hz ramp [eldred_shiltsev_sc p. 2] |
+| 2022 Fermilab RCS (570 m) | 18.26 (from $\alpha_c = 3.0\times10^{-3}$) | 16.19 | 17.13 | not printed; also above the $\gamma = 13.79$ of its 12 GeV option [syphers_eldred_rcs_design p. 37, p. 39-40] |
+| 2022 Fermilab accumulator ring (570 m, 2 GeV, no acceleration) | 11.04 (from $\alpha_c = 8.2\times10^{-3}$) | 9.42 | 10.36 | not printed [syphers_eldred_rcs_design p. 37] |
 | PD2 | 13.82 | 12.03 | 12.97 | "13 GeV" [eldred_valishev_rcs p. 7] |
 | Nagaitsev-Lebedev | 15.17 | 13.3 | 14.23 | 13.3 GeV kinetic [nagaitsev_lebdev_rcs p. 3] |
 | Main Injector | 21.6 | 19.33 | 20.27 | "crosses transition at 19 GeV" [eldred_valishev_rcs p. 12-13] |
@@ -694,7 +797,15 @@ about 55 deg before, jump to about 125 to 130 deg, rising to about 165 to
 [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65, p. 73]. The
 1973 Booster used delay lines in the beam-phase path for the "transition phase
 jump control" and changed the sign of the radial position error at
-transition [booster_1973/02_p054-097 p. 81, p. 97].
+transition [booster_1973/02_p054-097 p. 81, p. 97]. Measured RF voltage
+program of the 2019 Booster (15 Hz, 0.4 to 8 GeV, $h = 84$, maximum 1.1 MV;
+read from figure, approx.): about 1.1 MV from about 1 ms to 8 ms, falling to
+about 0.75 MV at about 17 ms, a step up to about 0.9 MV at transition, about
+0.7 MV at 25 to 28 ms, about 0.4 MV near 32 ms, then the bunch-rotation
+spikes. Trim-quad currents, RF voltage and RF frequency curves are tuned
+empirically to minimize loss at transition and control longitudinal
+emittance; the settings were optimized for $4.5\times10^{12}$
+[eldred_shiltsev_sc p. 2, p. 4].
 
 Main Injector design programs (read from figures, approx.): 120 GeV antiproton
 cycle with bucket area above 0.5 eV s, $\phi_s$ rises to about 40 to 45 deg
@@ -776,6 +887,10 @@ $\Gamma = \sin\phi_s$ (0.264 at $\phi_s = 34.5$ deg, 0.222 at 39 deg).
   is limited to about 0.08 eV s of bucket area early in its cycle, and after
   its own transition the cycle is too fast for controlled dilution
   [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 113].
+  The 2022 memo sizes a faster (600 GeV/s) MI ramp for a 0.65 eV s bucket
+  after transition, 7.5 MV in total, and gives a fundamental RF beam current
+  up to 5.2 A after transition for the 240 GeV/s upgrade
+  [syphers_eldred_rcs_design p. 43, p. 48].
 - Momentum spread through a crossing cycle (MI, 95 % half width):
   $\pm0.2$ % at injection, about $\pm0.8$ % near transition, $\pm0.1$ % at
   extraction [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]. The
@@ -835,6 +950,16 @@ K_L = -\frac{3}{2}\frac{gNr_c}{\beta^2\gamma^3}\eta ,$$
   transition the MI resistive-wall coupled-bunch growth time rises from
   0.35 ms at $\xi = 0$ to 2 ms at $\xi = -20$ (8.9 GeV)
   [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 123].
+  Measured chromaticity program of the 2019 Booster (read from figure,
+  approx.): $Q'_x$ from about $-13$ at injection (minimum $-16$ at 3 ms) to
+  about $-7$ at 16 ms, $-1$ at 17.5 ms, $+1$ at 19 ms, $+17$ to $+19$ at 26
+  to 28.5 ms; $Q'_y$ about $-4.5$ until 17 ms, $-2.5$ at 18 ms, $+4$ at
+  20 ms, about $+11$ to $+12$ at 21.5 to 22.5 ms. The zero crossing near
+  17 to 19 ms coincides with transition (identification on the source page,
+  not in the paper) [eldred_shiltsev_sc p. 3]. Measured injection loss
+  grows about as $(Q'_{avg})^{1.9}$, and there is an intensity-dependent
+  lower limit on operational chromaticity for coherent stability
+  [eldred_shiltsev_sc p. 5].
 
 ### Instability thresholds proportional to |eta|
 
@@ -894,7 +1019,12 @@ Values and consequences:
   bunching factor falls to about 0.03 at transition (MI) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 148-149]
   and about 0.05 in the 1973 Booster [booster_1973/02_p054-097 p. 88].
   (PIP-II plots the inverse quantity, peak about 21
-  [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65].)
+  [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65]; the 2019
+  Booster measurement, also peak over average, gives about 2.7 at injection,
+  about 10 at 15.5 ms, peak about 14.8 at about 16.8 ms (transition), about
+  8 at 20 ms and about 6 at 30 to 33 ms, read from figure
+  [eldred_shiltsev_sc p. 7]. Note (not in source): 14.8 peak over average is
+  0.068 average over peak in Wei's convention.)
 - PD2 (below transition all cycle): Keil-Schnell limit about 1075 $\Omega$ at
   3 ms, 200 $\Omega$ at 15 ms, about 50 $\Omega$ at 33 ms (extraction); the
   space-charge $|Z/n|$ falls from about 330 $\Omega$ (read from figure)
@@ -930,7 +1060,23 @@ Full treatment: `instabilities_and_impedance.md`.
   bunch is short (MI figures) [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 148-149];
   in the PIP-II Booster the tune shift at transition (about $-0.06$) is
   smaller than at injection (about $-0.19$) (read from figure)
-  [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66].
+  [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 66]. In the
+  2019 Booster measurement at $4.6\times10^{12}$ the vertical incoherent
+  tune shift, computed from measured $N_p$, $\varepsilon_y$ and $B_f$, shows
+  only a "small temporary increase" at transition, from about 0.12 at
+  16.5 ms to about 0.14 at about 17 ms (read from figure), against a peak of
+  0.65 about 1 ms after injection [eldred_shiltsev_sc p. 9]. At 4.2 GeV
+  the $1/(\beta\gamma^2)$ factor outweighs the factor-15 bunching.
+- Transverse size at transition: the vertical size is small, while the
+  horizontal size is dominated by $D_x\,\delta p/p$ and becomes very large,
+  so the Booster losses at transition are assumed to be at the horizontal
+  aperture [eldred_shiltsev_sc p. 10]. After transition $\sigma_x$ at a
+  monitor with $\beta_x = 6.0$ m, $D_x = 1.8$ m oscillates by about
+  $\pm20$ % at twice the synchrotron frequency (longitudinal mismatch across
+  transition, growing with intensity) [eldred_shiltsev_sc p. 6-7]. The
+  emittance spikes that the ionization profile monitors show at transition
+  are judged instrumental (the monitor's space-charge correction depends on
+  $B_f$) [eldred_shiltsev_sc p. 7-8].
 
 ### Characteristic times (Wei)
 
@@ -961,7 +1107,13 @@ longitudinal emittance after slip-stacking
 a low-energy tail forms after transition, the same at zero and full charge
 (so nonlinear, not space charge), and exceeds the MI momentum aperture; a full
 jump removes it and half the jump keeps the beam inside the aperture
-[pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 87].
+[pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 87]. The 2022
+memo shows the same picture at $E = 20.992$ GeV after transition: core
+$\delta p/p$ within about $\pm0.005$, without the jump a tail to about
+$-0.01$, $z$ within about $\pm0.5$ m (read from figure); these simulations
+omit longitudinal space charge and $Z/n$, and the memo says that without
+slip-stacking the longitudinal emittance is smaller and space charge at
+transition needs study [syphers_eldred_rcs_design p. 45-47].
 
 ### Collective effects at crossing
 
@@ -989,6 +1141,13 @@ $$\frac{\Delta S}{S} \approx \frac{h\hat I|Z_\parallel/n|}{3V_{rf}|\cos\phi_s|\s
   [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 71]. Cavity
   beam loading was not included and is significant near transition
   [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 75].
+  The 2019 measurements attribute the threshold loss at transition most
+  likely to longitudinal beam loading and the voltage induced by the large
+  longitudinal impedance of the laminated vacuum chamber (the Booster
+  magnets have no beam pipe), and more generally to "3D dynamics including
+  transverse and longitudinal coherent instabilities"; ESME and BLonD
+  simulations of $\gamma_t$ jumps for PIP-II were under way
+  [eldred_shiltsev_sc p. 2, p. 4, p. 10].
 - Negative-mass instability after crossing (above transition with space
   charge). Hardt criterion (blow-up when $\hat c \gtrsim 1$)
   [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 152]:
@@ -1105,6 +1264,10 @@ pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81, p. 86].
 |---|---|---|---|---|
 | Fermilab Booster, PIP-II, $6.5\times10^{12}$ (simulation $N_p = 6.79\times10^{12}$) | 0.8 to 8 GeV, 474.2 m, 20 Hz, $\gamma_t = 5.47$ | simulated (code benchmarked on Booster measurements) | $\varepsilon_L$ about 0.06 to about 0.12 eV s; about 98 % of particles within 0.1 eV s | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 72, p. 76] |
 | Fermilab Booster | 0.4 to 8 GeV, 474.2 m, 15 Hz | measured, qualitative | "200 kV deceleration near transition where the bunch is shortest; after transition this causes large longitudinal emittance growth" | [eldred_valishev_rcs p. 6] |
+| Fermilab Booster, 2019 studies, up to $6\times10^{12}$ | 0.4 to 8 GeV, 474.2 m, 15 Hz, $\gamma_t = 5.478$ | measured (beam current toroid, BLM cross-check) | loss at transition below about 0.5 % | [eldred_shiltsev_sc p. 4] |
+| same, $7\times10^{12}$ (record injected intensity) | same | measured | loss at transition about 7 % ("quickly", threshold-like above $6\times10^{12}$); total cycle loss about 15 % | [eldred_shiltsev_sc p. 4] |
+| same, 19-turn injection (about $6.5\times10^{12}$ injected) | same | measured, read from figure | intensity step from about 5.92 to about 5.75 ($10^{12}$) at about 20 ms, about 5.67 by 25 ms | [eldred_shiltsev_sc p. 3] |
+| same, nominal $4.5\times10^{12}$ | same | measured | total cycle loss $4.2\pm0.5$ %, mostly at injection; transition loss small at optimal tune-up | [eldred_shiltsev_sc p. 4, p. 10] |
 | Fermilab Booster, 1973 | 0.2 to 8 GeV, 474.2 m, 15 Hz | measured | losses just before transition above $1.5\times10^{11}$ p/pulse without sextupoles | [booster_1973/02_p054-097 p. 57] |
 | Main Injector, PD2 upgrade, 0.35 eV s bunch, no jump | 8 to 120 GeV, 3319.4 m, $\gamma_t = 21.6$ | simulated (tracking, no NMI) | loss 0.74 %, final rms 0.101 eV s | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 156] |
 | same, with $\gamma_t$ jump | | simulated | loss 0, final rms 0.077 eV s | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 156] |
@@ -1120,14 +1283,74 @@ pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81, p. 86].
 | Main Injector 1994 design, planning value | | estimate | about 0.2 eV s needed against negative-mass instability, crossed with 10 to 15 % dilution | [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 114] |
 | Main Injector, PIP-II | 8 to 120 GeV, 3319.4 m, 0.7 to 1.2 s cycle | budget | transition losses 0.2 % | [pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 81] |
 | Main Injector (operation) | | measured | crosses at 19 GeV with < 0.3 % loss; slip-stacking triples $\varepsilon_L$ and makes crossing harder | [eldred_valishev_rcs p. 12-13] |
+| Main Injector, PIP-II jump, 2022 memo | 8 to 120 GeV, 3319.4 m | simulated, no longitudinal space charge or $Z/n$ | without jump a low-momentum tail to $\delta p/p \approx -0.01$ after transition; with jump none (read from figure) | [syphers_eldred_rcs_design p. 45-47] |
+| Fermilab Booster above PIP-II intensity | 0.8 to 8 GeV, 474.2 m, 20 Hz | expectation | "collective effects may give prohibitive losses at transition crossing" above $6.5\times10^{12}$ | [syphers_eldred_rcs_design p. 5] |
 | AGS, CERN PS, SPS, KEK PS, FNAL Booster | | measured, qualitative | beam loss and emittance growth; SPS raised injection energy to avoid transition for intense single bunches | [wei_ring_design/01_p001-028 p. 17] |
 | AGS, PS, SPS, KEK PS | | measured, qualitative | negative-mass and microwave instabilities; cured by lower impedance and better bunching factor | [wei_ring_design/02_p026-050 p. 33] |
 | Generic (KAON factory study) | | | "a few percent" loss even with jumps | [gupta_transition_design p. 1] |
 
-Note (not in source): none of the sources gives a measured fractional beam
-loss at transition for the present Booster at PIP-II intensity; the PIP-II
-cost is given as emittance growth. The percentages in the MI 1994 rows are my
-arithmetic from the printed emittances.
+Note (not in source): the percentages in the MI 1994 rows are my arithmetic
+from the printed emittances. The measured Booster transition losses
+(2019) are for 0.4 GeV injection and 15 Hz; no source gives a measured loss
+at transition for the Booster in its PIP-II configuration (0.8 GeV, 20 Hz),
+for which the PIP-II cost is given only as simulated emittance growth.
+
+### Measured transition losses in the present Booster (2019 studies)
+
+[eldred_shiltsev_sc p. 2-4, p. 10-11]
+
+Machine during the studies: 474.2 m, 0.4 to 8 GeV, 15 Hz, $h = 84$,
+maximum 1.1 MV, $\gamma_t = 5.478$ crossed 17 ms into the 33.3 ms ramp,
+24 FOFDOOD cells of 96 deg, $\beta_{max}$ 33.7 / 20.5 m, $D_{max}$ 3.2 m,
+nominal $4.5\times10^{12}$ in 81 bunches, longitudinal emittance (95 %)
+about 0.08 eV s at injection growing "somewhat" through the cycle, no
+dedicated $\gamma_t$-jump system (p. 2).
+
+Three kinds of loss were separated (p. 4):
+
+1. Intensity-independent loss of about 1 to 2 % at injection (notch
+   clearing, $1.4\pm0.4$ %).
+2. Loss of order 5 % shortly after injection, attributed to space charge,
+   fitted over the first 8 ms by
+   $\Delta N_p/N_p = 0.01 + 0.07\,(N_p/7\times10^{12})^3$.
+3. Threshold-like loss of order 5 % during and after transition above
+   $N_p = 6\times10^{12}$: below about 0.5 % up to the threshold, then
+   quickly about 7 % at $7\times10^{12}$. Transition settings were
+   optimized for $4.5\times10^{12}$ and not retuned during the study.
+
+At nominal intensity losses occur mostly at injection; at higher intensity
+loss at transition dominates (p. 3). The mechanism differs from the
+injection loss; most likely longitudinal beam loading and the voltage
+induced by the laminated-chamber impedance (p. 4). Losses at transition are
+assumed to be at the horizontal aperture, where $D_x\,\delta p/p$ dominates
+the beam size (p. 10).
+
+Note (not in source): Fig. 4 of the source (19-turn injection, read from
+figure) shows a step from about 5.92 to about 5.75 ($10^{12}$) at about
+20 ms on a time axis where injection is at about 2 ms, i.e. at transition;
+that is 2.9 % of the beam, and 4.2 % to the 5.67 at 25 ms. 19 turns at
+$0.34\times10^{12}$ per turn is $6.5\times10^{12}$ injected (p. 2),
+consistent with the threshold behaviour.
+
+Loss-power budget (p. 3, p. 10-11). The administrative limit is
+$W = 525$ W (35 J per cycle at 15 Hz), typically about 1 W per metre of
+circumference. The allowed fractional loss at kinetic energy $E_k$ is
+
+$$\frac{\Delta N_p}{N_p} = \frac{W}{(1-\eta_{coll})N_pE_kf_0},$$
+
+$\eta_{coll}$ the collimation efficiency (fraction of losses directed into
+absorbers; the source writes $\eta$), $f_0$ the cycle rate. For
+$4.5\times10^{12}$ at 15 Hz this is 13 % at injection (0.4 GeV), 1.2 % at
+transition (4.2 GeV) and 0.6 % at extraction.
+
+Note (not in source): the same formula for the replacement ring with
+$W = 474.2$ W (1 W/m), $N_p = 8\times10^{12}$, $f_0 = 20$ Hz,
+$\eta_{coll} = 0$: $N_pf_0 = 1.6\times10^{14}$ s$^{-1}$; at 0.8 GeV
+($1.282\times10^{-10}$ J) $474.2/(1.6\times10^{14}\times1.282\times10^{-10}) = 2.3$ %;
+at 4.2 GeV 0.44 %; at 8 GeV 0.23 %. A crossing ring at this intensity
+would have to keep transition loss well below 0.5 % (times
+$1/(1-\eta_{coll})$), against the measured 7 % at $7\times10^{12}$ in the
+present Booster. Full treatment of loss budgets: `collimation_and_beam_loss.md`.
 
 Note (not in source): what the MI numbers mean for a Booster-size ring. The
 MI crosses at $\gamma_t = 21.8$ with a 0.2 eV s bunch and a 240 to
@@ -1137,7 +1360,9 @@ growth than the MI's 6 to 11 %, for bunches below the 0.2 eV s that the MI
 handbook names as the negative-mass safe size. A new 0.8 to 8 GeV ring that
 crossed transition would be in the small-bunch, negative-mass-limited regime;
 the references give no case of a Booster-class ring crossing transition
-without emittance growth of this order.
+without emittance growth of this order. The measured Booster loss threshold
+near $6\times10^{12}$ [eldred_shiltsev_sc p. 4] lies below the
+$8\times10^{12}$ of requirement 13.
 
 ## Gamma-t jump systems
 
@@ -1159,8 +1384,10 @@ $\gamma_t = 21.6$ is $\Delta\alpha_c \approx -3.97\times10^{-4}$.
 | MI first-order jump (PD2 design, PIP-II baseline) | MI, 3319.4 m, 8 to 120 GeV, $\gamma_t = 21.6$ | 8 pulsed quad triplets (24 quads); two quads in the arc and one of twice the integrated strength in the straight, $\pi$ phase advance between quads; each triplet optically closed | $\gamma_t$ from $+1$ to $-1$ (about 0.25 per triplet) in 0.5 ms; PIP-II profile 21.6 to 22.6 to 20.65 to 21.6 over 10.5 ms (read from figure) | 4000 s$^{-1}$, about 17 times the ramp (PD2), 16 times (PIP-II) | $\Delta D_{max} \approx 1$ m; 15 of 24 locations needed retrofits | [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 174-175; pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 86, p. 181] |
 | MI jump, 1994 handbook requirement | MI, 3319.4 m, $\gamma_t = 21.8$ | pulsed quads changing dispersion, not tune; matched design (Visnjic, TM-1888): gradient changes in groups of three focusing quads 180 deg apart in betatron phase, giving only local dispersion and beta waves; doublet schemes (Bogacz-Ng MI Note-107; Peggs-Tepikian-Trbojevic, RHIC) as alternatives; fallback: quad correction coils or an unmatched jump "similar to that in the Booster" | about 1 unit | in about 1 ms, about 1/10 of the about 10 ms nonlinear time, "an order of magnitude faster than the ramp" | free beam pipe at the right lattice points may be lacking; the jump does not completely remove the space-charge focusing discontinuity, some dilution remains | [main_injector_1994/03_sec2.5-2.9_transition_extraction_instabilities p. 94-95] |
 | MI jump, Eldred-Valishev summary | same | pulsed triplets | 0.5 unit in PIP-II; 1.0 possible but may need optics compensation | | | [eldred_valishev_rcs p. 12-13] |
+| MI jump, 2022 upgrade memo | same, $\gamma_t = 21.6$ | 4 sets of pulsed triplets, each two quads in the arc and one of twice the integrated strength in the dispersion-free straight | $\gamma_t$ 21.6 up to 22.2 at about 5 ms, down to about 21.1 by 5.5 ms, back to 21.6 (read from figure); beam $\gamma$ 20.3 to 23.0 over the 10 ms plotted | "almost 10 times faster" crossing | $Q_x$ moves between about 0.425 and 0.457 during the jump, $Q_y$ about 0.415 to 0.410 (read from figure) | [syphers_eldred_rcs_design p. 45, p. 47] |
 | Booster Gamma-T | Booster, 474.2 m | 12 pulsed quads (6 F, 6 D) in even short straights | rapid reduction of $\gamma_t$ | crossing 25 times faster | phase-jump timing moved nearly 1 ms earlier; little or no net tune shift; helps against phase-space dilution and bunch-length oscillations, not against microwave or negative-mass instability | [booster_rookie_book/02_p047-086 p. 47] |
 | Booster 1973 plan | Booster | tune jump with pulsed quads in the 1.2 m straights | | | | [booster_1973/01_p001-053 p. 13] |
+| Booster, 2019 operation | Booster, 474.2 m, 15 Hz | "no dedicated $\gamma_t$-jump system"; trim-quad currents, RF voltage and RF frequency curves tuned to minimize loss | | | threshold loss above $6\times10^{12}$ remains | [eldred_shiltsev_sc p. 2, p. 4] |
 | PIP-II Q-jump | Booster, 20 Hz | the 24 existing trim quads in the short straights ($\beta_x = 34$ m), switched from + to $-$ current at 1.58 kG/ms (170 V, 63.7 A/ms) | $d\alpha/dn = 7.56\times10^{-6}$ per turn, 200-turn ramp | $d\eta/dt$ times 1.8 | $\Delta Q_x \approx 0.09$ ($\pm0.045$) | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 72-73] |
 | AGS jump | AGS | pulsed quads | $\gamma_t$ on momentum from about 8.45 to about 10.1 (read from figure) | | lattice distortion limits aperture; correction with existing sextupoles partly successful; $\alpha_1$ rises from 2.5 to 16 (sextupoles on) or 90 (off) | [wei_ring_design/01_p001-028 p. 18] |
 
@@ -1188,6 +1415,12 @@ therefore refers to the time scale (1 ms against the about 10 ms of nonlinear
 motion), not to $\dot\gamma_t/\dot\gamma$. The later PD2 design asks for 2
 units in 0.5 ms, 4000 s$^{-1}$, about 17 times the ramp (row above).
 
+Note (not in source): rate in the 2022 memo figure. The fast part of the
+jump, 22.2 to 21.1 between about 5 and 5.5 ms, is about 1.1 units in
+0.5 ms, 2200 s$^{-1}$; the beam goes from $\gamma$ = 20.3 to 23.0 in 10 ms,
+270 s$^{-1}$; ratio about 8, consistent with "almost 10 times faster"
+[syphers_eldred_rcs_design p. 45, p. 47].
+
 Alternative crossing method: focus-free crossing with a second-harmonic RF
 system. PD2 mentions it without study (good against nonlinear effects,
 unknown against collective effects)
@@ -1210,6 +1443,7 @@ second-harmonic system for focus-free crossing
 | Source | Requirement or choice | Origin |
 |---|---|---|
 | PD2 | $\gamma_t > 9.5$, $\alpha < 0.011$; achieved 13.8, "comfortably larger than 9.5" | [protondriver2_2002/01_ch01-03_layout_optics p. 23, p. 29] |
+| 2022 Fermilab RCS (570 m, 2 to 8 GeV, 20 Hz; 12 GeV option) | $\alpha_c = 3.0\times10^{-3}$ ($\gamma_t = 18.26$) "to avoid transition crossing"; no margin rule stated; a 12 GeV, 20 Hz option with 1.4 T dipoles is tabulated ($\gamma = 13.79$), the source does not restate $\alpha_c$ for it | [syphers_eldred_rcs_design p. 36-37, p. 39-40] |
 | Padidar (637 m, about 1 to 8 GeV) | $\alpha_c < 5.5\times10^{-3}$ "necessary to avoid a loss of longitudinal focusing when accelerating the beam from about 1 GeV to about 8 GeV"; optimum found about $0.6\times10^{-3}$ ($\gamma_t \approx 40$; derived from a figure on the source page, one pixel of reading error is about $0.3\times10^{-3}$) | [padidar_lattice_optimization p. 3, p. 9, p. 17, p. 19] |
 | Tang | $\gamma_t$ "significantly larger than extraction energy to guarantee sufficient longitudinal acceptance"; no number | [tang_ring_design p. 7] |
 | J-PARC RCS (0.4 to 3 GeV) | $\gamma_t = 9.14$ chosen much higher than top $\gamma = 4.2$ for longitudinal matching to the MR and "easier RF operation", accepting a longer circumference | [jparc_tdr/01_ch1_overview_and_contents p. 51; jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction p. 119] |
@@ -1220,7 +1454,8 @@ second-harmonic system for focus-free crossing
 
 Ratios $\gamma_t/\gamma_{ext}$ chosen (Note, not in source): PD2
 $13.82/9.526 = 1.45$; Nagaitsev-Lebedev $15.17/9.526 = 1.59$; Chou
-$18.6/9.526 = 1.95$; Padidar limit $13.48/9.526 = 1.42$; J-PARC RCS
+$18.6/9.526 = 1.95$; 2022 Fermilab RCS $18.26/9.526 = 1.92$ at 8 GeV and
+$18.26/13.79 = 1.32$ for its 12 GeV option if $\alpha_c$ is unchanged; Padidar limit $13.48/9.526 = 1.42$; J-PARC RCS
 $9.14/4.197 = 2.18$; Eldred-Valishev RCS (11 GeV, $\gamma = 12.72$)
 $14.3/12.72 = 1.12$ if 12.5 GeV is kinetic, $13.3/12.72 = 1.05$ if total.
 
@@ -1266,6 +1501,7 @@ unless marked (N) for my arithmetic with $\eta = 1/\gamma_t^2 - 1/\gamma^2$.
 | Fermilab Booster (1973 design) | 0.2 to 8 | 474.2 | 15 Hz | 6.7 | 5.446 (SYNCH 5.445831) | 0.0337 (N) | | yes, about 4.2 GeV, about 15 ms | [booster_1973/01_p001-053 p. 10-14; booster_1973/02_p054-097 p. 88] |
 | Fermilab Booster (rookie book) | 0.4 to 8 | 474.2 | 15 Hz | | 5.45 | | | yes, about 4.2 GeV at about 17 ms | [booster_rookie_book/01_p001-046 p. 3, p. 29] |
 | Fermilab Booster, PIP-II | 0.8 to 8 | 474.2 | 20 Hz | | 5.47 | | $-0.258$ / $+0.022$ (N) | yes, about 12 ms of 25 ms | [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65, p. 78] |
+| Fermilab Booster (2019 studies) | 0.4 to 8 | 474.20 | 15 Hz | 6.78 (injection) | 5.478 | 0.0333 (N) | $-0.458$ / $+0.022$ (N) | yes, 4.2 GeV at 17 ms of 33.3 ms | [eldred_shiltsev_sc p. 2, p. 5] |
 | BAR note (Booster value) | | 474.2 | | | 5.4783 | | | yes | [bar_rf_booster_tunnel p. 11] |
 | PD2 8 GeV ring | 0.6 to 8 | 474.2 | 15 Hz | 11.747 (11.880 tuned) | 13.82 (13.758 optics table) | $5.251\times10^{-3}$ ($5.28\times10^{-3}$ optics) | $-0.3668$ / $-0.0058$ | no | [protondriver2_2002/02_ch04_beam_dynamics p. 48, p. 51; protondriver2_2002/01_ch01-03_layout_optics p. 28-29, p. 40] |
 | PD2 alternative MM | 0.6 to 8 | 474.2 | 15 Hz | 9.048 | 12.349 | 0.0066 | | no | [protondriver2_2002/01_ch01-03_layout_optics p. 40] |
@@ -1274,6 +1510,8 @@ unless marked (N) for my arithmetic with $\eta = 1/\gamma_t^2 - 1/\gamma^2$.
 | Nagaitsev-Lebedev | 2 to 8 | 553.2 | 10 Hz | 18.42 | 15.17 (N, from $T_t = 13.3$ GeV) | $4.34\times10^{-3}$ (N) | $-0.098$ / $-0.0067$ (N) | no | [nagaitsev_lebdev_rcs p. 3] |
 | ICD-2 (Eldred table) | 2 to 8 | 553 | 10 Hz | | transition energy 12 GeV | | | no | [eldred_valishev_rcs p. 7] |
 | Eldred-Valishev RCS | 1 to 11 | 600 | 15 Hz | 16.8 | 14.3 or 13.3 (N, from 12.5 GeV; Table 1 says 13 GeV) | 0.0049 or 0.0056 (N) | | no | [eldred_valishev_rcs p. 7, p. 19] |
+| 2022 Fermilab example RCS | 2 to 8 (12 GeV option) | 570 ($\le 570$ in Table IV) | 20 Hz | not given | 18.26 (N) | $3.0\times10^{-3}$ | $-0.099$ / $-0.0080$ (N) | no | [syphers_eldred_rcs_design p. 32, p. 37] |
+| 2022 Fermilab accumulator ring (option) | 2 (storage, no ramp) | 570 | | not given | 11.04 (N) | $8.2\times10^{-3}$ | $-0.094$ at 2 GeV (N) | no | [syphers_eldred_rcs_design p. 37] |
 | Padidar integrable RCS | about 1 to about 8 | 637.05 | | | $\ge 13.5$ (constraint); about 40 at optimum (from figure) | $\le 5.5\times10^{-3}$; about $0.6\times10^{-3}$ | | no | [padidar_lattice_optimization p. 3, p. 9, p. 17] |
 | J-PARC RCS | 0.4 to 3 | 348.333 | 25 Hz | 6.68 | 9.14 (also 9.17, 8.95) | 0.012 (also 0.0125) | $-0.479$ / $-0.058$ (p. 587); $-0.48$ / $-0.047$ (p. 288) | no | [jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction p. 119, p. 122; jparc_tdr/01_ch1_overview_and_contents p. 49; jparc_tdr/13_ch10b_parameter_list p. 778; jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 587; jparc_tdr/06_sec2.3.3-2.3.8_mr_injection_rf_instabilities p. 288] |
 | J-PARC MR | 3 to 50 | 1567.5 | about 0.3 Hz (3.53 s) | 22.25 | $31.6\,i$ (printed $-31.6$) | $-0.001$ (knob $\pm0.0022$) | $-0.044$ / $-0.0013$ (p. 587); $-0.058$ / $-0.0013$ (p. 288) | no | [jparc_tdr/01_ch1_overview_and_contents p. 52; jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 234, p. 240; jparc_tdr/13_ch10b_parameter_list p. 778] |
@@ -1293,12 +1531,15 @@ cost in peak beta, requirement 10):
 | PD2 MM (text) | raised (no number) | about 26 / about 30 | about 3 | [protondriver2_2002/01_ch01-03_layout_optics p. 42] |
 | PD2 IG | $12.9\,i$ | 41.363 / 36.120 | 2.809 / $-3.819$ | [protondriver2_2002/01_ch01-03_layout_optics p. 40] |
 | Chou | 18.6 | 15.6 / 16.2 | 2.4 | [chou_rcs p. 2] |
+| 2022 Fermilab RCS (570 m) | 18.26 | 19 / 19 | 0.7 | [syphers_eldred_rcs_design p. 37] |
+| 2022 Fermilab accumulator ring (570 m, 2 GeV) | 11.04 | 32 / 32 | 3.3 | [syphers_eldred_rcs_design p. 37] |
 | Nagaitsev-Lebedev | 15.17 | about 14.5 to 15 in regular cells (read from figure); $\sqrt{\beta_x\beta_y}$ raised from 5.5 to 20.5 m at the foil | about 0.6 (read from figure) | [nagaitsev_lebdev_rcs p. 3-4] |
 | Eldred-Valishev | 14.3 or 13.3 | 13 (arcs), 30 (straights) | 1.2 | [eldred_valishev_rcs p. 19] |
 | J-PARC RCS | 9.14 | 26.3 (table) | 5.555 | [jparc_tdr/02_sec2.2.1-2.2.3_rcs_optics_injection_extraction p. 119, p. 122] |
 | J-PARC MR | $31.6\,i$ | about 35 to 39 (read from figure) | about 3.0 / $-1.25$ | [jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 236-238] |
 | Trbojevic example | $18.27\,i$ | 75 / 78 | $\pm2.7$ | [trbojevic_transition_design p. 3] |
 | Main Injector (crosses; for scale) | 21.60 | 60.0 / 63.1 | 1.972 | [main_injector_1994/12_appendix_lattice_files p. 529] |
+| Present Booster (crosses; for scale) | 5.478 | 33.7 / 20.5 | 3.2 | [eldred_shiltsev_sc p. 2] |
 
 ## Consequences for the Booster replacement
 
@@ -1310,7 +1551,11 @@ Requirements from master_prompt.txt, with what this topic implies.
    Padidar margin ($\gamma_t \approx 13.5$ to 13.8) needs about 0.40 m. PD2
    reached $\gamma_t = 13.8$ in exactly this circumference
    [protondriver2_2002/01_ch01-03_layout_optics p. 29]. The present Booster
-   lattice in this circumference has $\gamma_t = 5.45$ and cannot be kept.
+   lattice in this circumference has $\gamma_t = 5.45$ to 5.48 and cannot be
+   kept [eldred_shiltsev_sc p. 2]. The 2022 Fermilab RCS reaches
+   $\alpha_c = 3.0\times10^{-3}$ in 570 m; its cell type scaled to 474.2 m
+   gives $\gamma_t$ of about 13.6 to 16.7 before re-matching (Note in the
+   section on computing $\alpha_c$) [syphers_eldred_rcs_design p. 37].
 2. **Peak dipole field below 1.4 T.** At 8 GeV, $B\rho = 29.65$ T m, so
    $\rho \ge 21.2$ m (also Padidar's constraint
    [padidar_lattice_optimization p. 4]). $\alpha_c$ does not depend on $\rho$
@@ -1318,7 +1563,13 @@ Requirements from master_prompt.txt, with what this topic implies.
    Eldred-Valishev state that a larger bend radius lowers $\alpha_c$ within the
    circumference [eldred_valishev_rcs p. 18]. The PD2 IG (imaginary
    $\gamma_t$) lattice used 1.26 T dipoles, PD2 base 1.49 to 1.5 T
-   [protondriver2_2002/01_ch01-03_layout_optics p. 41, p. 24].
+   [protondriver2_2002/01_ch01-03_layout_optics p. 41, p. 24]; the 2022
+   Fermilab RCS 1.0 T (14 T/m quads), with 1.4 T for its 12 GeV option
+   [syphers_eldred_rcs_design p. 37, p. 40]. Note (not in source): missing
+   dipole cells take bend length out of the ring; with fewer dipoles the
+   field per dipole rises. In 474.2 m, $2\pi\times29.65/1.4 = 133$ m of
+   dipole is the minimum at 1.4 T, which leaves about 340 m for quads,
+   straights, gaps and empty half-cells.
 3. **Stable TWISS solution.** Check $\alpha_c$ (or $\gamma_t^2$) in the
    optics output, and its value over $\delta = \pm1\%$ (PD2 and Chou report
    $\gamma_t(\delta)$ [protondriver2_2002/01_ch01-03_layout_optics p. 30;
@@ -1350,7 +1601,8 @@ Requirements from master_prompt.txt, with what this topic implies.
 6. **No transition crossing.** Condition: $\alpha_c < 1/9.526^2 = 0.01102$
    (real $\gamma_t > 9.526$) for every momentum in the acceptance, or
    $\alpha_c \le 0$. Margins chosen by the references: $\gamma_t = 13.8$
-   (PD2, 474.2 m), 15.2 (Nagaitsev-Lebedev), 18.6 (Chou), $\ge 13.5$
+   (PD2, 474.2 m), 15.2 (Nagaitsev-Lebedev), 18.6 (Chou), 18.26 (2022
+   Fermilab RCS, 570 m, 20 Hz [syphers_eldred_rcs_design p. 37]), $\ge 13.5$
    (Padidar). Note (not in source): $\gamma_t \ge 13.5$ ($\alpha_c \le 5.5\times10^{-3}$,
    $|\eta(8\ \mathrm{GeV})| \ge 0.0055$) is the margin supported by two
    independent sources; a value just above 9.53 would satisfy the
@@ -1364,7 +1616,12 @@ Requirements from master_prompt.txt, with what this topic implies.
    bare limit and about 66 to 68 cells (mean about 7 m) for
    $\gamma_t = 13.5$ to 13.8.
    How to build such lattices: `transition_free_lattices.md`.
-   Why the requirement matters, in numbers from the references: crossing
+   Why the requirement matters, in numbers from the references: measured
+   transition loss in the present Booster is below 0.5 % up to about
+   $6\times10^{12}$ and 7 % at $7\times10^{12}$, with no jump system
+   [eldred_shiltsev_sc p. 2, p. 4], and the 2022 memo expects "prohibitive
+   losses at transition crossing" above $6.5\times10^{12}$
+   [syphers_eldred_rcs_design p. 5]; crossing
    costs a doubling of longitudinal emittance in the present Booster at
    PIP-II intensity (0.06 to 0.12 eV s, simulation)
    [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 76]; 6 to 11 %
@@ -1395,6 +1652,13 @@ Requirements from master_prompt.txt, with what this topic implies.
    $|\eta|^{1/2}$; a very high or imaginary $\gamma_t$ gives the largest
    $|\eta|$ at 8 GeV. RF cavities sit in dispersion-free straights to avoid
    synchro-betatron coupling [protondriver2_2002/01_ch01-03_layout_optics p. 23].
+   The 2022 RCS puts 20 cavities (1.2 MV) in the about 20 m of
+   dispersion-free straight per superperiod that its transition-free arcs
+   leave [syphers_eldred_rcs_design p. 37-38]. The present Booster's
+   voltage program dips to about 0.75 MV before transition and steps to
+   about 0.9 MV at transition (read from figure)
+   [eldred_shiltsev_sc p. 2]; without transition the program is set by
+   acceleration and bucket area alone.
    Details: `rf_acceleration_and_ramp.md`.
 8. **Injection straight of at least 8 m.** Not set by this topic. Note: the
    dispersion-free straights used by every transition-free design above also
@@ -1418,7 +1682,132 @@ Requirements from master_prompt.txt, with what this topic implies.
     trbojevic_transition_design p. 3]. Large arc betas lower $\gamma_t$
     [nagaitsev_lebdev_rcs p. 3]; removing the dipoles from the
     high-dispersion cell raises $\gamma_t$ but in PD2 raised $D_{max}$ and
-    $\beta_{max}$ [protondriver2_2002/01_ch01-03_layout_optics p. 42].
+    $\beta_{max}$ [protondriver2_2002/01_ch01-03_layout_optics p. 42]. The
+    2022 Fermilab RCS shows the opposite is possible: missing-dipole FODO
+    arcs with $\gamma_t = 18.26$, $\beta_{max} = 19$ m, $D_{max} = 0.7$ m,
+    using short (about 8.7 m) FODO cells because peak beta scales with cell
+    length [syphers_eldred_rcs_design p. 36-37]. The present Booster has
+    33.7 / 20.5 m and $D_{max} = 3.2$ m at $\gamma_t = 5.48$
+    [eldred_shiltsev_sc p. 2].
+11. **Magnet designs with 2D cross-section and FEA over the ramp.** The
+    transition condition must hold at every field level of the ramp, with the
+    real (saturated, eddy-current-affected) magnets. Note (not in source):
+    $\alpha_c$ is set by the dispersion in the dipoles, which depends on the
+    quad-to-dipole strength ratio; if quad gradients fall behind the dipole
+    field at 8 GeV (saturation), focusing weakens, $\nu_x$ drops and with
+    $\gamma_t \approx 0.8$ to $1.5\,\nu_x$ (table in the section on computing
+    $\alpha_c$) $\gamma_t$ drops toward the beam $\gamma$ exactly where the
+    margin is smallest. A design at $\gamma_t \approx 13.5$ tolerates a
+    roughly 30 % fall to 9.53; a design at 10 tolerates about 5 %. Recompute
+    $\alpha_c$ with the FEA field ratios at injection, mid ramp and
+    extraction. What the references give: in a crossing ring the dipole
+    good-field requirement peaks at transition (MI $\pm19$ mm against
+    $\pm17$ mm at injection) and eddy currents give a large sextupole there
+    [main_injector_1994/04_ch3.1a_magnets p. 146, p. 149]; MI beam-pipe eddy
+    currents give a vertical chromaticity of $-55$ near transition
+    [main_injector_1994/05_ch3.1b_magnets p. 200]. The 2022 RCS fields are
+    1.0 T and 14 T/m at 8 GeV with 43 T/s at 20 Hz
+    [syphers_eldred_rcs_design p. 37]. No source quantifies the tolerance
+    of $\gamma_t$ to dipole-quad tracking errors.
+12. **2D birds-eye and 3D mockup.** No gamma-t jump quads (present Booster
+    Gamma-T: 12 pulsed quads in the short straights
+    [booster_rookie_book/02_p047-086 p. 47]) and no phase-jump hardware need
+    to be drawn. A missing-dipole lattice has empty half-cells in the arcs
+    (about 3.3 m each, two per superperiod in the 2022 RCS, read from
+    figure) [syphers_eldred_rcs_design p. 36], which the mockup must show
+    as free space usable for correctors, diagnostics or pumps. Placement
+    belongs to `booster_tunnel_and_footprint.md` and
+    `vacuum_chambers_and_component_spacing.md`.
+13. **Transfer to the Recycler with no worse emittance than the PIP-II
+    Booster; $8\times10^{12}$ at 0.8 GeV; tracking of tune space.**
+    - Transition is one of the two measured intensity limits of the present
+      Booster: transition loss rises from < 0.5 % to 7 % between $6$ and
+      $7\times10^{12}$ [eldred_shiltsev_sc p. 4]; $8\times10^{12}$ is above
+      that threshold. A transition-free ring removes this limit and the
+      PIP-II simulated doubling of longitudinal emittance (0.06 to
+      0.12 eV s) [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 76].
+      Note (not in source): the PIP-II era extracted longitudinal emittance
+      includes this crossing growth, so a ring without transition starts
+      with that growth as margin against the "no worse emittance" target.
+      The requirement as written concerns transverse emittance as well;
+      transition affects transverse emittance in the present Booster only
+      through the horizontal size oscillation and losses described above.
+    - Space charge: the bunching factor peaks at transition (about 15 in
+      the present Booster) but at 4.2 GeV this raises $\Delta Q_{SC}$ only
+      from about 0.12 to 0.14; the space-charge limit is at injection (peak
+      0.65 about 1 ms after injection at $4.6\times10^{12}$, 0.4 GeV)
+      [eldred_shiltsev_sc p. 7, p. 9]. A ring without transition has no
+      $B_f$ peak in mid cycle. Tune shift formulas and budgets:
+      `space_charge_apertures_and_beam_parameters.md`.
+    - Loss budget: at $8\times10^{12}$, 20 Hz, 1 W/m, the allowed loss is
+      2.3 % at 0.8 GeV, 0.44 % at 4.2 GeV and 0.23 % at 8 GeV (Note in the
+      section on measured cost; formula from [eldred_shiltsev_sc p. 10-11]).
+    - Aperture: in a crossing ring the horizontal size peaks at transition
+      ($D_x\,\delta p/p$ dominated; Booster losses there are at the
+      horizontal aperture [eldred_shiltsev_sc p. 10]); MI $\Delta p/p$
+      $\pm0.8$ % near transition against $\pm0.2$ % at injection
+      [main_injector_1994/08_ch3.4-3.5_rf_extraction p. 303]. Without
+      transition the largest $D_x\,\delta p/p$ is set by the injected
+      momentum spread and the RF program.
+    - Tracking: a single-particle tracking study of the operable tune space
+      must use momenta over the full acceptance; $\gamma_t(\delta)$ must stay
+      above $\gamma(1+\delta)$ (Note in the section on higher order), and
+      with $\eta < 0$ throughout, the synchrotron tune never goes to zero
+      during the cycle. Note (not in source): $\nu_s$ falls as
+      $|\eta|^{1/2}$ toward extraction (table of synchrotron tunes), so
+      synchrotron-sideband resonances move close to the betatron lines late
+      in the cycle.
+14. **$D_x' = 0$ at the injection centre, symmetric 4-bump chicane,
+    painting, BTL matching.** Dispersion-free straights contribute nothing to
+    $\alpha_c$; making the injection straight dispersion-free (as every
+    transition-free design here does) costs no $\gamma_t$. Note (not in
+    source): the chicane dipoles bend in a $D = 0$ region; their own
+    contribution $\sum D_i\theta_i$ is second order (the chicane makes a
+    local dispersion of order its bend angle times its length, closed at
+    the exit), so its effect on $\alpha_c$ is negligible for chicane angles
+    of tens of mrad; check it in MAD-X with the bump on. Raising beta at the
+    foil is fine locally, but large betas in the arcs lower $\gamma_t$
+    [nagaitsev_lebdev_rcs p. 3]. Large $|\eta|$ at 0.8 GeV ($-0.28$ to
+    $-0.30$ for any acceptable lattice) and a long adiabatic bunching time
+    lead PIP-II to inject with RF on [pip2_cdr/01_ch1-2.1_goals_linac p. 7];
+    the present Booster injects with RF near zero and captures over about
+    300 $\mu$s [eldred_shiltsev_sc p. 2]. Details:
+    `injection_straight_and_h_minus_injection.md`.
+15. **Sextupoles, chromaticity to zero, third-order resonances.** No
+    chromaticity sign flip is needed (the present Booster swings $Q'_x$ from
+    about $-13$ at injection through zero near transition to about $+17$
+    to $+19$ late in the cycle [eldred_shiltsev_sc p. 3]; MI computed
+    sextupole ramps for $\xi = -20$ below and $+20$ above transition
+    [main_injector_1994/05_ch3.1b_magnets p. 201]). Below transition the
+    head-tail term favours slightly negative chromaticity
+    [wei_ring_design/02_p026-050 p. 26, p. 33], and the present Booster has
+    an intensity-dependent lower limit on chromaticity for coherent
+    stability while injection loss grows as about $(Q'_{avg})^{1.9}$
+    [eldred_shiltsev_sc p. 5]. Requirement 15 asks for zero; the references
+    support zero to slightly negative in a below-transition ring
+    [jparc_tdr/05_sec2.3.1-2.3.2_mr_optics p. 233;
+    protondriver2_2002/01_ch01-03_layout_optics p. 29]. Sextupoles also set
+    the second-order momentum compaction: AGS $\alpha_1$ changed from 16 to
+    90 when sextupoles were switched off (with the jump on)
+    [wei_ring_design/01_p001-028 p. 18]; PD2 has
+    $\alpha_1 = -8.46\times10^{-3}$ [protondriver2_2002/02_ch04_beam_dynamics p. 51].
+    Check $\gamma_t(\delta)$ over $\pm1$ % with the final sextupole
+    settings. Resonance treatment: `lattice_design_principles.md`.
+16. **Extraction kicker and septum.** The 2022 RCS places the extraction
+    kicker and septum in the dispersion-free straights between its
+    transition-free arcs, so dipole apertures need not be enlarged
+    [syphers_eldred_rcs_design p. 36]. Small $|\eta|$ at 8 GeV
+    ($-0.0058$ at $\gamma_t = 13.8$, $-0.0080$ at 18.26) means low synchrotron
+    frequency at extraction and slow bunch manipulation (J-PARC RCS: 400 Hz,
+    8 ms synchronization) [jparc_tdr/11_sec3.4-4_rf_system_tunnel_layout p. 593-595].
+    The present Booster (above transition at extraction, $\eta \approx +0.022$)
+    does a snap bunch rotation about 2 ms before extraction (650 kV, then
+    130 kV) for slip-stacking in the Recycler [eldred_shiltsev_sc p. 2-3].
+    Note (not in source): at fixed voltage the rotation time scales as
+    $|\eta|^{-1/2}$; going from $|\eta| = 0.022$ to 0.0058 makes it about
+    1.9 times longer. The receiving MI still crosses transition at
+    $\gamma_t = 21.6$ with its own jump [syphers_eldred_rcs_design p. 45].
+    Details: `extraction_and_downstream_requirements.md`.
 
 ## Open points and gaps in the references
 
@@ -1450,22 +1839,59 @@ Requirements from master_prompt.txt, with what this topic implies.
 - Momentum dependence of $\gamma_t$ is given only for PD2 (figure) and Chou
   (one number); no source gives a tolerance on $\alpha_1$ for a ring that does
   not cross transition.
-- No source gives a measured fractional loss at transition in the present
-  Booster at PIP-II intensity; PIP-II gives emittance growth from simulation
-  and says transition time and $\eta'$ cannot be measured to the needed
-  accuracy [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 75].
+- Measured transition loss in the present Booster exists only for the
+  0.4 GeV, 15 Hz configuration (< 0.5 % up to about $6\times10^{12}$, 7 % at
+  $7\times10^{12}$, settings optimized for $4.5\times10^{12}$ and not
+  retuned) [eldred_shiltsev_sc p. 4]. No source gives a measured transition
+  loss for the PIP-II configuration (0.8 GeV, 20 Hz); PIP-II gives emittance
+  growth from simulation and says transition time and $\eta'$ cannot be
+  measured to the needed accuracy
+  [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 75]. The 2019
+  paper does not measure longitudinal emittance growth at transition.
+- The 2022 Fermilab RCS gives $\alpha_c$ but no tunes, element strengths or
+  $\gamma_t(\delta)$ [syphers_eldred_rcs_design p. 35-37]; its
+  $\gamma_t/\nu_x$ ratio cannot be added to the table.
+- No source quantifies how much $\gamma_t$ moves with dipole-quad tracking
+  errors or saturation over a 20 Hz ramp (relevant to requirement 11).
 - Conflicts between sources:
   - Booster $\gamma_t$: 5.446 (SYNCH 5.445831) [booster_1973/01_p001-053 p. 11, p. 14],
     5.45 [booster_rookie_book/01_p001-046 p. 3], 5.47
     [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 78], 5.4783
-    [bar_rf_booster_tunnel p. 11]. The 1973 Booster source page also infers
+    [bar_rf_booster_tunnel p. 11], 5.478 [eldred_shiltsev_sc p. 2]. The 1973 Booster source page also infers
     from figure readings that transition at 15 to 16 ms corresponds to
     $\gamma$ of 4.5 to 4.9, lower than 5.446 [booster_1973/02_p054-097 p. 88,
     note on source page].
   - Transition time in the Booster cycle: about 15 ms of 33 ms (1973)
     [booster_1973/02_p054-097 p. 88] vs about 17 ms (rookie book)
-    [booster_rookie_book/01_p001-046 p. 29]; about 12 ms of 25 ms at 20 Hz
+    [booster_rookie_book/01_p001-046 p. 29] and 17 ms of 33.3 ms (2019)
+    [eldred_shiltsev_sc p. 2]; about 12 ms of 25 ms at 20 Hz
     [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65].
+  - Booster $\gamma_t$-jump hardware: the rookie book describes a Gamma-T
+    system of 12 pulsed quads that crosses 25 times faster
+    [booster_rookie_book/02_p047-086 p. 47]; the 2019 study says there is
+    "no dedicated $\gamma_t$-jump system" and that trim-quad, RF voltage and
+    frequency curves are tuned instead [eldred_shiltsev_sc p. 2]; PIP-II
+    proposes a Q-jump with the existing trim quads
+    [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 72-73]. The
+    sources do not say whether or when the Gamma-T system was removed.
+  - MI PIP-II jump: 8 triplets (24 quads), $+1$ to $-1$ in 0.5 ms, 16 to 17
+    times the ramp [protondriver2_2002/05_ch13-16_mi_dynamics_rf_gammat_jump p. 174;
+    pip2_cdr/03_sec2.4_3.2_3.3_recycler_mi_booster_systems p. 86], against
+    "4 sets of pulsed triplets", "almost 10 times faster" and a plotted
+    profile 21.6, 22.2, 21.1, 21.6 [syphers_eldred_rcs_design p. 45, p. 47];
+    the PIP-II CDR figure shows 21.6, 22.6, 20.65, 21.6 over 10.5 ms.
+  - Peak bunching factor (peak over average) at Booster transition: about
+    15 measured at 15 Hz, 0.4 GeV (intensity of the plot not stated; the
+    tune-shift calculation at $4.6\times10^{12}$ uses this $B_f(t)$)
+    [eldred_shiltsev_sc p. 7, p. 9] against about 21 simulated for PIP-II (20 Hz,
+    0.8 GeV, $6.79\times10^{12}$)
+    [pip2_cdr/02_sec2.2-2.3_transport_booster_modifications p. 65]; different
+    cycles, intensities and RF programs, so not a direct conflict.
+  - 2022 Fermilab RCS: printed $\alpha_c = 3.0\times10^{-3}$ needs a
+    bend-weighted dispersion of 0.27 m in the dipoles, while the dispersion
+    read from its Fig. 16 suggests about 0.41 m ($\alpha_c \approx
+    4.5\times10^{-3}$) (my arithmetic, figure reading approximate)
+    [syphers_eldred_rcs_design p. 36-37].
   - PD2 $\gamma_t$ 13.82 [protondriver2_2002/02_ch04_beam_dynamics p. 48] vs
     $\alpha_0 = 5.251\times10^{-3}$, which gives 13.80
     [protondriver2_2002/02_ch04_beam_dynamics p. 51], vs 13.758 and

@@ -17,15 +17,34 @@ The full task is in `master_prompt.txt`. In short, the ring must:
 5. Accelerate protons from 0.8 GeV to 8 GeV kinetic energy.
 6. Not cross transition energy.
 7. Have enough straight-section length for RF to ramp at 20 Hz or faster.
-8. Have at least one straight section of 8 m or more for injection.
+8. Have at least one injection straight of 8 m or more, magnet edge to magnet edge
+   (a validated injection chicane design may override this, see 14).
 9. Fit in the 10 ft wide tunnel, with aisle space left to move components in and out.
 10. All else being equal, keep the peak beta functions low.
+
+Further design objectives:
+
+11. Show the magnets are realistic: 2D cross sections and an FEA of field
+    quality through the ramp.
+12. Provide a 2D plan view and a 3D mockup of the main magnets in the tunnel,
+    with the assumed component spacing.
+13. Inject 8e12 protons at 0.8 GeV with a reasonable space-charge tune spread
+    and aperture, deliver no worse emittance to the Recycler than the PIP-II era
+    Booster, and show by single-particle tracking that the operable tune space
+    fits.
+14. Have Dx' = 0 at the injection foil, a 4-bump injection chicane within the
+    H- Lorentz stripping limit, realistic painting magnets, and a match of the
+    PIP-II BTL to the ring.
+15. Use realistic sextupoles that bring chromaticity to zero without exciting
+    unacceptable third-order resonances.
+16. Provide a realistic extraction kicker and septum scenario whose optics
+    avoid high-field losses.
 
 ## What is in the repository
 
 | Path | Contents |
 |---|---|
-| `master_prompt.txt` | The design goal and the 10 requirements. |
+| `master_prompt.txt` | The design goal, the 10 requirements and the 6 further design objectives. |
 | `CLAUDE.md`, `AGENTS.md` | Instructions for the agent (the two files are the same). |
 | `references/` | About 2,500 pages of source documents: Booster design reports, the Main Injector Technical Design Handbook, PIP-II and Proton Driver studies, the J-PARC TDR, papers on rapid-cycling synchrotrons and transition-free lattices, and the MAD-X manuals. |
 | `references_llm_wiki/` | A wiki the agent built from `references/`, so it can work without rereading the PDFs. |
@@ -34,15 +53,15 @@ The full task is in `master_prompt.txt`. In short, the ring must:
 | `booster_replacement.madx`, `booster_replacement_seq.madx` | The first candidate lattice: the script that builds and matches it, and the saved matched sequence. |
 | `booster_replacement.tfs`, `.survey`, `.log` | Its Twiss table, survey and MAD-X output. |
 | `verify_replacement.madx`, `.log` | An independent check that reloads the saved sequence in a fresh MAD-X session. |
-| `RESULTS.md` | The candidate lattice checked against the 10 requirements. |
+| `RESULTS.md` | The candidate lattice checked against requirements 1 to 10. |
 | `.claude/skills/wiki-ingest/` | The skill that adds a new reference to the wiki. |
 
 ### The reference wiki
 
 - `requirements_checklist.md`: start here. It gives the ring's kinematics
   (Bρ from 4.88 to 29.65 T·m), what the references say about each
-  requirement, where the requirements conflict, and the decisions left to
-  the project owner.
+  of the 16 requirements, where the requirements conflict, the project
+  owner's decisions, and the decisions still open.
 - About 20 topic pages, one per concept: lattice design, transition-free
   lattices, the tunnel footprint, RF, injection, magnets, space charge and
   others. `index.md` lists them.
@@ -54,17 +73,25 @@ The full task is in `master_prompt.txt`. In short, the ring must:
 
 - **Reference library:** collected and fully added to the wiki, including the
   Main Injector Technical Design Handbook and the MAD-X User's Guide and
-  Primer (December 2026).
+  Primer (December 2026). Five more added on 2026-12-10: H- stripping
+  (Carneiro), Booster intensity effects (Eldred et al.), PIP-II Booster
+  injection and painting (Johnson), Booster extraction apertures (Kapin), and
+  the Fermilab upgrade-path RCS (Ainsworth et al., file
+  `Syphers_Eldred_RCS_Design.pdf`).
+- **Owner decisions (2026-12-10):** the emittance target for requirement 13 is
+  16 mm mrad (95%, normalized, the PIP-II design value); the injection chicane
+  design sets the lower bound on the injection straight length.
 - **First candidate lattice:** built and run in MAD-X 5.09.01. `RESULTS.md`
-  has the full requirement check. In short:
+  has the check against requirements 1 to 10; 11 to 16 have not been
+  addressed yet. In short:
   - Separated-function ring of 24 periods of 19.758 m, with 48 dipoles and
     4 quadrupoles per period.
   - Dipoles at 1.21 T at 8 GeV (limit 1.4 T); γₜ = 12.0, so the beam never
     crosses transition (γ goes from 1.85 to 9.53).
   - Peak beta 22.1 m (x) and 21.5 m (y), against 33.7 m in the present
     Booster. Tunes 10.43 and 9.40, chromaticity corrected to zero.
-  - An 8.21 m injection straight in period 1, and slots for 24 Booster-type
-    RF cavities (1.32 MV, against about 0.74 MV needed at 20 Hz).
+  - An 8.21 m injection straight (magnet edge to magnet edge) in period 1,
+    and slots for 24 Booster-type RF cavities (1.32 MV, against about 0.74 MV needed at 20 Hz).
   - Stable for momentum offsets of ±0.3 %, and the survey closes on 474.200 m.
 - **Open items** (from `RESULTS.md`, and against the wiki's rules):
   - The dipole-to-quadrupole gap is 0.57 m, below the 0.85 m minimum the wiki

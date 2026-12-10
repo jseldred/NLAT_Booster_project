@@ -59,3 +59,8 @@
 - 2026-12-08 | `Main_Injector_1994.pdf` p. 403-430 -> `sources/main_injector_1994/10_ch3.9_utilities_abort.md`
 - 2026-12-08 | `Main_Injector_1994.pdf` p. 445-481, 546-623 -> `sources/main_injector_1994/11_ch4_civil_enclosure_drawings.md`
 - 2026-12-08 | `Main_Injector_1994.pdf` p. 506-545 -> `sources/main_injector_1994/12_appendix_lattice_files.md`
+- 2026-12-10 | `Carneiro_Stripping.pdf` p. 18 -> `sources/carneiro_stripping.md`
+- 2026-12-10 | `Eldred_Shiltsev_SC.pdf` p. 13 -> `sources/eldred_shiltsev_sc.md`
+- 2026-12-10 | `Johnson_PIP2_Injection.pptx` p. 28 (slides, rendered with LibreOffice) -> `sources/johnson_pip2_injection.md`
+- 2026-12-10 | `Kapin_Extraction.pdf` p. 26 (slides) -> `sources/kapin_extraction.md`
+- 2026-12-10 | `Syphers_Eldred_RCS_Design.pdf` p. 54 -> `sources/syphers_eldred_rcs_design.md`

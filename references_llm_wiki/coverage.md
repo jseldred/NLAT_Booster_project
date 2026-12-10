@@ -107,6 +107,7 @@ All numbers and tables were kept unless stated; the prose was compressed.
 | `PIP2_CDR.pdf` | 9-44 | 2.1 800 MeV linac | `pip2_cdr/01_...` | cavity and cryomodule prose; tables and the delivered beam are complete |
 | `PIP2_CDR.pdf` | 81-91 | 2.4 Recycler and Main Injector | `pip2_cdr/03_...` | prose |
 | `ProtonDriver2_2002.pdf` | 109-122, 134-141 | Ch. 8 linac, Ch. 9 transport lines, Ch. 11 ES&H | `protondriver2_2002/04_...` | prose |
+| `Syphers_Eldred_RCS_Design.pdf` | 4-31, 41-51 | I Motivation (science), II upgrade path, III PIP-II linac, V Main Injector operations | `syphers_eldred_rcs_design.md` | prose; tables and numbers kept. Sec. IV (RCS, p. 32-40) is complete |
 | `MADX_Users_Guide.pdf` | 83-85, 89-94, 96-100, 103 | 11.9, 11.10, 11.14-11.18, 11.22, 11.23, 11.30: solenoid, elliptic nonlinear lens, travelling-wave cavity, RF multipole, crab cavity, AC dipole, electrostatic separator, beam-beam, wire, SixTrack marker | `madx_users_guide/03_...` | syntax and attributes only; no examples, figures or the elliptic-lens equations |
 | `ProtonDriver2_2002.pdf` | 197-226 | Ch. 19-21 Main Injector radiation, technical systems, beamlines | `protondriver2_2002/06_...` | prose |
 | `Main_Injector_1994.pdf` | 445-481 | Ch. 4 civil construction | `main_injector_1994/11_...` | complete for enclosure cross-sections, aisle, alcoves, hatches, shielding, the 8 GeV line connection to the Booster enclosure; site work, utilities, permits and building architecture summarized |
@@ -128,6 +129,12 @@ All numbers and tables were kept unless stated; the prose was compressed.
   drawings (abort, Figs. 3.9-14, -17, -18; 8 GeV line layout, Fig. 3.2-14
   sheets 2-9) are illegible. The handbook mixes revisions (Aug 1994, Nov 1995,
   Dec 1996, Feb 1997); the 8 GeV line pages differ between revisions.
+- `Kapin_Extraction.pdf` p. 11: small s-position labels are blurred (the
+  downstream end of DMAGU03 reads 48.40, possibly 46.40). p. 26: most
+  dimensions on the assembly drawing have no units or stated meaning.
+- `Johnson_PIP2_Injection.pptx` slide 9: the picture is cropped on the slide;
+  the hidden part was read and is marked as cropped out. The deck has no
+  ORBUMP field values.
 - Each page under `sources/` lists its own unreadable items under `## Caveats`.
 
 ## Figures
