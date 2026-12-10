@@ -43,3 +43,13 @@ Working point (matched): Qx = 10.43, Qy = 9.40, chromaticity (0, 0). Natural chr
 - **Working point:** (10.43, 9.40) was chosen to stay ≥ 0.14 from normal 2nd/3rd-order resonance lines; it sits near the Qx − Qy = 1 coupling line (correctable with skew quadrupoles). No dynamic-aperture or space-charge study was done.
 - **Injection/extraction hardware, collimation, 2nd-harmonic RF** are not laid out; free slots exist for them.
 - The RF cavity is only a placeholder element (volt = 0.055 MV, h = 84).
+
+## Magnet design and feasibility review
+
+`MAGNET_SPEC.md` answers `magnet_for_pratical.txt`: magnet specifications (materials, dimensions), supply, cost, utilities and a simulated feasibility review. Scripts and outputs are in `magnet_design/`.
+
+- Dipole: 48 × 3.2 m, 1.213 T, gap 60 mm, 677 × 351 mm, ≈ 4.4 t; quadrupole: 96 × 0.6 m, r = 45 mm, ≤ 18.4 T/m, ≈ 0.67 t; 92 sextupole + corrector packages (0.6 mrad).
+- Resonant 20 Hz power system: 4.0 MW mains with solid-copper dipole coils, 2.3 MW with stranded conductor; LCW 34 / 17 L/s.
+- Cost (assumed prices): about 32 MUSD base (16–73) solid, 40 MUSD (21–89) stranded.
+- Main feasibility driver: dipole–quadrupole tracking needs a timing match of 1–2 mrad (8–16 µs). Tune sensitivity is 11.7 per unit of ΔG/G.
+- Prices, lead times and supply notes are assumptions; no price data was available.

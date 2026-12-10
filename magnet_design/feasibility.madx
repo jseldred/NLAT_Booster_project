@@ -1,0 +1,66 @@
+! Feasibility simulations for the magnet specification (MAD-X 5.09.01)
+!   S1  tune response to field-tracking errors (all quads / F-type only / D-type only)
+!   S2  chromaticity impact of a dipole sextupole error (eddy currents, saturation)
+!   S3  reference orbit response of one quad displacement (validates the node COD model)
+option, -echo, -info, -warn;
+beam, particle=proton, energy=pmass+8.0;
+call, file="../booster_replacement_seq.madx";
+use, sequence=RING;
+twiss, table=t0;
+q1_0 = table(summ,q1); q2_0 = table(summ,q2); dq1_0 = table(summ,dq1); dq2_0 = table(summ,dq2);
+printf, text="[S0] nominal Qx=%9.5f Qy=%9.5f  dQx=%8.4f dQy=%8.4f  gamma_t=%7.3f", value={q1_0,q2_0,dq1_0,dq2_0,table(summ,gammatr)};
+
+! keep originals
+kfb_0=kfb; kd_0=kd; kqa_0=kqa; kqs0_0=kqs0; kqb_0=kqb; kfb1_0=kfb1; kqi1_0=kqi1; kqsi_0=kqsi; kqi2_0=kqi2; kfb2_0=kfb2; kqc_0=kqc; kqs3_0=kqs3; kqe_0=kqe;
+
+setF(e): macro = { kfb=kfb_0*(1+e); kfb1=kfb1_0*(1+e); kfb2=kfb2_0*(1+e); kqs0=kqs0_0*(1+e); kqsi=kqsi_0*(1+e); kqs3=kqs3_0*(1+e); };
+setD(e): macro = { kd=kd_0*(1+e); kqa=kqa_0*(1+e); kqb=kqb_0*(1+e); kqi1=kqi1_0*(1+e); kqi2=kqi2_0*(1+e); kqc=kqc_0*(1+e); kqe=kqe_0*(1+e); };
+
+! ---- S1
+eps = -0.05;
+while (eps < 0.0501) {
+  exec, setF(eps); exec, setD(eps);
+  twiss;
+  printf, text="[S1-all] dG/G=%7.4f  Qx=%9.5f Qy=%9.5f  dQx=%8.5f dQy=%8.5f  betmax=%7.3f %7.3f", value={eps,table(summ,q1),table(summ,q2),table(summ,q1)-q1_0,table(summ,q2)-q2_0,table(summ,betxmax),table(summ,betymax)};
+  eps = eps + 0.005;
+}
+exec, setD(0);
+eps = -0.02;
+while (eps < 0.0201) {
+  exec, setF(eps); exec, setD(0);
+  twiss;
+  printf, text="[S1-F  ] dG/G=%7.4f  dQx=%8.5f dQy=%8.5f  betmax=%7.3f %7.3f", value={eps,table(summ,q1)-q1_0,table(summ,q2)-q2_0,table(summ,betxmax),table(summ,betymax)};
+  eps = eps + 0.01;
+}
+exec, setF(0);
+eps = -0.02;
+while (eps < 0.0201) {
+  exec, setD(eps); exec, setF(0);
+  twiss;
+  printf, text="[S1-D  ] dG/G=%7.4f  dQx=%8.5f dQy=%8.5f  betmax=%7.3f %7.3f", value={eps,table(summ,q1)-q1_0,table(summ,q2)-q2_0,table(summ,betxmax),table(summ,betymax)};
+  eps = eps + 0.01;
+}
+exec, setD(0); exec, setF(0);
+
+! ---- S2: dipole sextupole error b3 (relative to the main field, at r = 25 mm), systematic
+b3 = -5e-4;
+while (b3 < 5.1e-4) {
+  select, flag=error, clear;
+  select, flag=error, class=sbend;
+  eoption, add=false;
+  efcomp, radius=0.025, order=0, dknr={0,0,b3,0,0,0};
+  twiss;
+  printf, text="[S2] b3(25mm)=%9.6f  dQx=%9.4f dQy=%9.4f   (nominal %8.4f %8.4f)  d(dQx)=%8.4f d(dQy)=%8.4f", value={b3,table(summ,dq1),table(summ,dq2),dq1_0,dq2_0,table(summ,dq1)-dq1_0,table(summ,dq2)-dq2_0};
+  b3 = b3 + 2.5e-4;
+}
+select, flag=error, clear;
+eoption, add=false;
+
+! ---- S3: reference orbit response, one QD displaced by 1 mm (horizontal) and 1 mm (vertical)
+select, flag=error, clear;
+select, flag=error, range=QD[10];
+ealign, dx=0.001, dy=0.001;
+twiss, table=t3;
+printf, text="[S3] 1 mm QD[10] shift: xco_max=%10.6f m  yco_max=%10.6f m  xco_rms=%10.6f yco_rms=%10.6f", value={table(summ,xcomax),table(summ,ycomax),table(summ,xcorms),table(summ,ycorms)};
+select, flag=error, clear;
+stop;
