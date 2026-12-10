@@ -54,6 +54,7 @@ Further design objectives:
 | `booster_replacement.tfs`, `.survey`, `.log` | Its Twiss table, survey and MAD-X output. |
 | `verify_replacement.madx`, `.log` | An independent check that reloads the saved sequence in a fresh MAD-X session. |
 | `RESULTS.md` | The candidate lattice checked against requirements 1 to 10. |
+| `MAGNET_SPEC.md` | Magnet specifications, material supply, cost, utilities and feasibility review (scripts in `magnet_design/`). |
 | `.claude/skills/wiki-ingest/` | The skill that adds a new reference to the wiki. |
 
 ### The reference wiki
@@ -93,6 +94,10 @@ Further design objectives:
   - An 8.21 m injection straight (magnet edge to magnet edge) in period 1,
     and slots for 24 Booster-type RF cavities (1.32 MV, against about 0.74 MV needed at 20 Hz).
   - Stable for momentum offsets of ±0.3 %, and the survey closes on 474.200 m.
+- **Magnet design:** `MAGNET_SPEC.md` gives magnet specifications, supply,
+  cost (assumed prices), utilities and a simulated feasibility review.
+  Mains power is 4.0 MW (solid copper) or 2.3 MW (stranded); base cost about
+  32 / 40 MUSD; the main risk is dipole-quadrupole tracking at 20 Hz.
 - **Open items** (from `RESULTS.md`, and against the wiki's rules):
   - The dipole-to-quadrupole gap is 0.57 m, below the 0.85 m minimum the wiki
     gives for a bare quadrupole-to-dipole gap (requirement 4).

@@ -1,0 +1,5 @@
+1) the design should provides specs of magnets including materials, deimensions of the design.
+2) the design should consider the realistic supply of the materials.
+3) the design should consider the cost.
+4) the design should consdier utilities. 
+5) simulate to provide the feasibility review of the design.
