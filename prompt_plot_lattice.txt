@@ -1,0 +1,115 @@
+Write a Python script called plot_lattice.py that visualizes the Fermilab Booster replacement ring lattice.
+Save the output as booster_replacement_lattice.png (dpi=150).
+
+## Input files (in the same directory as the script)
+
+1. booster_replacement.survey  — MAD-X survey output: global (X, Z) coordinates
+   of each element's exit face, in the horizontal plane (Y=0 everywhere).
+   Key columns: NAME, KEYWORD, S, L, ANGLE, X, Y, Z, THETA.
+
+2. booster_replacement.tfs     — MAD-X Twiss output: optical functions around the ring.
+   Key columns: NAME, KEYWORD, S, L, BETX, BETY, DX, MUX, MUY, K1L, K2L.
+
+Both files are in MAD-X TFS format:
+  - Lines starting with @ are scalar header parameters (ignored here).
+  - The line starting with * lists column names.
+  - The line starting with $ lists column format codes (ignored).
+  - Remaining lines are data rows, with string values double-quoted.
+
+## Parser
+
+Write a single function parse_tfs(fname) that:
+  - Reads the * line to get column names.
+  - Reads subsequent data rows using re.findall(r'"[^"]*"|\S+', line) to tokenize.
+  - Strips double-quotes from each token.
+  - Returns a dict mapping column name → list of string values.
+
+## Ring geometry (survey data)
+
+Prepend the origin (X=0, Z=0, KEYWORD='MARKER', NAME='START') to the arrays so
+consecutive (z[i-1], x[i-1]) → (z[i], x[i]) segments draw each element.
+
+KEYWORD values present: SBEND, QUADRUPOLE, SEXTUPOLE, RFCAVITY, DRIFT, MARKER.
+
+## Figure layout
+
+Use matplotlib gridspec: figsize=(19, 10), two columns (width_ratios=[1.05, 1]),
+two rows (hspace=0.42, wspace=0.32).
+
+  ax_fp = gs[:, 0]   — floor plan spanning the full left column
+  ax_b  = gs[0, 1]   — beta functions (top right)
+  ax_d  = gs[1, 1]   — horizontal dispersion (bottom right)
+
+## Floor plan (ax_fp)
+
+Draw line segments from (z[i-1], x[i-1]) to (z[i], x[i]) coloured by element type.
+Skip MARKER rows entirely (color = None).
+
+Colour and linewidth map:
+  SBEND      → '#1565C0', lw=4.5
+  QUADRUPOLE → '#C62828', lw=4.5
+  SEXTUPOLE  → '#E65100', lw=3
+  RFCAVITY   → '#6A1B9A', lw=3
+  DRIFT      → '#BDBDBD', lw=1.5
+
+Use solid_capstyle='round', solid_joinstyle='round'.
+
+Special markers:
+  - Scatter a green star (marker='*', s=200, color='#00C853', edgecolors='k',
+    linewidths=0.6, zorder=6) at the (Z, X) position of the element named 'MINJ'.
+  - Scatter small dark-grey circles (marker='o', s=20, color='#424242', alpha=0.5,
+    zorder=5) at all elements named 'MFB' (period boundary markers).
+
+ax_fp settings:
+  set_aspect('equal'), xlabel='Z [m]', ylabel='X [m]',
+  title='Ring Floor Plan (top view, 24 periods)', grid(alpha=0.22, linewidth=0.5).
+
+Legend (lower right, fontsize=9, framealpha=0.85):
+  Patch entries for SBEND/QUADRUPOLE/SEXTUPOLE/RFCAVITY/DRIFT,
+  plus a Line2D star entry for the injection point.
+
+## Optics plots
+
+Extract from optics TFS: s_arr, betx, bety, dx (all float arrays), kw_o (KEYWORD
+strings uppercased), l_o (L floats).
+
+Magnet band helper: after each optics axes is plotted, call a function that draws
+coloured filled strips along the bottom of the axes showing element positions.
+Implementation:
+  - Get current ylim; compute y0 = ylim[0], y1 = ylim[0] + frac*(ylim[1]-ylim[0]).
+  - For each element: s_entry = s_exit - L; use fill_betweenx([y0, y1], s_entry, s_exit)
+    with the element colour and alpha (SBEND=0.35, QUADRUPOLE=0.45, SEXTUPOLE=0.35,
+    RFCAVITY=0.35). Skip DRIFT and MARKER.
+  - Use ymax_frac=0.045 for ax_b, ymax_frac=0.07 for ax_d.
+
+Beta functions (ax_b):
+  Plot betx in '#1565C0' and bety in '#C62828', linewidth=1.5.
+  ylabel=r'$\beta$ [m]', xlabel='s [m]',
+  title=r'Beta Functions  ($Q_x$=10.43, $Q_y$=9.40)',
+  legend (upper right), grid(alpha=0.25, linewidth=0.5), xlim=(0, s_arr[-1]).
+  Then call magnet_band.
+
+Dispersion (ax_d):
+  Plot dx in '#2E7D32', linewidth=1.5.
+  axhline at y=0 (color='k', lw=0.6, linestyle='--', alpha=0.5).
+  ylabel=r'$D_x$ [m]', xlabel='s [m]',
+  title=r'Horizontal Dispersion  ($D_{x,\max}$=2.02 m)',
+  grid(alpha=0.25, linewidth=0.5), xlim=(0, s_arr[-1]).
+  Then call magnet_band.
+
+## Overall title
+
+fig.suptitle(
+    'Fermilab Booster Replacement Ring — 474.2 m, 24 periods, 0.8 → 8 GeV protons',
+    fontsize=13, fontweight='bold', y=1.005
+)
+
+## Saving and running
+
+Use matplotlib.use('Agg') before importing pyplot (non-interactive backend).
+Call plt.savefig('booster_replacement_lattice.png', dpi=150, bbox_inches='tight').
+Print "Saved: booster_replacement_lattice.png" after saving.
+
+Run with the conda env that has numpy and matplotlib, e.g.:
+  /Users/rshara01/miniforge3/envs/bo_xopt/bin/python plot_lattice.py
+(from inside the NLAT_Booster_project directory)
