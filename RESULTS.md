@@ -46,10 +46,12 @@ Working point (matched): Qx = 10.43, Qy = 9.40, chromaticity (0, 0). Natural chr
 
 ## Magnet design and feasibility review
 
-`MAGNET_SPEC.md` answers `magnet_for_pratical.txt`: magnet specifications (materials, dimensions), supply, cost, utilities and a simulated feasibility review. Scripts and outputs are in `magnet_design/`.
+`MAGNET_SPEC.md` answers `magnet_for_pratical.txt` and master-prompt items 11 and 12 for the magnets: specifications (materials, dimensions), supply, cost, utilities, a 2D FEA of the dipole and quadrupole cross-sections through the ramp, drawings of the fit in the tunnel, and a feasibility review. Scripts, outputs and the SVG drawings are in `magnet_design/`.
 
-- Dipole: 48 × 3.2 m, 1.213 T, gap 60 mm, 677 × 351 mm, ≈ 4.4 t; quadrupole: 96 × 0.6 m, r = 45 mm, ≤ 18.4 T/m, ≈ 0.67 t; 92 sextupole + corrector packages (0.6 mrad).
-- Resonant 20 Hz power system: 4.0 MW mains with solid-copper dipole coils, 2.3 MW with stranded conductor; LCW 34 / 17 L/s.
-- Cost (assumed prices): about 32 MUSD base (16–73) solid, 40 MUSD (21–89) stranded.
-- Main feasibility driver: dipole–quadrupole tracking needs a timing match of 1–2 mrad (8–16 µs). Tune sensitivity is 11.7 per unit of ΔG/G.
-- Prices, lead times and supply notes are assumptions; no price data was available.
+- Dipole: 48 × 3.2 m, 1.213 T, gap 60 mm, 724 × 398 mm, 5.6 t. The 2D FEA raised the return legs from 82 to 105 mm (leakage flux) and gives a field error of ≤ 1.7 × 10⁻⁴ over ±33 mm through the ramp with a 1 mm pole-edge protrusion.
+- Quadrupole: 94 standard (15.5 T/m rating, 76 mm pole, 444 mm square, 0.56 t) and 2 strong injection quadrupoles (18.4 T/m, 482 mm); 92 sextupole + corrector packages (0.6 mrad).
+- Resonant 20 Hz power system: 4.1 MW mains with solid-copper dipole coils, 2.8 MW with stranded conductor; LCW 35 / 27 L/s.
+- Cost (assumed prices): about 33 MUSD base (17–76) solid, 38 MUSD (20–85) stranded.
+- Tunnel: 1.92 m aisle beside the dipole; 400 mm left on the inner wall for water, bus and cable trays.
+- Main feasibility drivers: dipole–quadrupole timing match of 1–2 mrad (8–16 µs), a trim for quadrupole saturation of about 1 %, and tune sensitivity of 11.7 per unit of ΔG/G.
+- Prices, lead times and supply notes are assumptions; the 2D solver has no hysteresis or 3D ends. Objectives 13–16 of the master prompt are not covered.

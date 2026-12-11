@@ -1,15 +1,15 @@
-[dipole] Vac=132 V Vdc=329 V  |Zres|=0.1279 ohm (X=0.0013)  Q_eff=20.9
+[dipole] Vac=132 V Vdc=329 V  |Zres|=0.1278 ohm (X=0.0013)  Q_eff=20.9
    i_magnet target 407..2474 A ; simulated 407..2474 A ; choke 924..1957 A ; cap voltage pk 2953 V
    detuning (same drive): -2% -> Iac x0.834 (phase -559 mrad); -1% -> Iac x0.949 (phase -297 mrad); -0.5% -> Iac x0.985 (phase -146 mrad); 0% -> Iac x1.000 (phase 10 mrad); 0.5% -> Iac x0.990 (phase 164 mrad); 1% -> Iac x0.960 (phase 310 mrad); 2% -> Iac x0.860 (phase 560 mrad)
-[QF] Vac=27 V Vdc=87 V  |Zres|=0.0938 ohm (X=0.0016)  Q_eff=35.4
-   i_magnet target 113..688 A ; simulated 113..687 A ; choke 257..544 A ; cap voltage pk 1018 V
-   detuning (same drive): -2% -> Iac x0.672 (phase -809 mrad); -1% -> Iac x0.877 (phase -475 mrad); -0.5% -> Iac x0.964 (phase -244 mrad); 0% -> Iac x1.000 (phase 17 mrad); 0.5% -> Iac x0.969 (phase 274 mrad); 1% -> Iac x0.889 (phase 500 mrad); 2% -> Iac x0.700 (phase 821 mrad)
+[QF] Vac=28 V Vdc=86 V  |Zres|=0.0922 ohm (X=0.0014)  Q_eff=31.6
+   i_magnet target 121..734 A ; simulated 121..734 A ; choke 274..581 A ; cap voltage pk 954 V
+   detuning (same drive): -2% -> Iac x0.712 (phase -753 mrad); -1% -> Iac x0.898 (phase -431 mrad); -0.5% -> Iac x0.971 (phase -219 mrad); 0% -> Iac x1.000 (phase 15 mrad); 0.5% -> Iac x0.976 (phase 246 mrad); 1% -> Iac x0.910 (phase 453 mrad); 2% -> Iac x0.740 (phase 762 mrad)
 Drive voltage needed (phase and amplitude regulated) when capacitor drifts:
    dC=0.0%: dipole x1.000  quad x1.000
-   dC=0.5%: dipole x1.010  quad x1.032
-   dC=1.0%: dipole x1.042  quad x1.124
-   dC=2.0%: dipole x1.163  quad x1.429
-   dC=-1.0%: dipole x1.054  quad x1.140
+   dC=0.5%: dipole x1.010  quad x1.025
+   dC=1.0%: dipole x1.042  quad x1.099
+   dC=2.0%: dipole x1.163  quad x1.351
+   dC=-1.0%: dipole x1.054  quad x1.114
 Dipole-quad field tracking error vs timing error of the quad current (worst case, at injection end of ramp):
    0.5 mrad = 4 us: max |dG/G| = 0.051 % (at 25 % of ramp)
    1.0 mrad = 8 us: max |dG/G| = 0.103 % (at 25 % of ramp)

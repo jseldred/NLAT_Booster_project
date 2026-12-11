@@ -24,7 +24,7 @@ export const ASSUME = {
   pipe_wall: 0.45e-3, pipe_rho: 1.25e-6, // Inconel 718 (Eldred-Valishev: 0.45 mm wall, 125 uOhm cm)
   pipe_clear: 3e-3,            // pipe outer to pole clearance
   rho_cu20: 1.724e-8, alpha_cu: 0.00393, T_coil: 50, // coil mean temperature (C)
-  fill_gap_leak: 1.05,         // flux leakage factor in dipole yoke
+  fill_gap_leak: 1.35,         // yoke flux / gap flux; FEA (fea_dipole.mjs): 1.05 left the legs at 1.9 T and B0 at 1.17 T at design NI; 1.35 gives legs ~1.5 T
   stack: 0.98,                 // lamination stacking factor (existing Booster 98.5 %)
   steel_density: 7650,         // kg/m3 (M19)
   cu_density: 8960,
@@ -179,34 +179,21 @@ const quads = {
   qsi: { k: K.kqsi, n: 1 }, qi2: { k: K.kqi2, n: 1 }, hqfb2: { k: K.kfb2, n: 1 }, qc: { k: K.kqc, n: 1 }, qs3: { k: K.kqs3, n: 1 }, qe: { k: K.kqe, n: 1 },
 };
 for (const q of Object.values(quads)) q.G = Gof(q.k);
-const Gmax = Math.max(...Object.values(quads).map(q => q.G));
+const SPECIAL = ['qi1', 'qsi'];                                           // injection doublet: 17.9 and 18.4 T/m, separate (larger) magnet design
+const Gmax = Math.ceil(Math.max(...Object.entries(quads).filter(([n]) => !SPECIAL.includes(n)).map(([, q]) => q.G)) * 2) / 2;   // rating of the standard quad (15.5 T/m)
+const Gspecial = Math.max(...SPECIAL.map(n => quads[n].G));
+// Cross-section from the 2D FEA (fea_quad.mjs): pole width 76 mm, 4 x 4 coil of 13 mm conductor, 40 mm yoke, D_out 444 mm,
+// NI/pole 13.6-13.9 kAt at 15.5 T/m (FEA) -> 14.0 kAt used; special: pole width 84 mm, yoke 55 mm, D_out 482 mm, 18.3 kAt at 18.4 T/m
+const QFEA = { pole_width: 0.076, coil_w: 0.070, coil_h: 0.070, N: 16, a: 0.013, hole: 0.005, D_out: 0.444, iron_area: 0.1048, NI_rated: 14.0e3, G_rated: 15.5,
+               sp: { D_out: 0.482, iron_area: 0.1393, NI_rated: 18.3e3, G_rated: 18.4 } };
 const Lq = 0.6, rq = A.quad_r;
 function quadDesign() {
-  const NI_pole = Gmax * rq ** 2 / (2 * MU0) * 1.05;       // +5 % iron / ends
+  const NI_pole = QFEA.NI_rated * Gmax / QFEA.G_rated;       // FEA-calibrated (includes leakage and iron saturation)
   const Gmin_inj = Gmax * R.beam.brho_inj / R.beam.brho_ext;
-  // choose N turns per pole so that Ipk ~ 900-1100 A
-  let best = null;
-  for (let N = 8; N <= 24; N++) {
-    const Ipk = NI_pole / N;
-    const Acu_needed = Ipk / A.J_pk_max;
-    const hole = 0.005;
-    const a = Math.sqrt(Acu_needed + Math.PI * hole ** 2 / 4);
-    const pitch = a + 3e-3;
-    if (Math.abs(Ipk - 1000) < (best ? Math.abs(best.Ipk - 1000) : 1e9)) best = { N, Ipk, a, hole, Acu: a * a - Math.PI * hole ** 2 / 4, pitch };
-  }
-  const { N, Ipk, a, hole, Acu, pitch } = best;
-  // coil: N turns arranged in 2 layers; each pole coil
-  const coil_w = Math.ceil(N / 2) * pitch + 6e-3, coil_h = 2 * pitch + 6e-3;
-  // geometry (octagonal lamination): bore radius rq; pole length ~ coil height + 15 mm ; yoke thickness
-  const pole_len = coil_w + 0.012;
-  const r_pole_root = rq + pole_len;
-  const pole_width = 0.5 * 2 * Math.PI * rq / 4 * 1.0;        // ~ half the arc per pole at tip
-  const flux_pole = (Gmax * rq) * pole_width * 0.9;            // approx pole flux per metre
-  const t_yoke = flux_pole / 2 / 1.5 + 0.01;
-  const half_outer = r_pole_root + t_yoke + 0.01;
-  const D_out = 2 * half_outer;
-  const area_core = (D_out ** 2) * 0.8284 - Math.PI * rq ** 2 - 4 * (coil_w * coil_h * 1.0) * 0.9; // octagon area ~0.8284 d^2 minus bore minus 4 coil windows (approx)
+  const { N, a, hole, coil_w, coil_h, pole_width, D_out } = QFEA;
+  const Ipk = NI_pole / N, Acu = a * a - Math.PI * hole ** 2 / 4, pitch = 16e-3;
   const Lcore = Lq - 0.06;
+  const area_core = QFEA.iron_area;
   const mass_core = area_core * Lcore * A.stack * A.steel_density;
   // electrical (per magnet)
   const l_turn = 2 * (Lcore + 2 * 0.06) + 2 * (pole_width + 0.5 * coil_h) + 0.0;
@@ -228,7 +215,8 @@ function quadDesign() {
 R.quad = { ...quadDesign(), r: rq, L_eff: Lq, G_max: Gmax, count: 96 };
 R.quads = quads;
 // scale per-quad power with (G/Gmax)^2 for DC/AC resistive parts
-R.quad.avg_scale = (() => { let s = 0, n = 0; for (const q of Object.values(quads)) { s += q.n * (q.G / Gmax) ** 2; n += q.n; } return s / n; })();
+R.quad.avg_scale = (() => { let s = 0, n = 0; for (const [nm, q] of Object.entries(quads)) { const sc = SPECIAL.includes(nm) ? (QFEA.sp.NI_rated / QFEA.NI_rated) ** 2 * (q.G / QFEA.sp.G_rated) ** 2 : (q.G / Gmax) ** 2; s += q.n * sc; n += q.n; } return s / n; })();
+R.quad_special = { n: SPECIAL.length, G_max: Gspecial, ...QFEA.sp, note: 'same 4x4 coil, 16 turns; Ipk = ' + (QFEA.sp.NI_rated / QFEA.N).toFixed(0) + ' A' };
 
 // ------------------------------------------------------------------ sextupole/corrector package (0.3 m)
 const sext = {

@@ -95,9 +95,11 @@ Further design objectives:
     and slots for 24 Booster-type RF cavities (1.32 MV, against about 0.74 MV needed at 20 Hz).
   - Stable for momentum offsets of ±0.3 %, and the survey closes on 474.200 m.
 - **Magnet design:** `MAGNET_SPEC.md` gives magnet specifications, supply,
-  cost (assumed prices), utilities and a simulated feasibility review.
-  Mains power is 4.0 MW (solid copper) or 2.3 MW (stranded); base cost about
-  32 / 40 MUSD; the main risk is dipole-quadrupole tracking at 20 Hz.
+  cost (assumed prices), utilities, a 2D FEA of the dipole and quadrupole
+  cross-sections through the ramp, drawings of the fit in the tunnel
+  (`magnet_design/figures/`) and a feasibility review. Mains power is
+  4.1 MW (solid copper) or 2.8 MW (stranded); base cost about 33 / 38 MUSD;
+  the main risk is dipole-quadrupole tracking at 20 Hz.
 - **Open items** (from `RESULTS.md`, and against the wiki's rules):
   - The dipole-to-quadrupole gap is 0.57 m, below the 0.85 m minimum the wiki
     gives for a bare quadrupole-to-dipole gap (requirement 4).

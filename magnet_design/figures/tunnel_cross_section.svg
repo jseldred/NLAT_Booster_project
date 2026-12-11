@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -200 3548 2958" width="900">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222}.dim line{stroke:#444;stroke-width:2}</style>
+<rect x="-250" y="-200" width="3548" height="2958" fill="#fff"/>
+<text x="-230" y="-150" font-size="40" font-weight="600">Tunnel cross-section at a dipole (10 ft x 8 ft enclosure)</text>
+<text x="-230" y="-110" font-size="26" fill="#555" style="fill:#555">Dimensions in mm. Tunnel 3048 x 2438, beam 762 mm from the inner wall and 1235 mm above the floor (wiki, civil drawings). Upper chamfers assumed.</text>
+<path d="M0 2438 L0 300 L300 0 L2748 0 L3048 300 L3048 2438 Z" fill="#f4f1ea" stroke="#444" stroke-width="6"/>
+<rect x="540" y="981" width="444" height="444" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="14 8"/>
+<rect x="400.0480663348155" y="1004.0169903295321" width="723.903867330369" height="397.9660193409359" fill="#b9c7d6" stroke="#222" stroke-width="2"/><text x="762" y="1207" text-anchor="middle" font-size="22">dipole 724 x 398</text>
+<ellipse cx="762" cy="1203" rx="32.968923994716626" ry="25.822966393096724" fill="#fff" stroke="#c33" stroke-width="3"/>
+<rect x="30" y="638" width="320" height="90" fill="#e9d8a6" stroke="#444" stroke-width="2"/><text x="190" y="693" text-anchor="middle" font-size="24">LCW headers, bus</text>
+<rect x="30" y="188" width="320" height="90" fill="#cfe8cf" stroke="#444" stroke-width="2"/><text x="190" y="243" text-anchor="middle" font-size="24">cable trays</text>
+<g class="dim"><line x1="0" y1="2188" x2="400.0480663348155" y2="2188"/><text x="200.02403316740774" y="2176" text-anchor="middle" font-size="26">400</text>
+<line x1="1123.9519336651845" y1="2188" x2="3048" y2="2188"/><text x="2085.9759668325923" y="2176" text-anchor="middle" font-size="26">aisle 1924 (floor level)</text>
+<line x1="0" y1="2528" x2="3048" y2="2528"/><text x="1524" y="2516" text-anchor="middle" font-size="26">3048</text>
+<line x1="3138" y1="0" x2="3138" y2="2438"/><text transform="translate(3128,1219) rotate(-90)" text-anchor="middle" font-size="26">2438</text>
+<line x1="-90" y1="1203" x2="-90" y2="2438"/><text transform="translate(-100,1820.5) rotate(-90)" text-anchor="middle" font-size="26">beam 1235 above floor</text></g>
+<rect x="0" y="2438" width="3048" height="22" fill="#999"/>
+<text x="1163.9519336651845" y="964.0169903295321" font-size="26">headroom above dipole 1004</text>
+<text x="1163.9519336651845" y="1461.983009670468" font-size="26">dipole stands on a stand 1036 above the floor</text>
+<text x="2998" y="2613" text-anchor="end" font-size="28">Free aisle between dipole and outer wall: 1924 mm (stranded-conductor dipole 1888 mm)</text>
+<text x="2998" y="2653" text-anchor="end" font-size="28">Quadrupole (dashed 444 mm square) leaves 2064 mm</text>
+</svg>

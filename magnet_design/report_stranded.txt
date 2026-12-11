@@ -5,56 +5,56 @@ Dipole B: 0.1997 -> 1.2129 T; Bac 0.5066 T; dB/dt peak 63.7 T/s; V/turn at sin(p
 Dipole half-aperture x 33.0 mm, y 25.8 mm (beta max 18.6/19.2, D 1.43)
 Quad worst case QSI: half-aperture x 37.4 y 21.1 mm; chosen pole-tip radius 45 mm, inner pipe radius 41.5 mm
 === DIPOLE SWEEP (conductor side) ===
-a= 14 mm  Jpk=15.0 A/mm2  Pdc=43.4 Pac=11.2 Pedd=0.2 Pcore=1.08 Ptot=55.9 kW  W x H = 605 x 327 mm
-a= 16 mm  Jpk=11.5 A/mm2  Pdc=33.4 Pac=8.6 Pedd=0.4 Pcore=1.13 Ptot=43.5 kW  W x H = 629 x 335 mm
-a= 18 mm  Jpk=9.1 A/mm2  Pdc=26.5 Pac=6.8 Pedd=0.6 Pcore=1.18 Ptot=35.1 kW  W x H = 653 x 343 mm
-a= 20 mm  Jpk=7.4 A/mm2  Pdc=21.5 Pac=5.5 Pedd=1.0 Pcore=1.23 Ptot=29.3 kW  W x H = 677 x 351 mm
-a= 22 mm  Jpk=6.1 A/mm2  Pdc=17.8 Pac=4.6 Pedd=1.4 Pcore=1.28 Ptot=25.2 kW  W x H = 701 x 359 mm
-a= 24 mm  Jpk=5.1 A/mm2  Pdc=15.0 Pac=3.9 Pedd=2.1 Pcore=1.33 Ptot=22.3 kW  W x H = 725 x 367 mm
-a= 26 mm  Jpk=4.4 A/mm2  Pdc=12.9 Pac=3.3 Pedd=2.8 Pcore=1.38 Ptot=20.4 kW  W x H = 749 x 375 mm
-a= 28 mm  Jpk=3.7 A/mm2  Pdc=10.9 Pac=2.8 Pedd=3.9 Pcore=1.43 Ptot=19.1 kW  W x H = 773 x 383 mm
-a= 30 mm  Jpk=3.1 A/mm2  Pdc=9.4 Pac=2.4 Pedd=5.3 Pcore=1.48 Ptot=18.5 kW  W x H = 797 x 391 mm
-a= 32 mm  Jpk=2.7 A/mm2  Pdc=8.1 Pac=2.1 Pedd=7.0 Pcore=1.53 Ptot=18.7 kW  W x H = 821 x 399 mm
-a= 34 mm  Jpk=2.4 A/mm2  Pdc=7.1 Pac=1.8 Pedd=9.0 Pcore=1.58 Ptot=19.5 kW  W x H = 845 x 407 mm
-a= 36 mm  Jpk=2.1 A/mm2  Pdc=6.3 Pac=1.6 Pedd=11.5 Pcore=1.62 Ptot=21.0 kW  W x H = 869 x 415 mm
+a= 14 mm  Jpk=15.0 A/mm2  Pdc=43.5 Pac=11.2 Pedd=0.2 Pcore=1.42 Ptot=56.3 kW  W x H = 652 x 374 mm
+a= 16 mm  Jpk=11.5 A/mm2  Pdc=33.4 Pac=8.6 Pedd=0.4 Pcore=1.48 Ptot=43.9 kW  W x H = 676 x 382 mm
+a= 18 mm  Jpk=9.1 A/mm2  Pdc=26.5 Pac=6.8 Pedd=0.6 Pcore=1.54 Ptot=35.5 kW  W x H = 700 x 390 mm
+a= 20 mm  Jpk=7.4 A/mm2  Pdc=21.5 Pac=5.5 Pedd=1.0 Pcore=1.60 Ptot=29.6 kW  W x H = 724 x 398 mm
+a= 22 mm  Jpk=6.1 A/mm2  Pdc=17.8 Pac=4.6 Pedd=1.4 Pcore=1.66 Ptot=25.5 kW  W x H = 748 x 406 mm
+a= 24 mm  Jpk=5.1 A/mm2  Pdc=15.1 Pac=3.9 Pedd=2.1 Pcore=1.72 Ptot=22.7 kW  W x H = 772 x 414 mm
+a= 26 mm  Jpk=4.4 A/mm2  Pdc=12.9 Pac=3.3 Pedd=2.8 Pcore=1.78 Ptot=20.8 kW  W x H = 796 x 422 mm
+a= 28 mm  Jpk=3.7 A/mm2  Pdc=10.9 Pac=2.8 Pedd=3.9 Pcore=1.84 Ptot=19.5 kW  W x H = 820 x 430 mm
+a= 30 mm  Jpk=3.1 A/mm2  Pdc=9.4 Pac=2.4 Pedd=5.3 Pcore=1.90 Ptot=18.9 kW  W x H = 844 x 438 mm
+a= 32 mm  Jpk=2.7 A/mm2  Pdc=8.1 Pac=2.1 Pedd=7.0 Pcore=1.96 Ptot=19.1 kW  W x H = 868 x 446 mm
+a= 34 mm  Jpk=2.4 A/mm2  Pdc=7.1 Pac=1.8 Pedd=9.0 Pcore=2.03 Ptot=20.0 kW  W x H = 892 x 454 mm
+a= 36 mm  Jpk=2.1 A/mm2  Pdc=6.3 Pac=1.6 Pedd=11.5 Pcore=2.09 Ptot=21.5 kW  W x H = 916 x 462 mm
 === DIPOLE (chosen) ===
-  a: 0.0260
-  hole: 0.0117
-  Acu: 5.685e-4
+  a: 0.0220
+  hole: 0.0099
+  Acu: 4.070e-4
   Ntot: 24.0000
-  NI: 59400.2960
-  Ipk: 2475.0123
-  Idc: 1441.2254
-  Iac: 1033.7869
-  Irms: 1616.0100
-  Jpk: 4.354e+6
-  Jrms: 2.843e+6
-  l_turn: 7.6119
-  Rdc: 0.0062
-  Pdc: 12864.3117
-  Pac_j: 3309.4421
-  Pedd: 2838.2727
+  NI: 59392.3240
+  Ipk: 2474.6802
+  Idc: 1441.0320
+  Iac: 1033.6482
+  Irms: 1615.7931
+  Jpk: 6.080e+6
+  Jrms: 3.970e+6
+  l_turn: 7.5639
+  Rdc: 0.0086
+  Pdc: 17849.4157
+  Pac_j: 4591.8981
+  Pedd: 1445.7865
   L: 0.0106
-  W_pk: 32568.6086
-  Vpk: 1381.3870
+  W_pk: 32559.8673
+  Vpk: 1381.2016
   Lcore_: 3.1400
   gap: 0.0600
   Wp: 0.1859
-  t_leg: 0.0817
-  w_win: 0.2000
-  h_win: 0.2120
-  W_tot: 0.7492
-  H_tot: 0.3753
-  coil_w: 0.1800
-  coil_h: 0.0640
-  mass_core: 4360.6678
-  mass_cu: 930.5321
-  Pcore: 1375.7065
+  t_leg: 0.1050
+  w_win: 0.1760
+  h_win: 0.1960
+  W_tot: 0.7479
+  H_tot: 0.4060
+  coil_w: 0.1560
+  coil_h: 0.0560
+  mass_core: 5260.7378
+  mass_cu: 662.0377
+  Pcore: 1659.6612
   w_core: 0.3155
-  Ptot: 20387.7330
+  Ptot: 25546.7614
   NI_gap: 57910.4360
-  NI_iron: 325.1483
-  len_cond: 182.6850
+  NI_iron: 317.3326
+  len_cond: 181.5330
   B_leg: 1.4500
   count: 48.0000
   L_eff: 3.2000
@@ -65,96 +65,96 @@ a= 36 mm  Jpk=2.1 A/mm2  Pdc=6.3 Pac=1.6 Pedd=11.5 Pcore=1.62 Ptot=21.0 kW  W x 
   dBdt: 63.6618
   theta: 0.1309
   sagitta: 0.0524
-  NI_iron_frac_max: 0.0056
-  NI_iron_frac_inj: 0.0052
+  NI_iron_frac_max: 0.0055
+  NI_iron_frac_inj: 0.0050
   pipe_eddy_W_per_m: 82.1286
   pipe_eddy_total_kW: 12.6150
 === QUADRUPOLE ===
   N: 16.0000
-  Ipk: 972.8877
+  Ipk: 875.0000
   a: 0.0130
   hole: 0.0050
-  Acu: 1.497e-4
-  Jpk: 6.500e+6
-  Jrms: 4.244e+6
-  Irms: 635.2276
-  Idc: 566.5226
-  Iac: 406.3651
-  Rdc: 0.0118
-  Pdc: 3778.7600
-  Pac_j: 972.1148
-  Pedd: 5.4331
-  Pcore: 87.0344
-  Ptot: 4843.3424
-  L: 0.0066
-  W_pk: 3123.5538
-  Vpk: 337.0387
-  D_out: 0.4397
-  mass_core: 548.4647
-  mass_cu: 122.6256
-  len_cond: 91.4374
-  coil_w: 0.1341
-  coil_h: 0.0380
-  pole_width: 0.0353
-  B_tip: 0.8280
-  NI_pole: 15566.2024
-  l_turn: 1.4287
+  Acu: 1.494e-4
+  Jpk: 5.858e+6
+  Jrms: 3.825e+6
+  Irms: 571.3138
+  Idc: 509.5216
+  Iac: 365.4784
+  Rdc: 0.0127
+  Pdc: 3305.8321
+  Pac_j: 850.4505
+  Pedd: 4.1452
+  Pcore: 49.4455
+  Ptot: 4209.8732
+  L: 0.0058
+  W_pk: 2216.6441
+  Vpk: 265.9386
+  D_out: 0.4440
+  mass_core: 424.2702
+  mass_cu: 132.0752
+  len_cond: 98.6880
+  coil_w: 0.0700
+  coil_h: 0.0700
+  pole_width: 0.0760
+  B_tip: 0.6975
+  NI_pole: 14000.0000
+  l_turn: 1.5420
   Lcore: 0.5400
   r: 0.0450
   L_eff: 0.6000
-  G_max: 18.3996
+  G_max: 15.5000
   count: 96.0000
-  avg_scale: 0.4779
+  avg_scale: 0.6795
   gradients (T/m): QD 12.36 x42, QFB 12.89 x22, QFS 13.12 x21, qa 11.81 x1, qs0 11.19 x1, qb 9.82 x1, hqfb1 7.26 x1, qi1 17.91 x1, qsi 18.40 x1, qi2 7.65 x1, hqfb2 12.19 x1, qc 13.67 x1, qs3 11.88 x1, qe 15.46 x1
 === SEXT/CORR ===
   SF B'' 25.6 T/m2, SD B'' -48.5 T/m2, tip field SD 0.049 T, NI/pole SD 645 A; corrector 0.6 mrad: B=0.071 T NI=4162 At
 === RESONANT CELLS ===
-  dipole: 24 cells x 2 mag; Lm 21.27 mH, Lch 42.53 mH, C 4.47 mF, V 2763 V pk, Ich 517 A, Ic 1551 A, Ec 17.05 kJ, Ech 81.54 kJ, P_ac 30.79 kW, P_dc 38.59 kW
-  QD: 11 cells x 4 mag; Lm 26.40 mH, Lch 52.80 mH, C 3.60 mF, V 905 V pk, Ich 136 A, Ic 409 A, Ec 1.47 kJ, Ech 7.05 kJ, P_ac 3.36 kW, P_dc 10.22 kW
-  QF: 11 cells x 4 mag; Lm 26.40 mH, Lch 52.80 mH, C 3.60 mF, V 953 V pk, Ich 144 A, Ic 431 A, Ec 1.63 kJ, Ech 7.81 kJ, P_ac 3.73 kW, P_dc 11.32 kW
+  dipole: 24 cells x 2 mag; Lm 21.27 mH, Lch 42.53 mH, C 4.47 mF, V 2762 V pk, Ich 517 A, Ic 1550 A, Ec 17.04 kJ, Ech 81.52 kJ, P_ac 30.56 kW, P_dc 53.55 kW
+  QD: 11 cells x 4 mag; Lm 23.16 mH, Lch 46.32 mH, C 4.10 mF, V 848 V pk, Ich 146 A, Ic 437 A, Ec 1.47 kJ, Ech 7.05 kJ, P_ac 3.77 kW, P_dc 12.60 kW
+  QF: 11 cells x 4 mag; Lm 23.16 mH, Lch 46.32 mH, C 4.10 mF, V 892 V pk, Ich 153 A, Ic 460 A, Ec 1.63 kJ, Ech 7.81 kJ, P_ac 4.18 kW, P_dc 13.96 kW
 === COOLING ===
-  {"label":"dipole","circuits":1,"v":2.0500000000000034,"dP_bar":7.85934123668913,"flow_Lmin":13.224118014259663,"dT":19.703219199015034,"hole_mm":11.700000000000005,"length_m":182.6850167034928}
-  {"label":"quad (at Gmax)","circuits":2,"v":2.450000000000002,"dP_bar":7.776217345961135,"flow_Lmin":5.77267650097125,"dT":11.291931649245118,"hole_mm":5,"length_m":45.71870938263036}
+  {"label":"dipole","circuits":2,"v":2.700000000000001,"dP_bar":7.791382214103646,"flow_Lmin":24.94050717424521,"dT":13.126037629194377,"hole_mm":9.900000000000002,"length_m":90.76650835174641}
+  {"label":"quad (at Gmax)","circuits":2,"v":2.3500000000000023,"dP_bar":7.802555959046221,"flow_Lmin":5.537057051952016,"dT":10.29756334831839,"hole_mm":5,"length_m":49.344}
 === TOTALS ===
-  dipole_coil_kW: 912.58
-  dipole_core_kW: 66.03
-  quad_coil_kW: 218.20
-  quad_core_kW: 3.99
+  dipole_coil_kW: 1146.58
+  dipole_core_kW: 79.66
+  quad_coil_kW: 271.38
+  quad_core_kW: 3.23
   pipe_eddy_kW: 16.40
-  choke_cap_kW: 868.68
+  choke_cap_kW: 1006.60
   sext_corr_kW: 55.20
   insertion_ps_kW: 44.00
-  tunnel_heat_kW: 1272.41
-  yard_heat_kW: 868.68
-  magnet_heat_total_kW: 2141.09
-  mains_kW: 2346.25
+  tunnel_heat_kW: 1572.45
+  yard_heat_kW: 1006.60
+  magnet_heat_total_kW: 2579.05
+  mains_kW: 2817.17
   stored_energy_dipole_MJ: 1.56
   stored_energy_quad_MJ: 0.14
   cap_energy_MJ: 0.44
   choke_energy_MJ: 2.12
-  mass_dipole_t: 253.98
-  mass_dipole_steel_t: 209.31
-  mass_dipole_cu_t: 44.67
-  mass_quad_steel_t: 52.65
-  mass_quad_cu_t: 11.77
-  water_flow_total_Ls: 16.96
-  water_heat_kW: 2034.04
-  air_heat_kW: 63.62
+  mass_dipole_t: 284.29
+  mass_dipole_steel_t: 252.52
+  mass_dipole_cu_t: 31.78
+  mass_quad_steel_t: 40.73
+  mass_quad_cu_t: 12.68
+  water_flow_total_Ls: 27.26
+  water_heat_kW: 2450.10
+  air_heat_kW: 78.62
   dBdt: 63.66
   rf_voltage_per_turn_kV: 737.99
 === COST (MUSD) low/base/high ===
-  dipoles                5.75     8.75    14.13
-  quads                  1.89     3.07     5.23
+  dipoles                4.95     7.64    12.44
+  quads                  1.89     3.06     5.22
   packages               1.81     3.06     5.66
   pipes                  0.07     0.13     0.23
-  capacitors_chokes      0.75     1.37     2.48
-  converters             1.08     1.78     3.17
-  cooling                0.31     0.51     0.92
+  capacitors_chokes      0.75     1.37     2.47
+  converters             1.19     1.95     3.47
+  cooling                0.37     0.61     1.10
   bus_cable              0.21     0.33     0.57
-  hardware              11.87    18.98    32.38
-  install                2.37     5.70    14.57
-  eng                    2.85     6.17    16.43
-  subtotal              17.09    30.85    63.38
-  contingency            4.27     9.25    25.35
-  total                 21.37    40.10    88.73
-  opex MUSD/yr: 0.84 / 1.13 / 1.69
+  hardware              11.24    18.14    31.17
+  install                2.25     5.44    14.03
+  eng                    2.70     5.90    15.82
+  subtotal              16.18    29.48    61.01
+  contingency            4.05     8.84    24.40
+  total                 20.23    38.33    85.41
+  opex MUSD/yr: 1.01 / 1.35 / 2.03

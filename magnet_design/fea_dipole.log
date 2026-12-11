@@ -1,0 +1,10 @@
+dipole cross-section FEA: shim -1 mm x 20 mm, grid 0.5 mm
+f=0.100 NI=5.94 kAt B0=0.1239 T  max dB/B(<=33mm)=0.9e-4  b3=0.20e-4  Bpole=0.15 Bleg=0.16 Byoke=0.08  [nl 5, cg 2853, 10.7 s]
+f=0.200 NI=11.87 kAt B0=0.2479 T  max dB/B(<=33mm)=1.0e-4  b3=0.28e-4  Bpole=0.29 Bleg=0.32 Byoke=0.14  [nl 5, cg 2914, 15.2 s]
+f=0.300 NI=17.81 kAt B0=0.3720 T  max dB/B(<=33mm)=1.0e-4  b3=0.26e-4  Bpole=0.44 Bleg=0.48 Byoke=0.22  [nl 5, cg 2867, 15.2 s]
+f=0.450 NI=26.71 kAt B0=0.5582 T  max dB/B(<=33mm)=0.9e-4  b3=0.23e-4  Bpole=0.67 Bleg=0.72 Byoke=0.36  [nl 7, cg 4160, 21.5 s]
+f=0.600 NI=35.62 kAt B0=0.7442 T  max dB/B(<=33mm)=0.8e-4  b3=0.17e-4  Bpole=0.92 Bleg=0.96 Byoke=0.54  [nl 8, cg 4755, 24.8 s]
+f=0.800 NI=47.49 kAt B0=0.9915 T  max dB/B(<=33mm)=0.3e-4  b3=0.01e-4  Bpole=1.26 Bleg=1.28 Byoke=0.84  [nl 7, cg 4383, 24.0 s]
+f=0.900 NI=53.43 kAt B0=1.1141 T  max dB/B(<=33mm)=0.3e-4  b3=-0.19e-4  Bpole=1.42 Bleg=1.43 Byoke=0.98  [nl 8, cg 4979, 27.3 s]
+f=0.981 NI=58.24 kAt B0=1.2112 T  max dB/B(<=33mm)=1.4e-4  b3=-0.54e-4  Bpole=1.55 Bleg=1.56 Byoke=1.11  [nl 14, cg 8654, 48.1 s]
+f=1.000 NI=59.37 kAt B0=1.2334 T  max dB/B(<=33mm)=1.7e-4  b3=-0.65e-4  Bpole=1.58 Bleg=1.58 Byoke=1.13  [nl 12, cg 7256, 45.0 s]
